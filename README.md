@@ -9,3 +9,38 @@ python3 scripts/verify_web.py
 ```
 
 The command prints `OK` when the public-site checks pass and returns a nonzero status if it finds a verification failure.
+
+## Brand system tokens
+
+`index.html` holds the single source of truth for the GEOS Digital visual
+foundation (Issue #7, Epic #6). The tokens are CSS custom properties declared
+in the `:root` block of the inline stylesheet.
+
+Palette (exact reference values):
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--bg` | `#0B0B1A` | Page background / primary surface |
+| `--surface` | `#1F1F2E` | Card, panel and input surfaces |
+| `--ink` | `#F5F7FF` | Primary text / contrast |
+| `--muted` | `#B3BDD2` | Secondary text (not for long body copy over neon) |
+| `--violet` | `#6A00FF` | Violet accent |
+| `--magenta` | `#D930FF` | Magenta accent |
+| `--cta` | `#FF2E8A` | CTA accent (buttons/CTAs use dark text on it) |
+| `--tech` | `#00E5FF` | Technology accent (decoration, lines and focus) |
+
+Typography: Montserrat for headings, Inter for body/UI. The token stacks are
+`--font-heading` (Montserrat) and `--font-body` (Inter); both fall back to
+system fonts and no external font is loaded (no third-party runtime
+dependency).
+
+Also defined: spacing scale (`--space-1` to `--space-5`), radii
+(`--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`), layout width
+(`--container`), borders (`--border`), shadows (`--shadow-1`, `--shadow-2`),
+gradients (`--grad-brand`, `--grad-tech`, `--grad-cta`) and the focus ring
+(`--focus-ring`).
+
+Reusable patterns: `.btn` (variants `.primary`, `.soft`, `.ghost`), `.nav`
+and `.nav-cta`, `.card` (applied to `.need`, `.path`, `.project`, `.demo`,
+`.agreement`), `.badge`, `.section-head`, `.cta`, the `.glass` modifier and
+the restrained `.wave` primitive.

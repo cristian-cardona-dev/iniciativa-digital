@@ -81,6 +81,27 @@ def check_contrast(failures: list[str]) -> None:
         pass  # variables presentes; el navegador mide el contraste real
 
 
+def check_brand_tokens(failures: list[str]) -> None:
+    """Comprobacion aislada del sistema de tokens del Issue #7."""
+    html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
+    palette = ["#0B0B1A", "#6A00FF", "#D930FF", "#FF2E8A", "#00E5FF", "#F5F7FF"]
+    for value in palette:
+        if value.lower() not in html.lower():
+            failures.append(f"index.html no define el token de paleta {value}")
+    for family in ("Montserrat", "Inter"):
+        if family not in html:
+            failures.append(f"index.html no declara la familia de tipografia {family}")
+    if ":focus-visible" not in html:
+        failures.append("index.html no define el estado :focus-visible")
+    if not (ROOT / "README.md").exists():
+        failures.append("falta README.md")
+        return
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for token in ("--bg", "--surface", "--ink", "--cta", "--tech", "--font-heading", "--font-body"):
+        if token not in readme:
+            failures.append(f"README.md no documenta el token {token}")
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -89,6 +110,7 @@ def main() -> int:
     check_tracking(failures)
     check_privacy(failures)
     check_contrast(failures)
+    check_brand_tokens(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")
