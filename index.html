@@ -179,6 +179,9 @@ ul{margin:0;padding:0}
 .badge{display:inline-flex;align-items:center;gap:var(--space-1);padding:4px 10px;border-radius:999px;background:var(--tech-soft);color:var(--ink);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 .badge--violet{background:var(--violet-soft);color:var(--ink)}
 
+/* Primitiva de onda restringida (wave). */
+.wave{height:90px;width:100%;opacity:.5;background:linear-gradient(90deg,transparent,var(--tint-1),var(--tint-2),var(--tint-3),transparent);filter:blur(18px)}
+
 /* ==========================================================================
    Demo (asistente IA)
    ========================================================================== */
@@ -207,10 +210,10 @@ ul{margin:0;padding:0}
 .paths{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);padding:18px 0 38px}
 .path{border-radius:var(--radius-lg);padding:22px;display:flex;justify-content:space-between;align-items:center}
 .path.client{background:linear-gradient(160deg,var(--violet-soft),var(--surface));color:var(--ink)}
-.path.join{background:var(--tint-3);color:var(--ink)}
+.path.join{background:var(--tint-3);color:#0B0B1A}
 .path b{display:block;font-size:20px;margin-top:5px}
 .path small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.path.join small{color:var(--ink)}
+.path.join small{color:#0B0B1A}
 .path-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(245,247,255,.12)}
 
 /* ==========================================================================
