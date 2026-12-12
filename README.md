@@ -29,8 +29,9 @@ Palette (exact reference values):
 | `--cta` | `#FF2E8A` | CTA accent (buttons/CTAs use dark text on it) |
 | `--tech` | `#00E5FF` | Technology accent (decoration, lines and focus) |
 
-Typography: Montserrat for headings, Inter for body/UI. Both stacks fall back
-to system fonts and no external font is loaded (no third-party runtime
+Typography: Montserrat for headings, Inter for body/UI. The token stacks are
+`--font-heading` (Montserrat) and `--font-body` (Inter); both fall back to
+system fonts and no external font is loaded (no third-party runtime
 dependency).
 
 Also defined: spacing scale (`--space-1` to `--space-5`), radii
