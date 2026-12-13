@@ -9,6 +9,9 @@ Comprueba:
   5. Sin scripts de seguimiento externos.
   6. Contraste de las tarjetas en modo oscuro: las reglas oscuras de .id-need y .id-path.id-join
      deben apuntar a variables claras, no a colores oscuros fijos.
+  7. Home del Issue #8: un unico h1, nav/main, hero con CTA primario, footer con ruta de
+     contacto, los cuatro pilares exactos (ES/EN), CSS responsive y reduced-motion, y sin
+     scripts externos ni anadidos de tracking/analytics/cookies/formularios.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -66,6 +69,79 @@ def check_privacy(failures: list[str]) -> None:
         failures.append("privacidad.html no marca el aviso como BORRADOR")
 
 
+def check_issue8_homepage(failures: list[str]) -> None:
+    """Aceptacion de la home del Issue #8: estructura exacta de cuatro pilares."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    low = html.lower()
+
+    # 1. Exactamente un h1.
+    h1_count = len(re.findall(r"<h1[\s>]", html))
+    if h1_count != 1:
+        failures.append(f"index.html debe tener exactamente un <h1> (hay {h1_count})")
+
+    # 2. Navegacion publica y un unico landmark <main>.
+    if '<nav class="nav"' not in html:
+        failures.append('falta <nav class="nav"> en index.html')
+    main_count = len(re.findall(r"<main[\s>]", html))
+    if main_count != 1:
+        failures.append(f"index.html debe tener exactamente un <main> (hay {main_count})")
+
+    # 3. Hero con CTA primario.
+    if not re.search(r'class="[^"]*\bhero\b[^"]*"', html):
+        failures.append("falta la seccion hero en index.html")
+    if not re.search(r'<a\b[^>]*\bbtn\s+primary\b', html):
+        failures.append("falta el CTA primario (a.btn.primary) en index.html")
+
+    # 4. Footer con una ruta de contacto.
+    footer = re.search(r"<footer[\s>].*?</footer>", html, re.S | re.I)
+    if not footer:
+        failures.append("falta el footer en index.html")
+    else:
+        foot = footer.group(0).lower()
+        if not ("contacto" in foot or "mailto:" in foot or "@" in foot):
+            failures.append("el footer no expone ninguna ruta de contacto")
+
+    # 5. Marcadores CSS responsive y reduced-motion.
+    if not re.search(r"@media\s*\([^)]*(?:max|min)-width", low):
+        failures.append("falta una media query responsive (@media ...max/min-width)")
+    if "prefers-reduced-motion" not in low:
+        failures.append("falta el marcador CSS prefers-reduced-motion")
+
+    # 6. Sin scripts externos ni anadidos de tracking/analytics/cookies/formularios.
+    if re.search(r"<script[^>]+src=", html, re.I):
+        failures.append("index.html carga un script externo (script src)")
+    for marker in (
+        "analytics",
+        "googletagmanager",
+        "google-analytics",
+        "gtag(",
+        "fbq(",
+        "doubleclick",
+        "hotjar",
+        "mixpanel",
+        "matomo",
+        "cookie",
+    ):
+        if marker in low:
+            failures.append(f"index.html anade marcador de tracking/cookies: {marker}")
+    if re.search(r"<form[\s>]", html, re.I):
+        failures.append("index.html anade un formulario")
+
+    # 7. Los cuatro pilares exactos, en espanol o ingles.
+    pillars = (
+        ("AI solutions / IA", (r"\bIA\b", r"\bAI solutions\b")),
+        ("process automation / automatizaci", (r"automatizaci", r"process automation")),
+        ("high-impact content / contenido", (r"\bcontenido\b", r"high-impact content")),
+        ("measurable growth / crecimiento", (r"\bcrecimiento\b", r"measurable growth")),
+    )
+    for label, patterns in pillars:
+        if not any(re.search(p, html, re.I) for p in patterns):
+            failures.append(f"index.html no presenta el pilar exacto: {label}")
+
+
 def check_contrast(failures: list[str]) -> None:
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
     # Las reglas oscuras de las tarjetas deben usar variables claras.
@@ -109,6 +185,7 @@ def main() -> int:
     check_metadata(failures)
     check_tracking(failures)
     check_privacy(failures)
+    check_issue8_homepage(failures)
     check_contrast(failures)
     check_brand_tokens(failures)
     if failures:
