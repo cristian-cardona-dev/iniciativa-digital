@@ -237,6 +237,20 @@ section{padding:42px 0;border-top:var(--border)}
 .need p{color:var(--muted);line-height:1.55;margin:0}
 
 /* ==========================================================================
+   Pilares de solución (Issue #8): cuatro capacidades sobre el patrón .card,
+   reutilizando únicamente los tokens de :root del Issue #7.
+   ========================================================================== */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3)}
+.pillar{min-height:190px;border-radius:var(--card-radius);padding:18px;display:flex;flex-direction:column;gap:8px}
+.pillar .badge{align-self:flex-start}
+.pillar h3{font-size:19px;margin:6px 0 0}
+.pillar p{color:var(--muted);line-height:1.55;margin:0}
+.pillar:nth-child(1){background:var(--tint-1)}
+.pillar:nth-child(2){background:var(--tint-2)}
+.pillar:nth-child(3){background:var(--tint-3)}
+.pillar:nth-child(4){background:var(--tech-soft)}
+
+/* ==========================================================================
    Proyectos
    ========================================================================== */
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
@@ -277,6 +291,7 @@ section{padding:42px 0;border-top:var(--border)}
   .demo{max-width:680px}
   .paths{grid-template-columns:1fr}
   .needs,.projects,.about{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .nav a:not(.nav-cta){display:none}
 }
@@ -292,6 +307,7 @@ section{padding:42px 0;border-top:var(--border)}
   .section-head{align-items:start}
   .section-head h2,.end h2{font-size:29px}
   .steps{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
   .end{align-items:flex-start;flex-direction:column}
   .footer{flex-direction:column}
 }
@@ -310,7 +326,7 @@ section{padding:42px 0;border-top:var(--border)}
       <aside class="demo glass" aria-label="Ejemplo conceptual de inteligencia artificial"><div class="demo-window"><div class="demo-head"><div class="demo-brand">✦ Así podría ayudar la IA</div><div class="badge demo-state">Ejemplo guiado</div></div><p class="demo-label">Elige una necesidad</p><div class="chips"><button class="chip active" data-case="reserve">Responder reservas</button><button class="chip" data-case="requests">Ordenar solicitudes</button><button class="chip" data-case="catalog">Encontrar información</button></div><div class="chat"><div class="bubble user" id="q">¿Tienen una mesa para cuatro el sábado a las ocho?</div><div class="bubble assistant"><strong>ASISTENTE IA · BORRADOR</strong><span id="answer">Detecto una solicitud de reserva. Falta confirmar la fecha exacta y el nombre de contacto.</span><div class="suggestion" id="suggestion">¡Claro! ¿Te refieres a este sábado? ¿A nombre de quién la reservamos?</div></div></div><div class="review"><span><b>La persona revisa</b> antes de enviar.</span><button type="button">Editar borrador</button></div></div></aside>
     </section>
     <section class="paths"><a class="path client card" href="#contacto"><span><small>Tengo una necesidad</small><b>Quiero explorar una solución</b></span><span class="path-arrow">↗</span></a><a class="path join card" href="#sumate"><span><small>Quiero aportar</small><b>Quiero colaborar</b></span><span class="path-arrow">↗</span></a></section>
-    <section id="soluciones"><div class="section-head"><div><div class="eyebrow">Empezamos por el reto</div><h2>¿Qué te gustaría hacer más fácil?</h2></div></div><div class="needs"><article class="need card"><span>01 / Atender</span><h3>Responder y conectar mejor</h3><p>Sitios web, reservas, consultas y herramientas digitales para atender a clientes y comunidades.</p></article><article class="need card"><span>02 / Organizar</span><h3>Ordenar el trabajo diario</h3><p>Sistemas a medida para reunir información, reducir tareas repetidas y facilitar la coordinación.</p></article><article class="need card"><span>03 / Aprender</span><h3>Usar IA con sentido</h3><p>Asistentes y automatizaciones para tareas concretas, con revisión humana y límites claros.</p></article></div></section>
+    <section id="soluciones"><div class="section-head"><div><div class="eyebrow">Nuestros pilares</div><h2>Cuatro formas de crear valor.</h2><p>Del problema al resultado medible, con revisión humana en cada paso.</p></div></div><div class="pillars"><article class="pillar card"><span class="badge">01 / IA</span><h3>Soluciones con IA</h3><p>Diseñamos asistentes y sistemas que aplican IA a una tarea concreta, con revisión humana y límites definidos.</p></article><article class="pillar card"><span class="badge">02 / Procesos</span><h3>Automatización de procesos</h3><p>Mapeamos los pasos repetitivos de un flujo y construimos automatizaciones que reducen el trabajo manual, con supervisión de una persona.</p></article><article class="pillar card"><span class="badge">03 / Contenido</span><h3>Contenido de alto impacto</h3><p>Producimos vídeo, imágenes y piezas de web con ayuda de IA, revisadas por personas antes de publicarse.</p></article><article class="pillar card"><span class="badge">04 / Crecimiento</span><h3>Crecimiento medible</h3><p>Definimos indicadores desde el inicio para medir el uso y el impacto de lo que construimos y decidir con datos.</p></article></div></section>
     <section id="servicios"><div class="section-head"><div><div class="eyebrow">Producción con IA</div><h2>Servicios de contenido y web</h2><p>Vídeo, imágenes y web producidos con IA y revisados por una persona.</p></div></div><div class="needs"><article class="need card"><span>01 / Vídeo</span><h3>Vídeo corto</h3><p>Piezas verticales con subtítulos y revisión humana.</p></article><article class="need card"><span>02 / Imágenes</span><h3>Pack de imágenes</h3><p>Imágenes para redes o catálogo en formatos sociales.</p></article><article class="need card"><span>03 / Web</span><h3>Landing web</h3><p>Página responsive con contenido claro y contacto por correo.</p></article></div></section>
     <section id="proyectos"><div class="section-head"><div><div class="eyebrow">Prueba y explora</div><h2>Proyectos y conceptos.</h2></div></div><div class="projects"><article class="project card"><div class="project-art"></div><div class="project-copy"><h3>Marea Bistro</h3><p>Demo web de un bistró ficticio.</p><a class="project-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero">Visitar demo ↗</a></div></article><article class="project card"><div class="project-art"></div><div class="project-copy"><h3>Asistente para tareas repetitivas</h3><p>Concepto de clasificación y respuestas con revisión humana.</p><a class="project-link" href="#sumate">Explorar colaboración ↗</a></div></article></div></section>
     <section id="nosotros"><div class="about"><div><div class="eyebrow">Nosotros</div><h2>Una iniciativa abierta a más voces.</h2><p>Conectamos a quienes conocen un problema con quienes pueden ayudar a resolverlo desde tecnología, diseño, sector, investigación o comunicación.</p></div><div class="roles"><span class="role">Desarrollo</span><span class="role">Diseño</span><span class="role">Conocimiento de sector</span><span class="role">Investigación</span><span class="role">Pruebas</span><span class="role">Comunicación</span></div></div></section>
