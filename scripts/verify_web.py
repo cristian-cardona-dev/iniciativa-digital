@@ -21,6 +21,9 @@ Comprueba:
  10. Showcase del Issue #11: formatos editoriales con ejemplos etiquetados como
      ilustrativos, flujo SocialOps con revision y aprobacion humana, hashtags
      como metadatos opcionales sin promesa de alcance, sin embeds ni metricas.
+ 11. Contacto del Issue #12: guia de que contar en el correo sin promesas de
+     plazo, solo la direccion existente, sin formularios ni trackers, y la
+     privacidad conserva sus placeholders legales sin inventar datos.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -286,6 +289,42 @@ def check_issue11_showcase(failures: list[str]) -> None:
             failures.append(f"el showcase no debe afirmar metricas de audiencia: {marker}")
 
 
+def check_issue12_contact(failures: list[str]) -> None:
+    """Aceptacion del Issue #12: contacto claro, sin promesas ni datos legales inventados."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="contacto"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion de contacto <section id="contacto"> en index.html')
+        return
+    section = match.group(1)
+
+    if "qué necesitas" not in section:
+        failures.append("la seccion de contacto debe guiar que contar en el mensaje")
+    if "Leemos cada mensaje" not in section:
+        failures.append("la seccion de contacto debe explicar que se leen los mensajes")
+
+    for bad in ("responderemos en", "respuesta en menos de", "en 24 horas", "garantizamos respuesta"):
+        if bad in section.lower():
+            failures.append(f"la seccion de contacto promete un plazo no sustentado: {bad}")
+
+    mailtos = re.findall(r'href="(mailto:[^"]+)"', html)
+    if not mailtos:
+        failures.append("index.html debe exponer al menos una ruta de contacto por correo")
+    for href in mailtos:
+        if not href.startswith("mailto:digital.support.geos@gmail.com"):
+            failures.append(f"ruta de contacto no reconocida (no inventar direcciones): {href[:60]}")
+
+    if re.search(r"<form[\s>]", html, re.I):
+        failures.append("index.html no debe anadir formularios (Issue #12)")
+
+    privacy = PRIVACY.read_text(encoding="utf-8") if PRIVACY.exists() else ""
+    if "[pendiente de definir]" not in privacy:
+        failures.append("privacidad.html debe conservar los placeholders legales sin inventar datos")
+
+
 def check_contrast(failures: list[str]) -> None:
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
     # Las reglas oscuras de las tarjetas deben usar variables claras.
@@ -333,6 +372,7 @@ def main() -> int:
     check_issue9_services(failures)
     check_issue10_projects(failures)
     check_issue11_showcase(failures)
+    check_issue12_contact(failures)
     check_contrast(failures)
     check_brand_tokens(failures)
     if failures:
