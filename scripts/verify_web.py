@@ -260,6 +260,14 @@ def check_issue11_showcase(failures: list[str]) -> None:
     for i, block in enumerate(blocks, start=1):
         if "Ejemplo ilustrativo" not in block:
             failures.append(f"la tarjeta de formato {i} no etiqueta su ejemplo como ilustrativo")
+        if 'href="#contacto"' not in block:
+            failures.append(f"la tarjeta de formato {i} no enlaza a #contacto")
+
+    if 'id="contacto"' not in html:
+        failures.append("el showcase enlaza a #contacto pero ese destino no existe")
+
+    if "capacidad interna en desarrollo" not in low:
+        failures.append("el showcase debe describir SocialOps como capacidad interna en desarrollo")
 
     for marker in ("SocialOps", "revisa", "aprob"):
         if marker.lower() not in low:
