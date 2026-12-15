@@ -303,8 +303,10 @@ def check_issue12_contact(failures: list[str]) -> None:
 
     if "qué necesitas" not in section:
         failures.append("la seccion de contacto debe guiar que contar en el mensaje")
-    if "Leemos cada mensaje" not in section:
-        failures.append("la seccion de contacto debe explicar que se leen los mensajes")
+    if "Intentamos leer cada mensaje" not in section:
+        failures.append("la seccion de contacto debe explicar que se intentan leer los mensajes")
+    if not re.search(r'<a\b[^>]*class="[^"]*btn\s+cta[^"]*"[^>]*href="mailto:', section):
+        failures.append("el CTA de contacto debe ser un enlace real a mailto")
 
     for bad in ("responderemos en", "respuesta en menos de", "en 24 horas", "garantizamos respuesta"):
         if bad in section.lower():
@@ -316,6 +318,8 @@ def check_issue12_contact(failures: list[str]) -> None:
     for href in mailtos:
         if not href.startswith("mailto:digital.support.geos@gmail.com"):
             failures.append(f"ruta de contacto no reconocida (no inventar direcciones): {href[:60]}")
+        if "subject=" not in href:
+            failures.append(f"la ruta de contacto debe llevar asunto prellenado: {href[:60]}")
 
     if re.search(r"<form[\s>]", html, re.I):
         failures.append("index.html no debe anadir formularios (Issue #12)")
