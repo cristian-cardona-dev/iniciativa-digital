@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Iniciativa abierta para crear sistemas, sitios web e inteligencia artificial que resuelvan necesidades reales.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://cristian-cardona-dev.github.io/iniciativa-digital/">
   <meta name="theme-color" content="#0B0B1A">
   <meta property="og:title" content="Geos Digital — Soluciones en comunidad">
   <meta property="og:description" content="Sistemas, sitios web e IA para necesidades reales, con revisión humana.">
@@ -26,15 +28,15 @@
   --ink:#F5F7FF;
   --muted:#B3BDD2;
   --line:rgba(245,247,255,.14);
-  --violet:#6A00FF;
+  --violet:#7D2AFF;
   --magenta:#D930FF;
   --cta:#FF2E8A;
   --tech:#00E5FF;
-  --violet-soft:rgba(106,0,255,.18);
+  --violet-soft:rgba(125,42,255,.18);
   --magenta-soft:rgba(217,48,255,.18);
   --cta-soft:rgba(255,46,138,.18);
   --tech-soft:rgba(0,229,255,.18);
-  --tint-1:rgba(106,0,255,.22);
+  --tint-1:rgba(125,42,255,.22);
   --tint-2:rgba(217,48,255,.20);
   --tint-3:rgba(255,46,138,.18);
 
@@ -64,8 +66,8 @@
   --shadow-2:0 24px 60px rgba(0,0,0,.45);
 
   /* Gradientes */
-  --grad-brand:linear-gradient(135deg,#6A00FF,#D930FF);
-  --grad-tech:linear-gradient(135deg,#00E5FF,#6A00FF);
+  --grad-brand:linear-gradient(135deg,#7D2AFF,#D930FF);
+  --grad-tech:linear-gradient(135deg,#00E5FF,#7D2AFF);
   --grad-cta:linear-gradient(135deg,#FF2E8A,#D930FF);
 
   /* Enfoque */
@@ -84,7 +86,7 @@ body.light{
   --bg:#f4f7fb;
   --surface:#ffffff;
   --ink:#18223a;
-  --muted:#66728a;
+  --muted:#5B677F;
   --line:#dde4ef;
   --violet-soft:rgba(93,99,217,.14);
   --magenta-soft:rgba(217,48,255,.14);
@@ -102,7 +104,7 @@ body.light{
    ========================================================================== */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-body);background:radial-gradient(600px 320px at 15% -5%,rgba(106,0,255,.25),transparent 70%),radial-gradient(700px 360px at 90% 0%,rgba(0,229,255,.18),transparent 70%),radial-gradient(800px 400px at 50% 110%,rgba(217,48,255,.16),transparent 70%),var(--bg);color:var(--ink);line-height:1.5}
+body{margin:0;font-family:var(--font-body);background:radial-gradient(600px 320px at 15% -5%,rgba(125,42,255,.25),transparent 70%),radial-gradient(700px 360px at 90% 0%,rgba(0,229,255,.18),transparent 70%),radial-gradient(800px 400px at 50% 110%,rgba(217,48,255,.16),transparent 70%),var(--bg);color:var(--ink);line-height:1.5}
 h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);line-height:1.15;margin:0}
 h1{font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.04em}
 h2{font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.03em}
@@ -115,6 +117,10 @@ ul{margin:0;padding:0}
 
 :focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 
+/* Enlace de salto para navegación por teclado */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:static;width:auto;height:auto;padding:10px 14px;background:var(--cta);color:#0B0B1A;font-weight:800}
+
 /* ==========================================================================
    Utilidades de layout
    ========================================================================== */
@@ -125,7 +131,7 @@ ul{margin:0;padding:0}
    ========================================================================== */
 .topbar{min-height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-2) var(--space-4);border-bottom:var(--border)}
 .brand{display:flex;align-items:center;gap:var(--space-2)}
-.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#0B0B1A;background:var(--grad-brand);box-shadow:0 8px 20px rgba(106,0,255,.35)}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#0B0B1A;background:var(--grad-brand);box-shadow:0 8px 20px rgba(125,42,255,.35)}
 .brand small{display:block;color:var(--muted);font-size:10px;font-weight:600}
 .nav{display:flex;align-items:center;gap:var(--space-4);font-size:14px;color:var(--muted)}
 .nav a{transition:color .2s ease}
@@ -326,9 +332,10 @@ section{padding:42px 0;border-top:var(--border)}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="shell">
     <header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span>Geos Digital<small>Soluciones en comunidad</small></span></a><nav class="nav"><a href="#servicios">Servicios</a><a href="#soluciones">Soluciones</a><a href="#proyectos">Proyectos</a><a href="#contenido">Contenido</a><a href="#nosotros">Nosotros</a><a class="nav-cta" href="#sumate">Súmate</a></nav><button class="theme" id="theme" type="button" aria-label="Cambiar tema">◐</button></header>
-    <main><section class="hero"><div><div class="eyebrow">Personas + tecnología + colaboración</div><h1>Soluciones útiles,<br><em>hechas en comunidad.</em></h1><p class="lead">Unimos a personas con distintas habilidades para crear sistemas, sitios web e inteligencia artificial que resuelvan necesidades reales.</p><div class="actions"><a class="btn primary" href="#soluciones">Explorar soluciones ↓</a><a class="btn soft" href="#nosotros">Conocer la iniciativa</a></div><p class="micro">No necesitas saber de tecnología para aportar una buena idea.</p></div>
+    <main id="main-content" tabindex="-1"><section class="hero"><div><div class="eyebrow">Personas + tecnología + colaboración</div><h1>Soluciones útiles,<br><em>hechas en comunidad.</em></h1><p class="lead">Unimos a personas con distintas habilidades para crear sistemas, sitios web e inteligencia artificial que resuelvan necesidades reales.</p><div class="actions"><a class="btn primary" href="#soluciones">Explorar soluciones ↓</a><a class="btn soft" href="#nosotros">Conocer la iniciativa</a></div><p class="micro">No necesitas saber de tecnología para aportar una buena idea.</p></div>
       <aside class="demo glass" aria-label="Ejemplo conceptual de inteligencia artificial"><div class="demo-window"><div class="demo-head"><div class="demo-brand">✦ Así podría ayudar la IA</div><div class="badge demo-state">Ejemplo guiado</div></div><p class="demo-label">Elige una necesidad</p><div class="chips"><button class="chip active" data-case="reserve">Responder reservas</button><button class="chip" data-case="requests">Ordenar solicitudes</button><button class="chip" data-case="catalog">Encontrar información</button></div><div class="chat"><div class="bubble user" id="q">¿Tienen una mesa para cuatro el sábado a las ocho?</div><div class="bubble assistant"><strong>ASISTENTE IA · BORRADOR</strong><span id="answer">Detecto una solicitud de reserva. Falta confirmar la fecha exacta y el nombre de contacto.</span><div class="suggestion" id="suggestion">¡Claro! ¿Te refieres a este sábado? ¿A nombre de quién la reservamos?</div></div></div><div class="review"><span><b>La persona revisa</b> antes de enviar.</span><button type="button">Editar borrador</button></div></div></aside>
     </section>
     <div class="wave" aria-hidden="true"></div>

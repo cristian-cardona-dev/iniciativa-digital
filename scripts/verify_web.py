@@ -7,8 +7,8 @@ Comprueba:
   3. Metadatos sociales: og:title, og:description y robots.
   4. Aviso de privacidad: existe privacidad.html con noindex y aviso BORRADOR.
   5. Sin scripts de seguimiento externos.
-  6. Contraste de las tarjetas en modo oscuro: las reglas oscuras de .id-need y .id-path.id-join
-     deben apuntar a variables claras, no a colores oscuros fijos.
+  6. Contraste WCAG computado desde las variables CSS reales en tema oscuro
+     y claro (texto normal >= 4.5:1; acento de titulares grandes >= 3.0:1).
   7. Home del Issue #8: un unico h1, nav/main, hero con CTA primario, footer con ruta de
      contacto, los cuatro pilares exactos (ES/EN), CSS responsive y reduced-motion, y sin
      scripts externos ni anadidos de tracking/analytics/cookies/formularios.
@@ -24,6 +24,9 @@ Comprueba:
  11. Contacto del Issue #12: guia de que contar en el correo sin promesas de
      plazo, solo la direccion existente, sin formularios ni trackers, y la
      privacidad conserva sus placeholders legales sin inventar datos.
+ 12. Calidad del Issue #13: contraste WCAG computado desde las variables CSS
+     (ambos temas), landmarks unicos, jerarquia de encabezados sin saltos,
+     anchors internas resueltas, enlace de salto, metadatos semanticos.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -329,25 +332,113 @@ def check_issue12_contact(failures: list[str]) -> None:
         failures.append("privacidad.html debe conservar los placeholders legales sin inventar datos")
 
 
+def _relative_luminance(hex_color: str) -> float:
+    raw = hex_color.lstrip("#")
+    def channel(start: int) -> float:
+        value = int(raw[start:start + 2], 16) / 255
+        return value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
+    return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4)
+
+
+def _contrast_ratio(fg: str, bg: str) -> float:
+    l1, l2 = sorted((_relative_luminance(fg), _relative_luminance(bg)), reverse=True)
+    return (l1 + 0.05) / (l2 + 0.05)
+
+
+def _css_hex_vars(block: str) -> dict[str, str]:
+    return dict(re.findall(r'(--[a-z0-9-]+):\s*(#[0-9a-fA-F]{6})', block))
+
+
 def check_contrast(failures: list[str]) -> None:
+    """Contraste WCAG computado desde las variables reales (oscuro y claro)."""
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
-    # Las reglas oscuras de las tarjetas deben usar variables claras.
-    if re.search(r'data-theme="dark"\] \.id-need\{color:#[0-9a-fA-F]{6}\}', html):
-        failures.append("modo oscuro: .id-need usa un color fijo en vez de var(--ink)")
-    # .id-path.id-join es una excepcion intencionada: el lima conserva texto oscuro.
-    # Solo falla si el color fijo es claro (ej. #f2f4ff) sobre el fondo lima.
-    m = re.search(r'data-theme="dark"\] \.id-path\.id-join,#\S+ \.id-path\.id-join \*\{color:(#[0-9a-fA-F]{6})\}', html)
-    if m and m.group(1).lower() in ("#f2f4ff", "#ffffff", "#ffffff"):
-        failures.append("modo oscuro: .id-path.id-join usa un color claro sobre fondo lima")
-    # El fondo de las tarjetas debe seguir siendo oscuro.
-    if re.search(r'--need-one:#[0-9a-fA-F]{6}', html) and re.search(r'--ink:#[0-9a-fA-F]{6}', html):
-        pass  # variables presentes; el navegador mide el contraste real
+    root_match = re.search(r":root\{(.*?)\n\}", html, re.S)
+    light_match = re.search(r"body\.light\{(.*?)\n\}", html, re.S)
+    if not root_match:
+        failures.append("no se encontro el bloque :root de tokens en index.html")
+        return
+    dark = _css_hex_vars(root_match.group(1))
+    light = {**dark, **(_css_hex_vars(light_match.group(1)) if light_match else {})}
+
+    # Texto normal: AA >= 4.5. Texto CTA oscuro sobre --cta: >= 4.5.
+    # Acento violeta (titulares grandes): AA texto grande >= 3.0.
+    text_pairs = (("--ink", "--bg"), ("--muted", "--bg"), ("--ink", "--surface"), ("--muted", "--surface"))
+    for theme_name, theme in (("oscuro", dark), ("claro", light)):
+        for fg_name, bg_name in text_pairs:
+            fg, bg = theme.get(fg_name), theme.get(bg_name)
+            if not fg or not bg:
+                failures.append(f"tema {theme_name}: falta la variable {fg_name} o {bg_name}")
+                continue
+            ratio = _contrast_ratio(fg, bg)
+            if ratio < 4.5:
+                failures.append(f"tema {theme_name}: contraste {fg_name} sobre {bg_name} = {ratio:.2f} (< 4.5)")
+        cta = theme.get("--cta")
+        if not cta:
+            failures.append(f"tema {theme_name}: falta la variable --cta")
+        elif _contrast_ratio("#0B0B1A", cta) < 4.5:
+            failures.append(f"tema {theme_name}: texto oscuro sobre --cta < 4.5")
+        violet, bg = theme.get("--violet"), theme.get("--bg")
+        if violet and bg and _contrast_ratio(violet, bg) < 3.0:
+            failures.append(f"tema {theme_name}: acento --violet sobre --bg < 3.0 para texto grande")
+
+
+def check_issue13_quality(failures: list[str]) -> None:
+    """Calidad tecnica determinista del Issue #13: estructura, anclas, metadatos."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    low = html.lower()
+
+    if '<html lang="es"' not in low:
+        failures.append('falta lang="es" en <html>')
+    if 'name="viewport"' not in low:
+        failures.append("falta el meta viewport responsive")
+    if 'name="color-scheme"' not in low:
+        failures.append("falta el meta color-scheme")
+    if 'rel="canonical"' not in low:
+        failures.append("falta el enlace canonico")
+    if not re.search(r"<title>[^<]{3,}</title>", html):
+        failures.append("falta un <title> con contenido")
+    if 'name="description"' not in low:
+        failures.append("falta el meta description")
+
+    for tag in ("header", "nav", "main", "footer"):
+        count = len(re.findall(rf"<{tag}[\s>]", html))
+        if count != 1:
+            failures.append(f"debe haber exactamente un <{tag}> (hay {count})")
+
+    levels = [int(m) for m in re.findall(r"<h([1-6])[\s>]", html)]
+    if not levels or levels[0] != 1:
+        failures.append("la jerarquia de encabezados debe empezar en h1")
+    for prev, cur in zip(levels, levels[1:]):
+        if cur > prev + 1:
+            failures.append(f"salto de jerarquia de encabezados h{prev} -> h{cur}")
+            break
+
+    ids = set(re.findall(r'id="([^"]+)"', html))
+    for anchor in re.findall(r'href="#([^"]+)"', html):
+        if anchor and anchor not in ids:
+            failures.append(f"enlace interno sin destino: #{anchor}")
+    if 'class="skip-link"' not in html or 'href="#main-content"' not in html or 'id="main-content"' not in html:
+        failures.append("falta el enlace de salto al contenido principal")
+
+    for link in re.findall(r"<a\b[^>]*>(.*?)</a>", html, re.S):
+        text = re.sub(r"<[^>]+>", "", link).strip()
+        if not text:
+            failures.append("hay un enlace sin texto accesible")
+            break
+
+    for img in re.findall(r"<img\b[^>]*>", html):
+        if "alt=" not in img:
+            failures.append("hay una imagen sin texto alternativo")
+            break
 
 
 def check_brand_tokens(failures: list[str]) -> None:
     """Comprobacion aislada del sistema de tokens del Issue #7."""
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
-    palette = ["#0B0B1A", "#6A00FF", "#D930FF", "#FF2E8A", "#00E5FF", "#F5F7FF"]
+    palette = ["#0B0B1A", "#7D2AFF", "#D930FF", "#FF2E8A", "#00E5FF", "#F5F7FF"]
     for value in palette:
         if value.lower() not in html.lower():
             failures.append(f"index.html no define el token de paleta {value}")
@@ -377,6 +468,7 @@ def main() -> int:
     check_issue10_projects(failures)
     check_issue11_showcase(failures)
     check_issue12_contact(failures)
+    check_issue13_quality(failures)
     check_contrast(failures)
     check_brand_tokens(failures)
     if failures:
