@@ -380,6 +380,11 @@ def check_contrast(failures: list[str]) -> None:
         violet, bg = theme.get("--violet"), theme.get("--bg")
         if violet and bg and _contrast_ratio(violet, bg) < 3.0:
             failures.append(f"tema {theme_name}: acento --violet sobre --bg < 3.0 para texto grande")
+        tech = theme.get("--tech")
+        for bg_name in ("--bg", "--surface"):
+            bgv = theme.get(bg_name)
+            if tech and bgv and _contrast_ratio(tech, bgv) < 4.5:
+                failures.append(f"tema {theme_name}: --tech sobre {bg_name} < 4.5")
 
 
 def check_issue13_quality(failures: list[str]) -> None:
@@ -408,7 +413,8 @@ def check_issue13_quality(failures: list[str]) -> None:
         if count != 1:
             failures.append(f"debe haber exactamente un <{tag}> (hay {count})")
 
-    levels = [int(m) for m in re.findall(r"<h([1-6])[\s>]", html)]
+    html_no_comments = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    levels = [int(m) for m in re.findall(r"<h([1-6])[\s>]", html_no_comments)]
     if not levels or levels[0] != 1:
         failures.append("la jerarquia de encabezados debe empezar en h1")
     for prev, cur in zip(levels, levels[1:]):
