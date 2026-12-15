@@ -18,6 +18,9 @@ Comprueba:
   9. Proyectos del Issue #10: cada tarjeta declara estado (Demo/Concepto/
      Prototipo/Entregado), Marea Bistro se identifica como demo ficticia con
      enlace externo valido, y no hay metricas, testimonios ni resultados inventados.
+ 10. Showcase del Issue #11: formatos editoriales con ejemplos etiquetados como
+     ilustrativos, flujo SocialOps con revision y aprobacion humana, hashtags
+     como metadatos opcionales sin promesa de alcance, sin embeds ni metricas.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -238,6 +241,43 @@ def check_issue10_projects(failures: list[str]) -> None:
             failures.append(f"proyectos contiene una afirmacion no sustentada: {marker}")
 
 
+def check_issue11_showcase(failures: list[str]) -> None:
+    """Aceptacion del Issue #11: showcase editorial honesto, sin embeds ni metricas."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="contenido"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion <section id="contenido"> en index.html')
+        return
+    section = match.group(1)
+    low = section.lower()
+
+    blocks = re.findall(r'<article class="need card">(.*?)</article>', section, re.S)
+    if len(blocks) < 3:
+        failures.append(f"el showcase debe tener al menos 3 tarjetas de formato (hay {len(blocks)})")
+    for i, block in enumerate(blocks, start=1):
+        if "Ejemplo ilustrativo" not in block:
+            failures.append(f"la tarjeta de formato {i} no etiqueta su ejemplo como ilustrativo")
+
+    for marker in ("SocialOps", "revisa", "aprob"):
+        if marker.lower() not in low:
+            failures.append(f"el showcase debe describir el flujo SocialOps con revision/aprobacion humana (falta: {marker})")
+
+    if "#GEOSDigital" not in section or "no garantizan alcance" not in low:
+        failures.append("los hashtags deben presentarse como metadatos opcionales sin promesa de alcance")
+
+    if "<iframe" in low or 'src="http' in low:
+        failures.append("el showcase no debe incrustar feeds ni widgets externos")
+
+    if re.search(r"\d+(?:\.\d+)?\s*%", section):
+        failures.append("el showcase no debe afirmar metricas con porcentajes")
+    for marker in ("seguidores", "me gusta", "impresiones"):
+        if marker in low:
+            failures.append(f"el showcase no debe afirmar metricas de audiencia: {marker}")
+
+
 def check_contrast(failures: list[str]) -> None:
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
     # Las reglas oscuras de las tarjetas deben usar variables claras.
@@ -284,6 +324,7 @@ def main() -> int:
     check_issue8_homepage(failures)
     check_issue9_services(failures)
     check_issue10_projects(failures)
+    check_issue11_showcase(failures)
     check_contrast(failures)
     check_brand_tokens(failures)
     if failures:
