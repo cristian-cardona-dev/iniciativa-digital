@@ -12,6 +12,9 @@ Comprueba:
   7. Home del Issue #8: un unico h1, nav/main, hero con CTA primario, footer con ruta de
      contacto, los cuatro pilares exactos (ES/EN), CSS responsive y reduced-motion, y sin
      scripts externos ni anadidos de tracking/analytics/cookies/formularios.
+  8. Servicios del Issue #9: al menos cuatro tarjetas por necesidad con problema,
+     enfoque, entregable y estado explicito; SocialOps presentado con su estado
+     real; sin garantias ni resultados inventados; CTA solo a rutas existentes.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -142,6 +145,47 @@ def check_issue8_homepage(failures: list[str]) -> None:
             failures.append(f"index.html no presenta el pilar exacto: {label}")
 
 
+def check_issue9_services(failures: list[str]) -> None:
+    """Aceptacion del Issue #9: servicios por necesidad, sin promesas falsas."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="servicios"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion <section id="servicios"> en index.html')
+        return
+    section = match.group(1)
+
+    blocks = re.findall(r'<article class="need card">(.*?)</article>', section, re.S)
+    if len(blocks) < 4:
+        failures.append(f"servicios debe tener al menos 4 tarjetas .need (hay {len(blocks)})")
+
+    for i, block in enumerate(blocks, start=1):
+        for label in ("Problema:", "Enfoque:", "Entregable:", "Estado:"):
+            if label not in block:
+                failures.append(f"la tarjeta de servicio {i} no declara {label}")
+        if 'href="#contacto"' not in block:
+            failures.append(f"la tarjeta de servicio {i} no enlaza a #contacto")
+
+    if "SocialOps" not in section:
+        failures.append("servicios debe presentar SocialOps con su estado real")
+
+    if "producción con revisión humana" in section:
+        failures.append("el estado no debe afirmar capacidad de produccion probada sin evidencia")
+
+    for marker in ("garantizad", "resultados garantizados", "clientes satisfechos"):
+        if marker in section.lower():
+            failures.append(f"servicios contiene una afirmacion no sustentada: {marker}")
+
+    if 'id="contacto"' not in html:
+        failures.append("servicios enlaza a #contacto pero ese destino no existe en index.html")
+
+    for css_marker in (".need .badge", ".need .nextstep:focus-visible", ".needs,.projects,.about{grid-template-columns:1fr}"):
+        if css_marker not in html:
+            failures.append(f"falta la regla CSS necesaria para servicios: {css_marker}")
+
+
 def check_contrast(failures: list[str]) -> None:
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
     # Las reglas oscuras de las tarjetas deben usar variables claras.
@@ -186,6 +230,7 @@ def main() -> int:
     check_tracking(failures)
     check_privacy(failures)
     check_issue8_homepage(failures)
+    check_issue9_services(failures)
     check_contrast(failures)
     check_brand_tokens(failures)
     if failures:
