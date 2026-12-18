@@ -15,6 +15,9 @@ Comprueba:
   8. Servicios del Issue #9: al menos cuatro tarjetas por necesidad con problema,
      enfoque, entregable y estado explicito; SocialOps presentado con su estado
      real; sin garantias ni resultados inventados; CTA solo a rutas existentes.
+  9. Proyectos del Issue #10: cada tarjeta declara estado (Demo/Concepto/
+     Prototipo/Entregado), Marea Bistro se identifica como demo ficticia con
+     enlace externo valido, y no hay metricas, testimonios ni resultados inventados.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -186,6 +189,55 @@ def check_issue9_services(failures: list[str]) -> None:
             failures.append(f"falta la regla CSS necesaria para servicios: {css_marker}")
 
 
+def check_issue10_projects(failures: list[str]) -> None:
+    """Aceptacion del Issue #10: proyectos con estado explicito, sin inventos."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="proyectos"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion <section id="proyectos"> en index.html')
+        return
+    section = match.group(1)
+
+    blocks = re.findall(r'<article class="project card">(.*?)</article>', section, re.S)
+    if len(blocks) < 2:
+        failures.append(f"proyectos debe mostrar al menos 2 tarjetas (hay {len(blocks)})")
+
+    for i, block in enumerate(blocks, start=1):
+        if not re.search(r">(Demo|Concepto|Prototipo|Entregado)<", block):
+            failures.append(f"la tarjeta de proyecto {i} no declara un estado valido (Demo/Concepto/Prototipo/Entregado)")
+        link = re.search(r'<a class="project-link"[^>]*>([^<]+)</a>', block)
+        if not link or not link.group(1).strip():
+            failures.append(f"la tarjeta de proyecto {i} no tiene un enlace con texto accesible")
+
+    if "prototipo" not in section.lower():
+        failures.append("la intro de proyectos debe enumerar el estado prototipo")
+
+    for i, block in enumerate(blocks, start=1):
+        if 'aria-hidden="true"' not in block:
+            failures.append(f"la tarjeta de proyecto {i} debe marcar su arte decorativo aria-hidden")
+        if 'target="_blank"' in block and 'rel="noopener"' not in block:
+            failures.append(f"la tarjeta de proyecto {i} abre enlace externo sin rel=noopener")
+
+    marea = next((b for b in blocks if "Marea Bistro" in b), None)
+    if marea is None:
+        failures.append("proyectos debe conservar la tarjeta Marea Bistro auditada")
+    else:
+        if "ficticio" not in marea.lower():
+            failures.append("Marea Bistro debe identificarse como demo ficticia")
+        if 'href="https://' not in marea:
+            failures.append("el enlace de la demo Marea Bistro debe ser externo y valido (https)")
+
+    low = section.lower()
+    if re.search(r"\d+(?:\.\d+)?\s*%", section):
+        failures.append("proyectos no debe afirmar metricas con porcentajes")
+    for marker in ("testimonio", "casos de éxito", "caso de exito", "clientes satisfechos"):
+        if marker in low:
+            failures.append(f"proyectos contiene una afirmacion no sustentada: {marker}")
+
+
 def check_contrast(failures: list[str]) -> None:
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
     # Las reglas oscuras de las tarjetas deben usar variables claras.
@@ -231,6 +283,7 @@ def main() -> int:
     check_privacy(failures)
     check_issue8_homepage(failures)
     check_issue9_services(failures)
+    check_issue10_projects(failures)
     check_contrast(failures)
     check_brand_tokens(failures)
     if failures:
