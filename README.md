@@ -52,11 +52,13 @@ the restrained `.wave` primitive.
 
 - `logo.svg`: variante principal (símbolo + "GEOS Digital").
 - `logo-compact.svg`: variante compacta (símbolo).
+- `favicon.svg`: favicon SVG derivado del mismo símbolo compacto
+  (Issue #27), local y sin dependencias externas.
 
 El logo integrado en el HTML usa las variables de la paleta (`--violet`,
 `--tech`, `--cta` e `--ink`), por lo que se adapta a los temas oscuro y
-claro. El archivo `logo-compact.svg` se publica como icono
-(`rel="icon"`).
+claro. El favicon es `favicon.svg`, derivado del mismo símbolo compacto,
+y se declara en el `<head>` de `index.html` con `rel="icon"`.
 
 # Trigger CI for PR #17 merge
 # CI trigger
