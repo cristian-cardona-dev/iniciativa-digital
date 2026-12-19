@@ -24,7 +24,7 @@ Palette (exact reference values):
 | `--surface` | `#1F1F2E` | Card, panel and input surfaces |
 | `--ink` | `#F5F7FF` | Primary text / contrast |
 | `--muted` | `#B3BDD2` | Secondary text (not for long body copy over neon) |
-| `--violet` | `#6A00FF` | Violet accent |
+| `--violet` | `#7D2AFF` | Violet accent (lightened from `#6A00FF` in Issue #13 for AA large-text contrast on `--bg`) |
 | `--magenta` | `#D930FF` | Magenta accent |
 | `--cta` | `#FF2E8A` | CTA accent (buttons/CTAs use dark text on it) |
 | `--tech` | `#00E5FF` | Technology accent (decoration, lines and focus) |

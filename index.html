@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Iniciativa abierta para crear sistemas, sitios web e inteligencia artificial que resuelvan necesidades reales.">
+  <meta name="description" content="Geos Digital: servicios de IA, automatización y contenido, proyectos y contacto. Iniciativa abierta para resolver necesidades reales en comunidad.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://cristian-cardona-dev.github.io/iniciativa-digital/">
   <meta name="theme-color" content="#0B0B1A">
   <meta property="og:title" content="Geos Digital — Soluciones en comunidad">
   <meta property="og:description" content="Sistemas, sitios web e IA para necesidades reales, con revisión humana.">
@@ -26,15 +28,15 @@
   --ink:#F5F7FF;
   --muted:#B3BDD2;
   --line:rgba(245,247,255,.14);
-  --violet:#6A00FF;
+  --violet:#7D2AFF;
   --magenta:#D930FF;
   --cta:#FF2E8A;
   --tech:#00E5FF;
-  --violet-soft:rgba(106,0,255,.18);
+  --violet-soft:rgba(125,42,255,.18);
   --magenta-soft:rgba(217,48,255,.18);
   --cta-soft:rgba(255,46,138,.18);
   --tech-soft:rgba(0,229,255,.18);
-  --tint-1:rgba(106,0,255,.22);
+  --tint-1:rgba(125,42,255,.22);
   --tint-2:rgba(217,48,255,.20);
   --tint-3:rgba(255,46,138,.18);
 
@@ -64,8 +66,8 @@
   --shadow-2:0 24px 60px rgba(0,0,0,.45);
 
   /* Gradientes */
-  --grad-brand:linear-gradient(135deg,#6A00FF,#D930FF);
-  --grad-tech:linear-gradient(135deg,#00E5FF,#6A00FF);
+  --grad-brand:linear-gradient(135deg,#7D2AFF,#D930FF);
+  --grad-tech:linear-gradient(135deg,#00E5FF,#7D2AFF);
   --grad-cta:linear-gradient(135deg,#FF2E8A,#D930FF);
 
   /* Enfoque */
@@ -84,13 +86,14 @@ body.light{
   --bg:#f4f7fb;
   --surface:#ffffff;
   --ink:#18223a;
-  --muted:#66728a;
+  --muted:#5B677F;
   --line:#dde4ef;
-  --violet-soft:rgba(93,99,217,.14);
+  --tech:#007A99;
+  --violet-soft:rgba(125,42,255,.14);
   --magenta-soft:rgba(217,48,255,.14);
   --cta-soft:rgba(255,46,138,.14);
   --tech-soft:rgba(0,229,255,.14);
-  --tint-1:rgba(93,99,217,.12);
+  --tint-1:rgba(125,42,255,.12);
   --tint-2:rgba(217,48,255,.14);
   --tint-3:rgba(255,46,138,.14);
   --shadow-1:0 8px 24px rgba(24,34,58,.10);
@@ -102,7 +105,7 @@ body.light{
    ========================================================================== */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-body);background:radial-gradient(600px 320px at 15% -5%,rgba(106,0,255,.25),transparent 70%),radial-gradient(700px 360px at 90% 0%,rgba(0,229,255,.18),transparent 70%),radial-gradient(800px 400px at 50% 110%,rgba(217,48,255,.16),transparent 70%),var(--bg);color:var(--ink);line-height:1.5}
+body{margin:0;font-family:var(--font-body);background:radial-gradient(600px 320px at 15% -5%,rgba(125,42,255,.25),transparent 70%),radial-gradient(700px 360px at 90% 0%,rgba(0,229,255,.18),transparent 70%),radial-gradient(800px 400px at 50% 110%,rgba(217,48,255,.16),transparent 70%),var(--bg);color:var(--ink);line-height:1.5}
 h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);line-height:1.15;margin:0}
 h1{font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.04em}
 h2{font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.03em}
@@ -115,6 +118,10 @@ ul{margin:0;padding:0}
 
 :focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 
+/* Enlace de salto para navegación por teclado */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus-visible{position:static;width:auto;height:auto;padding:10px 14px;background:var(--cta);color:#0B0B1A;font-weight:800}
+
 /* ==========================================================================
    Utilidades de layout
    ========================================================================== */
@@ -125,7 +132,7 @@ ul{margin:0;padding:0}
    ========================================================================== */
 .topbar{min-height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-2) var(--space-4);border-bottom:var(--border)}
 .brand{display:flex;align-items:center;gap:var(--space-2)}
-.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#0B0B1A;background:var(--grad-brand);box-shadow:0 8px 20px rgba(106,0,255,.35)}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#0B0B1A;background:var(--grad-brand);box-shadow:0 8px 20px rgba(125,42,255,.35)}
 .brand small{display:block;color:var(--muted);font-size:10px;font-weight:600}
 .nav{display:flex;align-items:center;gap:var(--space-4);font-size:14px;color:var(--muted)}
 .nav a{transition:color .2s ease}
@@ -279,7 +286,6 @@ section{padding:42px 0;border-top:var(--border)}
 .step span{color:var(--tech);font-weight:800}
 .step b{display:block;margin:10px 0 5px}
 .step p{color:var(--muted);font-size:13px}
-  .content-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.note{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}.note b{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}.note p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .agreement{margin-top:14px;padding:14px;border-radius:12px;background:var(--violet-soft);color:var(--muted);font-size:13px}
 .agreement b{color:var(--ink)}
 
@@ -297,7 +303,7 @@ section{padding:42px 0;border-top:var(--border)}
   .hero{grid-template-columns:1fr}
   .demo{max-width:680px}
   .paths{grid-template-columns:1fr}
-  .needs,.projects,.about{grid-template-columns:1fr}.content-notes{grid-template-columns:1fr}
+  .needs,.projects,.about{grid-template-columns:1fr}
   .pillars{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
   .nav a:not(.nav-cta){display:none}
@@ -327,9 +333,10 @@ section{padding:42px 0;border-top:var(--border)}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="shell">
-    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span>Geos Digital<small>Soluciones en comunidad</small></span></a><nav class="nav"><a href="#servicios">Servicios</a><a href="#contenido">Contenido</a><a href="#soluciones">Soluciones</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a class="nav-cta" href="#sumate">Súmate</a></nav><button class="theme" id="theme" type="button" aria-label="Cambiar tema">◐</button></header>
-    <main><section class="hero"><div><div class="eyebrow">Personas + tecnología + colaboración</div><h1>Soluciones útiles,<br><em>hechas en comunidad.</em></h1><p class="lead">Unimos a personas con distintas habilidades para crear sistemas, sitios web e inteligencia artificial que resuelvan necesidades reales.</p><div class="actions"><a class="btn primary" href="#soluciones">Explorar soluciones ↓</a><a class="btn soft" href="#nosotros">Conocer la iniciativa</a></div><p class="micro">No necesitas saber de tecnología para aportar una buena idea.</p></div>
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span>Geos Digital<small>Soluciones en comunidad</small></span></a><nav class="nav"><a href="#servicios">Servicios</a><a href="#soluciones">Soluciones</a><a href="#proyectos">Proyectos</a><a href="#contenido">Contenido</a><a href="#nosotros">Nosotros</a><a class="nav-cta" href="#sumate">Súmate</a></nav><button class="theme" id="theme" type="button" aria-label="Cambiar tema">◐</button></header>
+    <main id="main-content" tabindex="-1"><section class="hero"><div><div class="eyebrow">Personas + tecnología + colaboración</div><h1>Soluciones útiles,<br><em>hechas en comunidad.</em></h1><p class="lead">Unimos a personas con distintas habilidades para crear sistemas, sitios web e inteligencia artificial que resuelvan necesidades reales.</p><div class="actions"><a class="btn primary" href="#soluciones">Explorar soluciones ↓</a><a class="btn soft" href="#nosotros">Conocer la iniciativa</a></div><p class="micro">No necesitas saber de tecnología para aportar una buena idea.</p></div>
       <aside class="demo glass" aria-label="Ejemplo conceptual de inteligencia artificial"><div class="demo-window"><div class="demo-head"><div class="demo-brand">✦ Así podría ayudar la IA</div><div class="badge demo-state">Ejemplo guiado</div></div><p class="demo-label">Elige una necesidad</p><div class="chips"><button class="chip active" data-case="reserve">Responder reservas</button><button class="chip" data-case="requests">Ordenar solicitudes</button><button class="chip" data-case="catalog">Encontrar información</button></div><div class="chat"><div class="bubble user" id="q">¿Tienen una mesa para cuatro el sábado a las ocho?</div><div class="bubble assistant"><strong>ASISTENTE IA · BORRADOR</strong><span id="answer">Detecto una solicitud de reserva. Falta confirmar la fecha exacta y el nombre de contacto.</span><div class="suggestion" id="suggestion">¡Claro! ¿Te refieres a este sábado? ¿A nombre de quién la reservamos?</div></div></div><div class="review"><span><b>La persona revisa</b> antes de enviar.</span><button type="button">Editar borrador</button></div></div></aside>
     </section>
     <div class="wave" aria-hidden="true"></div>
@@ -341,11 +348,18 @@ section{padding:42px 0;border-top:var(--border)}
 <article class="need card"><span>03 / Contenido</span><h3>Vídeo, imágenes y web</h3><p><b>Problema:</b> publicar de forma constante con recursos limitados deja las redes y la web sin actualizar.</p><p><b>Enfoque:</b> producción asistida por IA —piezas verticales subtituladas, packs de imágenes, carruseles o una landing responsive— revisada por personas antes de publicarse.</p><p><b>Entregable:</b> las piezas acordadas en los formatos pedidos —por ejemplo, un vídeo vertical subtitulado, un pack de imágenes o una landing— y, si aplica, una página responsive con contacto por correo.</p><span class="badge">Estado: disponible para piezas concretas</span><a class="nextstep" href="#contacto">Pedir una pieza ↗</a></article>
 <article class="need card"><span>04 / Crecimiento</span><h3>Medir para decidir</h3><p><b>Problema:</b> invertir tiempo o dinero sin saber qué funcionó ni qué repetir.</p><p><b>Enfoque:</b> definir con quien encarga el trabajo qué indicadores importan desde el inicio, medir el uso y el impacto de lo construido y revisar los resultados juntos. Es un método de trabajo, no una promesa de resultados.</p><p><b>Entregable:</b> la definición de indicadores y una lectura documentada de los resultados del prototipo con los próximos pasos acordados.</p><span class="badge">Estado: método de medición</span><a class="nextstep" href="#contacto">Definir qué medir ↗</a></article>
 </div><p class="micro"><b>SocialOps</b> es la capacidad de operaciones de contenido de GEOS Digital —planificación, producción asistida, revisión editorial y publicación controlada—. Está en desarrollo dentro de la iniciativa: en <a href="#proyectos">Proyectos</a> se distingue qué es demo, prototipo o capacidad en curso, y no se afirma que una integración concreta esté en producción si no hay evidencia visible.</p></section>
-    <section id="contenido"><div class="section-head"><div><div class="eyebrow">SocialOps · Guía de campaña</div><h2>Contenido que enseña y crece.</h2><p>Showcase editorial de Geos Digital: formatos, temas y voz para publicar con constancia.</p></div></div><div class="steps"><div class="step"><span>01</span><b>Reels y vídeo corto</b><p>Idea única en vertical, con subtítulos y un siguiente paso claro.</p></div><div class="step"><span>02</span><b>Carruseles</b><p>Guías paso a paso que se guardan y explican un tema completo.</p></div><div class="step"><span>03</span><b>Posts</b><p>Mensajes directos para presentar proyectos, resultados y aprendizajes.</p></div><div class="step"><span>04</span><b>Stories</b><p>Actualizaciones breves, encuestas y contexto detrás de cada entrega.</p></div></div><div class="content-notes"><div class="note"><b>Voz de la marca</b><p>Profesional, cercana, directa, moderna, confiable y orientada a la acción.</p></div><div class="note"><b>Temas centrales</b><p>Inteligencia artificial, automatización, contenido digital, marketing con IA y crecimiento.</p></div><div class="note"><b>Hashtags de referencia</b><p>#GEOSDigital #SocialOps #IA #Automatización #ContenidoDigital #MarketingIA #Crecimiento</p></div></div></section>
-    <section id="proyectos"><div class="section-head"><div><div class="eyebrow">Prueba y explora</div><h2>Proyectos y conceptos.</h2><p>Cada proyecto indica su estado —demo, prototipo, concepto o trabajo entregado— para distinguir una muestra de un caso real. Cuando se incluya trabajo real de clientes, solo se publicará con permiso y datos aprobados.</p></div></div><div class="projects"><article class="project card"><div class="project-art" aria-hidden="true"></div><div class="project-copy"><span class="badge">Demo</span><h3>Marea Bistro</h3><p>Una web de demostración para un bistró ficticio. No es un cliente real ni un trabajo entregado: sirve para mostrar cómo podría verse una presencia web completa.</p><a class="project-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero" target="_blank" rel="noopener" aria-label="Visitar demo de Marea Bistro (sitio ficticio, se abre en una pestaña nueva)">Visitar demo ↗</a></div></article><article class="project card"><div class="project-art" aria-hidden="true"></div><div class="project-copy"><span class="badge">Concepto</span><h3>Asistente para tareas repetitivas</h3><p>Concepto en desarrollo dentro de la iniciativa: clasificar solicitudes y preparar respuestas con revisión humana. Todavía no es un servicio entregado a un cliente.</p><a class="project-link" href="#sumate" aria-label="Explorar colaboración para el concepto de asistente">Explorar colaboración ↗</a></div></article></div></section>
-    <section id="nosotros"><div class="about"><div><div class="eyebrow">Nosotros</div><h2>Una iniciativa abierta a más voces.</h2><p>Conectamos a quienes conocen un problema con quienes pueden ayudar a resolverlo desde tecnología, diseño, sector, investigación o comunicación.</p></div><div class="roles"><span class="role">Desarrollo</span><span class="role">Diseño</span><span class="role">Conocimiento de sector</span><span class="role">Investigación</span><span class="role">Pruebas</span><span class="role">Comunicación</span></div></div></section>
+    <section id="proyectos"><div class="section-head"><div><div class="eyebrow">Prueba y explora</div><h2>Proyectos y conceptos.</h2><p>Cada proyecto indica su estado —demo, prototipo, concepto o trabajo entregado— para distinguir una muestra de un caso real. Cuando se incluya trabajo real de clientes, solo se publicará con permiso y datos aprobados.</p></div></div><div class="projects">
+<article class="project card"><div class="project-art" aria-hidden="true"></div><div class="project-copy"><span class="badge">Demo</span><h3>Marea Bistro</h3><p>Una web de demostración para un bistró ficticio. No es un cliente real ni un trabajo entregado: sirve para mostrar cómo podría verse una presencia web completa.</p><a class="project-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero" target="_blank" rel="noopener" aria-label="Visitar demo de Marea Bistro (sitio ficticio, se abre en una pestaña nueva)">Visitar demo ↗</a></div></article>
+<article class="project card"><div class="project-art" aria-hidden="true"></div><div class="project-copy"><span class="badge">Concepto</span><h3>Asistente para tareas repetitivas</h3><p>Concepto en desarrollo dentro de la iniciativa: clasificar solicitudes y preparar respuestas con revisión humana. Todavía no es un servicio entregado a un cliente.</p><a class="project-link" href="#sumate" aria-label="Explorar colaboración para el concepto de asistente">Explorar colaboración ↗</a></div></article>
+</div></section>
+    <section id="contenido"><div class="section-head"><div><div class="eyebrow">Contenido con criterio editorial</div><h2>Formas breves de explicar lo que hacemos.</h2><p>Los formatos que usamos para contar ideas de IA, automatización y crecimiento sin ruido: cada pieza se planifica, se produce con ayuda de IA y la revisa una persona antes de publicarse.</p></div></div><div class="needs">
+<article class="need card"><span>01 / Reels</span><h3>Vídeos cortos educativos</h3><p>Qué es: una pieza vertical breve que explica una idea en menos de un minuto. Para qué: acercar un tema sin exigir una lectura larga.</p><span class="badge">Ejemplo ilustrativo</span><p><i>«Tres frases para explicar qué hace la automatización en una pyme, sin humo.»</i></p><a class="nextstep" href="#contacto">Pedir un vídeo ↗</a></article>
+<article class="need card"><span>02 / Carruseles</span><h3>Carruseles paso a paso</h3><p>Qué es: una secuencia de imágenes que desarrolla una idea en orden. Para qué: guardar y compartir explicaciones secuenciales, como un mini-tutorial.</p><span class="badge">Ejemplo ilustrativo</span><p><i>«1/5 El problema · 2/5 La idea · 3/5 El prototipo · 4/5 Lo que aprendimos · 5/5 Siguiente paso»</i></p><a class="nextstep" href="#contacto">Pedir un carrusel ↗</a></article>
+<article class="need card"><span>03 / Posts</span><h3>Posts breves y directos</h3><p>Qué es: una publicación corta de texto e imagen para anunciar o explicar algo concreto. Para qué: mantener presencia con mensajes claros y útiles.</p><span class="badge">Ejemplo ilustrativo</span><p><i>«Hoy: cómo elegimos la primera tarea para automatizar en un equipo pequeño.»</i></p><a class="nextstep" href="#contacto">Pedir un post ↗</a></article>
+<article class="need card"><span>04 / Historias</span><h3>Historias para conversar</h3><p>Qué es: un formato breve y directo para abrir una conversación. Para qué: preguntar, recoger ideas y responder a la comunidad sin saturarla.</p><span class="badge">Ejemplo ilustrativo</span><p><i>«¿Qué tarea repetitiva te quita más tiempo esta semana? Cuéntanos.»</i></p><a class="nextstep" href="#contacto">Empezar una conversación ↗</a></article>
+</div><div class="steps"><div class="step"><span>01</span><b>Planificar</b><p>Tema, audiencia y formato con criterio editorial.</p></div><div class="step"><span>02</span><b>Producir con IA</b><p>Borradores de texto, imagen o vídeo asistidos por IA.</p></div><div class="step"><span>03</span><b>Revisar y aprobar</b><p>Una persona revisa y aprueba antes de publicar.</p></div><div class="step"><span>04</span><b>Publicar y revisar</b><p>Publicación controlada y revisión de lo publicado para ajustar el siguiente paso.</p></div></div><p class="micro"><b>SocialOps</b> es la capacidad de GEOS Digital para operar este flujo de contenido de forma sistemática. La producción de piezas concretas (servicio 03) está disponible; el sistema operativo para escalar este flujo es una capacidad interna en desarrollo: los ejemplos de esta sección son ilustrativos y no describen resultados reales de campañas. Hashtags de referencia como metadatos opcionales de descubrimiento (no garantizan alcance): #GEOSDigital #SocialOps #IA #Automatización #ContenidoDigital #MarketingIA #Crecimiento.</p></section><section id="nosotros"><div class="about"><div><div class="eyebrow">Nosotros</div><h2>Una iniciativa abierta a más voces.</h2><p>Conectamos a quienes conocen un problema con quienes pueden ayudar a resolverlo desde tecnología, diseño, sector, investigación o comunicación.</p></div><div class="roles"><span class="role">Desarrollo</span><span class="role">Diseño</span><span class="role">Conocimiento de sector</span><span class="role">Investigación</span><span class="role">Pruebas</span><span class="role">Comunicación</span></div></div></section>
     <section id="sumate"><div class="section-head"><div><div class="eyebrow">Cómo empezar juntos</div><h2>De una necesidad a algo que se pueda probar.</h2></div></div><div class="steps"><div class="step"><span>01</span><b>Compartir el reto</b><p>Cuéntanos a quién afecta y qué cuesta resolver hoy.</p></div><div class="step"><span>02</span><b>Sumar perspectivas</b><p>Incluir perfiles y conocimiento que ayuden a entenderlo.</p></div><div class="step"><span>03</span><b>Probar una idea</b><p>Diseñar un prototipo pequeño y revisable.</p></div><div class="step"><span>04</span><b>Aprender y mejorar</b><p>Probar con personas y decidir próximos pasos.</p></div></div><div class="agreement card"><b>Acuerdos claros desde el inicio:</b> alcance, tiempos, datos, propiedad y condiciones se definen antes de construir.</div></section>
-    <section class="end" id="contacto"><div><div class="eyebrow">El próximo proyecto puede empezar aquí</div><h2>¿Vienes con una idea o con ganas de ayudar?</h2><div class="micro">Viaje de contacto: una necesidad → acuerdos claros → correo (digital.support.geos@gmail.com). La persona revisa cada borrador antes de enviar; esta web no registra seguimiento de datos. Aviso de privacidad: <a href="privacidad.html">ver</a></div></div><a class="btn cta" href="mailto:digital.support.geos@gmail.com?subject=Quiero%20participar">Abrir conversación ↗</a></section>
+    <section class="end" id="contacto"><div><div class="eyebrow">El próximo proyecto puede empezar aquí</div><h2>¿Vienes con una idea o con ganas de ayudar?</h2><p class="micro">Escríbenos contándonos qué necesitas, para quién sería y qué plazo imaginas. Intentamos leer cada mensaje y responder por correo; si tu asunto es urgente, dilo en el asunto.</p></div><a class="btn cta" href="mailto:digital.support.geos@gmail.com?subject=Quiero%20participar">Abrir conversación ↗</a></section>
   </main><footer class="footer"><span>Geos Digital</span><span>Contacto: digital.support.geos@gmail.com</span><a href="privacidad.html">Aviso de privacidad</a></footer></div>
   <script>
     const cases={reserve:{q:'¿Tienen una mesa para cuatro el sábado?',a:'Detecto una solicitud de reserva. Falta confirmar fecha y nombre.',s:'¿A nombre de quién la reservamos?'},requests:{q:'¿Cuándo llega mi pedido?',a:'La consulta requiere consultar una fuente autorizada.',s:'¿Confirmas el correo asociado al pedido?'},catalog:{q:'¿Qué servicio organiza citas?',a:'Conviene conocer el flujo de trabajo antes de recomendar una herramienta.',s:'¿Cuántas personas usarían el sistema?'}};
