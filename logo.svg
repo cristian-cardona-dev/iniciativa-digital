@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 48" width="280" height="48" role="img" aria-labelledby="geos-logo">
+  <title id="geos-logo">GEOS Digital</title>
+  <path d="M4 28 L16 9 L28 28 Z" fill="#7D2AFF"/>
+  <path d="M12 28 L16 15 L20 28 Z" fill="#00E5FF"/>
+  <circle cx="16" cy="9" r="3" fill="#FF2E8A"/>
+  <text x="44" y="33" font-family="Montserrat, Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#F5F7FF">GEOS Digital</text>
+</svg>

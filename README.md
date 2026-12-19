@@ -45,6 +45,19 @@ and `.nav-cta`, `.card` (applied to `.need`, `.path`, `.project`, `.demo`,
 `.agreement`), `.badge`, `.section-head`, `.cta`, the `.glass` modifier and
 the restrained `.wave` primitive.
 
+## Logos
+
+`index.html` integra el logotipo vectorial original de GEOS Digital
+(Issue #26) con el mismo símbolo en las variantes:
+
+- `logo.svg`: variante principal (símbolo + "GEOS Digital").
+- `logo-compact.svg`: variante compacta (símbolo).
+
+El logo integrado en el HTML usa las variables de la paleta (`--violet`,
+`--tech`, `--cta` e `--ink`), por lo que se adapta a los temas oscuro y
+claro. El archivo `logo-compact.svg` se publica como icono
+(`rel="icon"`).
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2
