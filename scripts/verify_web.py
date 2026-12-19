@@ -32,6 +32,13 @@ Comprueba:
      local dentro de .project-art, con alt text, sin hotlinks, y conserva
      la etiqueta Demo y la aclaracion de ficcion.
 
+  14. Proyectos del Issue #29: la tarjeta "Asistente para tareas
+     repetitivas" muestra un mockup local de un asistente conceptual
+     (clasificar una solicitud, preparar una respuesta como borrador y
+     la revision humana antes del envio), con alt text, sin hotlinks,
+     y conserva la etiqueta Concepto y el marcador
+     CONCEPTO / PROTOTIPO NO PRODUCTIVO.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -292,6 +299,65 @@ def check_issue28_demo_image(failures: list[str]) -> None:
         failures.append("la tarjeta Marea Bistro debe conservar la aclaracion de ficcion")
 
 
+def check_issue29_concept_image(failures: list[str]) -> None:
+    """Aceptacion del Issue #29: la tarjeta del concepto muestra un mockup local."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="proyectos"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion <section id="proyectos"> en index.html')
+        return
+    section = match.group(1)
+    blocks = re.findall(r'<article class="project card">(.*?)</article>', section, re.S)
+    block = next((b for b in blocks if "Asistente para tareas repetitivas" in b), None)
+    if block is None:
+        failures.append("proyectos debe conservar la tarjeta 'Asistente para tareas repetitivas'")
+        return
+    art = re.search(r'<div class="project-art"[^>]*>(.*?)</div>', block, re.S)
+    if not art or "<img" not in art.group(1):
+        failures.append("la tarjeta 'Asistente para tareas repetitivas' debe mostrar una imagen dentro de .project-art")
+        return
+    img_tag = re.search(r'<img\b[^>]*>', art.group(1))
+    if not img_tag:
+        failures.append("la tarjeta 'Asistente para tareas repetitivas' debe incluir una etiqueta img")
+        return
+    if "alt=" not in img_tag.group(0):
+        failures.append("la imagen del concepto de asistente debe tener alt text")
+    else:
+        alt_match = re.search(r'alt="([^"]*)"', img_tag.group(0))
+        if alt_match and "revisión humana" not in alt_match.group(1).lower():
+            failures.append("el alt text de la imagen del concepto debe mencionar la revisión humana")
+    src_match = re.search(r'src="([^"]+)"', img_tag.group(0))
+    if not src_match:
+        failures.append("la imagen del concepto de asistente no tiene src")
+    else:
+        src_value = src_match.group(1)
+        if re.match(r"^https?://", src_value):
+            failures.append("la imagen del concepto de asistente no es local (hotlink)")
+        elif not (ROOT / src_value).exists():
+            failures.append(f"la imagen {src_value} no existe en el repositorio")
+    # Etiquetado como CONCEPTO / PROTOTIPO NO PRODUCTIVO y aclaracion de que
+    # el mockup no es un servicio desplegado ni un trabajo de cliente.
+    if ">Concepto<" not in block:
+        failures.append("la tarjeta del concepto debe conservar la etiqueta Concepto")
+    low = block.lower()
+    for marker in ("concepto / prototipo no productivo", "no es un servicio desplegado", "revisión humana"):
+        if marker not in low:
+            failures.append(f"la tarjeta del concepto debe indicar que es un concepto/prototipo no productivo (falta: {marker})")
+    if src_match and not re.match(r"^https?://", src_match.group(1)):
+        asset = ROOT / src_match.group(1)
+        if asset.exists() and asset.suffix.lower() in (".svg", ".htm", ".html"):
+            try:
+                text = asset.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                text = ""
+            for marker in ("CONCEPTO", "PROTOTIPO NO PRODUCTIVO", "Revisión humana"):
+                if marker not in text:
+                    failures.append(f"el asset {src_match.group(1)} debe indicar: {marker}")
+
+
 def check_issue11_showcase(failures: list[str]) -> None:
     """Aceptacion del Issue #11: showcase editorial honesto, sin embeds ni metricas."""
     if not INDEX.exists():
@@ -518,6 +584,7 @@ def main() -> int:
     check_issue9_services(failures)
     check_issue10_projects(failures)
     check_issue28_demo_image(failures)
+    check_issue29_concept_image(failures)
     check_issue11_showcase(failures)
     check_issue12_contact(failures)
     check_issue13_quality(failures)
