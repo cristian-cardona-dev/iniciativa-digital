@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="assistant-concept-title">
+  <title id="assistant-concept-title">Mockup conceptual de un asistente: clasificar una solicitud, preparar una respuesta como borrador y la revisión humana antes del envío</title>
+  <desc>Mockup local de un asistente conceptual para clasificar una tarea repetitiva y preparar una respuesta como borrador, con la revisión humana antes del envío. Etiqueta: CONCEPTO / PROTOTIPO NO PRODUCTIVO.</desc>
+  <rect width="800" height="460" rx="18" fill="#0B0B1A"/>
+  <rect x="40" y="40" width="720" height="380" rx="16" fill="#1F1F2E" stroke="#303b57"/>
+  <text x="64" y="82" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#F5F7FF">Asistente para tareas repetitivas</text>
+  <rect x="640" y="62" width="120" height="26" rx="13" fill="rgba(125,42,255,0.25)"/>
+  <text x="650" y="80" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" fill="#C4B5FD">CONCEPTO</text>
+  <rect x="64" y="110" width="170" height="30" rx="15" fill="rgba(0,229,255,0.12)" stroke="rgba(0,229,255,0.5)"/>
+  <text x="80" y="130" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">Responder reservas</text>
+  <rect x="258" y="110" width="170" height="30" rx="15" fill="rgba(0,229,255,0.12)" stroke="rgba(0,229,255,0.5)"/>
+  <text x="274" y="130" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">Ordenar solicitudes</text>
+  <rect x="452" y="110" width="170" height="30" rx="15" fill="rgba(0,229,255,0.12)" stroke="rgba(0,229,255,0.5)"/>
+  <text x="468" y="130" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">Encontrar información</text>
+  <rect x="560" y="160" width="180" height="48" rx="14" fill="rgba(255,46,138,0.18)"/>
+  <text x="576" y="188" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#F5F7FF">Necesito ordenar</text>
+  <text x="576" y="208" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">una tarea repetitiva del equipo</text>
+  <rect x="64" y="160" width="330" height="48" rx="14" fill="rgba(125,42,255,0.18)"/>
+  <text x="80" y="188" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#F5F7FF">Detecto una solicitud</text>
+  <text x="80" y="208" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">repetitiva y preparo una respuesta como borrador</text>
+  <rect x="64" y="228" width="330" height="42" rx="12" fill="rgba(0,229,255,0.12)"/>
+  <text x="80" y="251" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#F5F7FF">Borrador preparado:</text>
+  <text x="80" y="270" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">falta la revisión humana antes de enviar</text>
+  <rect x="64" y="290" width="660" height="64" rx="14" fill="rgba(125,42,255,0.12)" stroke="#7D2AFF" stroke-width="1"/>
+  <circle cx="110" cy="322" r="13" fill="#7D2AFF"/>
+  <path d="M86 342 q10 -14 24 -14 q14 0 24 14" stroke="#7D2AFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="140" y="326" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#F5F7FF">Revisión humana</text>
+  <text x="140" y="350" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">Una persona revisa el borrador</text>
+  <text x="140" y="368" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">y lo aprueba antes de enviarlo</text>
+  <rect x="560" y="312" width="160" height="36" rx="18" fill="none" stroke="#FF2E8A" stroke-width="1"/>
+  <text x="640" y="336" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#FF2E8A" text-anchor="middle">Enviar borrador</text>
+  <rect x="64" y="390" width="660" height="30" rx="10" fill="rgba(255,255,255,0.04)"/>
+  <text x="400" y="410" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2" text-anchor="middle">CONCEPTO · PROTOTIPO NO PRODUCTIVO</text>
+</svg>
