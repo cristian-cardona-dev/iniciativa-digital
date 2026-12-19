@@ -7,8 +7,8 @@ Comprueba:
   3. Metadatos sociales: og:title, og:description y robots.
   4. Aviso de privacidad: existe privacidad.html con noindex y aviso BORRADOR.
   5. Sin scripts de seguimiento externos.
-  6. Contraste de las tarjetas en modo oscuro: las reglas oscuras de .id-need y .id-path.id-join
-     deben apuntar a variables claras, no a colores oscuros fijos.
+  6. Contraste WCAG computado desde las variables CSS reales en tema oscuro
+     y claro (texto normal >= 4.5:1; acento de titulares grandes >= 3.0:1).
   7. Home del Issue #8: un unico h1, nav/main, hero con CTA primario, footer con ruta de
      contacto, los cuatro pilares exactos (ES/EN), CSS responsive y reduced-motion, y sin
      scripts externos ni anadidos de tracking/analytics/cookies/formularios.
@@ -18,6 +18,15 @@ Comprueba:
   9. Proyectos del Issue #10: cada tarjeta declara estado (Demo/Concepto/
      Prototipo/Entregado), Marea Bistro se identifica como demo ficticia con
      enlace externo valido, y no hay metricas, testimonios ni resultados inventados.
+ 10. Showcase del Issue #11: formatos editoriales con ejemplos etiquetados como
+     ilustrativos, flujo SocialOps con revision y aprobacion humana, hashtags
+     como metadatos opcionales sin promesa de alcance, sin embeds ni metricas.
+ 11. Contacto del Issue #12: guia de que contar en el correo sin promesas de
+     plazo, solo la direccion existente, sin formularios ni trackers, y la
+     privacidad conserva sus placeholders legales sin inventar datos.
+ 12. Calidad del Issue #13: contraste WCAG computado desde las variables CSS
+     (ambos temas), landmarks unicos, jerarquia de encabezados sin saltos,
+     anchors internas resueltas, enlace de salto, metadatos semanticos.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -238,25 +247,204 @@ def check_issue10_projects(failures: list[str]) -> None:
             failures.append(f"proyectos contiene una afirmacion no sustentada: {marker}")
 
 
+def check_issue11_showcase(failures: list[str]) -> None:
+    """Aceptacion del Issue #11: showcase editorial honesto, sin embeds ni metricas."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="contenido"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion <section id="contenido"> en index.html')
+        return
+    section = match.group(1)
+    low = section.lower()
+
+    blocks = re.findall(r'<article class="need card">(.*?)</article>', section, re.S)
+    if len(blocks) < 3:
+        failures.append(f"el showcase debe tener al menos 3 tarjetas de formato (hay {len(blocks)})")
+    for i, block in enumerate(blocks, start=1):
+        if "Ejemplo ilustrativo" not in block:
+            failures.append(f"la tarjeta de formato {i} no etiqueta su ejemplo como ilustrativo")
+        if 'href="#contacto"' not in block:
+            failures.append(f"la tarjeta de formato {i} no enlaza a #contacto")
+
+    if 'id="contacto"' not in html:
+        failures.append("el showcase enlaza a #contacto pero ese destino no existe")
+
+    if "capacidad interna en desarrollo" not in low:
+        failures.append("el showcase debe describir SocialOps como capacidad interna en desarrollo")
+
+    for marker in ("SocialOps", "revisa", "aprob"):
+        if marker.lower() not in low:
+            failures.append(f"el showcase debe describir el flujo SocialOps con revision/aprobacion humana (falta: {marker})")
+
+    if "#GEOSDigital" not in section or "no garantizan alcance" not in low:
+        failures.append("los hashtags deben presentarse como metadatos opcionales sin promesa de alcance")
+
+    if "<iframe" in low or 'src="http' in low:
+        failures.append("el showcase no debe incrustar feeds ni widgets externos")
+
+    if re.search(r"\d+(?:\.\d+)?\s*%", section):
+        failures.append("el showcase no debe afirmar metricas con porcentajes")
+    for marker in ("seguidores", "me gusta", "impresiones"):
+        if marker in low:
+            failures.append(f"el showcase no debe afirmar metricas de audiencia: {marker}")
+
+
+def check_issue12_contact(failures: list[str]) -> None:
+    """Aceptacion del Issue #12: contacto claro, sin promesas ni datos legales inventados."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="contacto"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion de contacto <section id="contacto"> en index.html')
+        return
+    section = match.group(1)
+
+    if "qué necesitas" not in section:
+        failures.append("la seccion de contacto debe guiar que contar en el mensaje")
+    if "Intentamos leer cada mensaje" not in section:
+        failures.append("la seccion de contacto debe explicar que se intentan leer los mensajes")
+    if not re.search(r'<a\b[^>]*class="[^"]*btn\s+cta[^"]*"[^>]*href="mailto:', section):
+        failures.append("el CTA de contacto debe ser un enlace real a mailto")
+
+    for bad in ("responderemos en", "respuesta en menos de", "en 24 horas", "garantizamos respuesta"):
+        if bad in section.lower():
+            failures.append(f"la seccion de contacto promete un plazo no sustentado: {bad}")
+
+    mailtos = re.findall(r'href="(mailto:[^"]+)"', html)
+    if not mailtos:
+        failures.append("index.html debe exponer al menos una ruta de contacto por correo")
+    for href in mailtos:
+        if not href.startswith("mailto:digital.support.geos@gmail.com"):
+            failures.append(f"ruta de contacto no reconocida (no inventar direcciones): {href[:60]}")
+        if "subject=" not in href:
+            failures.append(f"la ruta de contacto debe llevar asunto prellenado: {href[:60]}")
+
+    if re.search(r"<form[\s>]", html, re.I):
+        failures.append("index.html no debe anadir formularios (Issue #12)")
+
+    privacy = PRIVACY.read_text(encoding="utf-8") if PRIVACY.exists() else ""
+    if "[pendiente de definir]" not in privacy:
+        failures.append("privacidad.html debe conservar los placeholders legales sin inventar datos")
+
+
+def _relative_luminance(hex_color: str) -> float:
+    raw = hex_color.lstrip("#")
+    def channel(start: int) -> float:
+        value = int(raw[start:start + 2], 16) / 255
+        return value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
+    return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4)
+
+
+def _contrast_ratio(fg: str, bg: str) -> float:
+    l1, l2 = sorted((_relative_luminance(fg), _relative_luminance(bg)), reverse=True)
+    return (l1 + 0.05) / (l2 + 0.05)
+
+
+def _css_hex_vars(block: str) -> dict[str, str]:
+    return dict(re.findall(r'(--[a-z0-9-]+):\s*(#[0-9a-fA-F]{6})', block))
+
+
 def check_contrast(failures: list[str]) -> None:
+    """Contraste WCAG computado desde las variables reales (oscuro y claro)."""
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
-    # Las reglas oscuras de las tarjetas deben usar variables claras.
-    if re.search(r'data-theme="dark"\] \.id-need\{color:#[0-9a-fA-F]{6}\}', html):
-        failures.append("modo oscuro: .id-need usa un color fijo en vez de var(--ink)")
-    # .id-path.id-join es una excepcion intencionada: el lima conserva texto oscuro.
-    # Solo falla si el color fijo es claro (ej. #f2f4ff) sobre el fondo lima.
-    m = re.search(r'data-theme="dark"\] \.id-path\.id-join,#\S+ \.id-path\.id-join \*\{color:(#[0-9a-fA-F]{6})\}', html)
-    if m and m.group(1).lower() in ("#f2f4ff", "#ffffff", "#ffffff"):
-        failures.append("modo oscuro: .id-path.id-join usa un color claro sobre fondo lima")
-    # El fondo de las tarjetas debe seguir siendo oscuro.
-    if re.search(r'--need-one:#[0-9a-fA-F]{6}', html) and re.search(r'--ink:#[0-9a-fA-F]{6}', html):
-        pass  # variables presentes; el navegador mide el contraste real
+    root_match = re.search(r":root\{(.*?)\n\}", html, re.S)
+    light_match = re.search(r"body\.light\{(.*?)\n\}", html, re.S)
+    if not root_match:
+        failures.append("no se encontro el bloque :root de tokens en index.html")
+        return
+    dark = _css_hex_vars(root_match.group(1))
+    light = {**dark, **(_css_hex_vars(light_match.group(1)) if light_match else {})}
+
+    # Texto normal: AA >= 4.5. Texto CTA oscuro sobre --cta: >= 4.5.
+    # Acento violeta (titulares grandes): AA texto grande >= 3.0.
+    text_pairs = (("--ink", "--bg"), ("--muted", "--bg"), ("--ink", "--surface"), ("--muted", "--surface"))
+    for theme_name, theme in (("oscuro", dark), ("claro", light)):
+        for fg_name, bg_name in text_pairs:
+            fg, bg = theme.get(fg_name), theme.get(bg_name)
+            if not fg or not bg:
+                failures.append(f"tema {theme_name}: falta la variable {fg_name} o {bg_name}")
+                continue
+            ratio = _contrast_ratio(fg, bg)
+            if ratio < 4.5:
+                failures.append(f"tema {theme_name}: contraste {fg_name} sobre {bg_name} = {ratio:.2f} (< 4.5)")
+        cta = theme.get("--cta")
+        if not cta:
+            failures.append(f"tema {theme_name}: falta la variable --cta")
+        elif _contrast_ratio("#0B0B1A", cta) < 4.5:
+            failures.append(f"tema {theme_name}: texto oscuro sobre --cta < 4.5")
+        violet, bg = theme.get("--violet"), theme.get("--bg")
+        if violet and bg and _contrast_ratio(violet, bg) < 3.0:
+            failures.append(f"tema {theme_name}: acento --violet sobre --bg < 3.0 para texto grande")
+        tech = theme.get("--tech")
+        for bg_name in ("--bg", "--surface"):
+            bgv = theme.get(bg_name)
+            if tech and bgv and _contrast_ratio(tech, bgv) < 4.5:
+                failures.append(f"tema {theme_name}: --tech sobre {bg_name} < 4.5")
+
+
+def check_issue13_quality(failures: list[str]) -> None:
+    """Calidad tecnica determinista del Issue #13: estructura, anclas, metadatos."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    low = html.lower()
+
+    if '<html lang="es"' not in low:
+        failures.append('falta lang="es" en <html>')
+    if 'name="viewport"' not in low:
+        failures.append("falta el meta viewport responsive")
+    if 'name="color-scheme"' not in low:
+        failures.append("falta el meta color-scheme")
+    if 'rel="canonical"' not in low:
+        failures.append("falta el enlace canonico")
+    if not re.search(r"<title>[^<]{3,}</title>", html):
+        failures.append("falta un <title> con contenido")
+    if 'name="description"' not in low:
+        failures.append("falta el meta description")
+
+    for tag in ("header", "nav", "main", "footer"):
+        count = len(re.findall(rf"<{tag}[\s>]", html))
+        if count != 1:
+            failures.append(f"debe haber exactamente un <{tag}> (hay {count})")
+
+    html_no_comments = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    levels = [int(m) for m in re.findall(r"<h([1-6])[\s>]", html_no_comments)]
+    if not levels or levels[0] != 1:
+        failures.append("la jerarquia de encabezados debe empezar en h1")
+    for prev, cur in zip(levels, levels[1:]):
+        if cur > prev + 1:
+            failures.append(f"salto de jerarquia de encabezados h{prev} -> h{cur}")
+            break
+
+    ids = set(re.findall(r'id="([^"]+)"', html))
+    for anchor in re.findall(r'href="#([^"]+)"', html):
+        if anchor and anchor not in ids:
+            failures.append(f"enlace interno sin destino: #{anchor}")
+    if 'class="skip-link"' not in html or 'href="#main-content"' not in html or 'id="main-content"' not in html:
+        failures.append("falta el enlace de salto al contenido principal")
+
+    for link in re.findall(r"<a\b[^>]*>(.*?)</a>", html, re.S):
+        text = re.sub(r"<[^>]+>", "", link).strip()
+        if not text:
+            failures.append("hay un enlace sin texto accesible")
+            break
+
+    for img in re.findall(r"<img\b[^>]*>", html):
+        if "alt=" not in img:
+            failures.append("hay una imagen sin texto alternativo")
+            break
 
 
 def check_brand_tokens(failures: list[str]) -> None:
     """Comprobacion aislada del sistema de tokens del Issue #7."""
     html = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
-    palette = ["#0B0B1A", "#6A00FF", "#D930FF", "#FF2E8A", "#00E5FF", "#F5F7FF"]
+    palette = ["#0B0B1A", "#7D2AFF", "#D930FF", "#FF2E8A", "#00E5FF", "#F5F7FF"]
     for value in palette:
         if value.lower() not in html.lower():
             failures.append(f"index.html no define el token de paleta {value}")
@@ -284,6 +472,9 @@ def main() -> int:
     check_issue8_homepage(failures)
     check_issue9_services(failures)
     check_issue10_projects(failures)
+    check_issue11_showcase(failures)
+    check_issue12_contact(failures)
+    check_issue13_quality(failures)
     check_contrast(failures)
     check_brand_tokens(failures)
     if failures:
