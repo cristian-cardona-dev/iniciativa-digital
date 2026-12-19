@@ -39,6 +39,12 @@ Comprueba:
      y conserva la etiqueta Concepto y el marcador
      CONCEPTO / PROTOTIPO NO PRODUCTIVO.
 
+  15. Muestras del Issue #30: el showcase del Issue #11 muestra una
+     muestra visual local para cada formato (Reel, carrusel, post y
+     historia), con alt text, dimensiones width/height y src local,
+     cada tarjeta conserva la etiqueta "Ejemplo ilustrativo" y los
+     assets vectoriales declaran esa etiqueta.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -358,6 +364,61 @@ def check_issue29_concept_image(failures: list[str]) -> None:
                     failures.append(f"el asset {src_match.group(1)} debe indicar: {marker}")
 
 
+def check_issue30_samples(failures: list[str]) -> None:
+    """Aceptacion del Issue #30: muestras visuales de Reels, carruseles, posts y historias."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="contenido"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion <section id="contenido"> en index.html')
+        return
+    section = match.group(1)
+    low = section.lower()
+
+    blocks = re.findall(r'<article class="need card">(.*?)</article>', section, re.S)
+    if len(blocks) < 4:
+        failures.append(f"el showcase debe tener al menos 4 tarjetas de formato (hay {len(blocks)})")
+    for i, block in enumerate(blocks, start=1):
+        if "Ejemplo ilustrativo" not in block:
+            failures.append(f"la tarjeta de formato {i} no etiqueta su ejemplo como ilustrativo")
+        if 'href="#contacto"' not in block:
+            failures.append(f"la tarjeta de formato {i} no enlaza a #contacto")
+        imgs = re.findall(r'<img\b[^>]*>', block)
+        if not imgs:
+            failures.append(f"la tarjeta de formato {i} no muestra una imagen local")
+            continue
+        for img_tag in imgs:
+            if "alt=" not in img_tag:
+                failures.append(f"la imagen de la tarjeta de formato {i} no tiene alt text")
+            alt_match = re.search(r'alt="([^"]*)"', img_tag)
+            if alt_match and not alt_match.group(1).strip():
+                failures.append(f"la imagen de la tarjeta de formato {i} tiene alt text vacio")
+            src_match = re.search(r'src="([^"]+)"', img_tag)
+            if not src_match:
+                failures.append(f"la imagen de la tarjeta de formato {i} no tiene src")
+            else:
+                src_value = src_match.group(1)
+                if re.match(r"^https?://", src_value):
+                    failures.append(f"la imagen de la tarjeta de formato {i} no es local (hotlink)")
+                elif not (ROOT / src_value).exists():
+                    failures.append(f"la imagen {src_value} no existe en el repositorio")
+                elif src_value and (ROOT / src_value).suffix.lower() in (".svg", ".htm", ".html"):
+                    try:
+                        asset_text = (ROOT / src_value).read_text(encoding="utf-8")
+                    except UnicodeDecodeError:
+                        asset_text = ""
+                    if "Ejemplo ilustrativo" not in asset_text:
+                        failures.append(f"el asset {src_value} debe indicar: Ejemplo ilustrativo")
+            if not re.search(r'\bwidth="', img_tag) or not re.search(r'\bheight="', img_tag):
+                failures.append(f"la imagen de la tarjeta de formato {i} debe tener dimensiones width/height")
+
+    for fmt in ("reel", "carrusel", "post", "historia"):
+        if fmt not in low:
+            failures.append(f"el showcase debe reconocer el formato {fmt}")
+
+
 def check_issue11_showcase(failures: list[str]) -> None:
     """Aceptacion del Issue #11: showcase editorial honesto, sin embeds ni metricas."""
     if not INDEX.exists():
@@ -585,6 +646,7 @@ def main() -> int:
     check_issue10_projects(failures)
     check_issue28_demo_image(failures)
     check_issue29_concept_image(failures)
+    check_issue30_samples(failures)
     check_issue11_showcase(failures)
     check_issue12_contact(failures)
     check_issue13_quality(failures)

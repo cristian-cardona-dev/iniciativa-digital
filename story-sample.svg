@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" role="img" aria-labelledby="story-sample-title">
+  <title id="story-sample-title">Muestra ilustrativa de una historia: una pregunta sobre la tarea repetitiva que más tiempo quita esta semana</title>
+  <desc>Muestra ilustrativa local del formato historia: un formato breve y directo para abrir una conversación.</desc>
+  <rect width="720" height="1280" fill="#0B0B1A"/>
+  <rect x="40" y="40" width="640" height="1200" rx="36" fill="#1F1F2E" stroke="#303b57"/>
+  <text x="360" y="220" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#F5F7FF">Una pregunta para la comunidad</text>
+  <text x="360" y="290" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#B3BDD2">«¿Qué tarea repetitiva te quita más tiempo esta semana? Cuéntanos.»</text>
+  <rect x="90" y="430" width="540" height="54" rx="27" fill="rgba(245,247,255,0.04)" stroke="#303b57"/>
+  <text x="180" y="462" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">Escribe tu respuesta…</text>
+  <polygon points="600,457 640,457 620,500" fill="#7D2AFF"/>
+  <text x="360" y="560" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">Sugerencias de la comunidad</text>
+  <text x="360" y="600" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">• La tarea que más tiempo quita</text>
+  <text x="360" y="640" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">• El proceso que se puede mapear</text>
+  <text x="360" y="1180" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#7D2AFF">Ejemplo ilustrativo</text>
+</svg>
