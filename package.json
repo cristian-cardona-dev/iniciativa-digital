@@ -1,0 +1,8 @@
+{
+  "name": "iniciativa-digital",
+  "private": true,
+  "description": "Sitio estático público de Geos Digital. El check ejecuta el verificador documentado en README.",
+  "scripts": {
+    "check": "python scripts/verify_web.py"
+  }
+}
