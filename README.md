@@ -57,8 +57,8 @@ the restrained `.wave` primitive.
 
 El logo integrado en el HTML usa las variables de la paleta (`--violet`,
 `--tech`, `--cta` e `--ink`), por lo que se adapta a los temas oscuro y
-claro. El favicon es `favicon.svg`, derivado del mismo símbolo compacto,
-y se declara en el `<head>` de `index.html` con `rel="icon"`.
+claro. `favicon.svg` y `logo-compact.svg` se declaran en el `<head>`
+de `index.html` con `rel="icon"`.
 
 # Trigger CI for PR #17 merge
 # CI trigger
