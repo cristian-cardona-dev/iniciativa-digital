@@ -28,6 +28,10 @@ Comprueba:
      (ambos temas), landmarks unicos, jerarquia de encabezados sin saltos,
      anchors internas resueltas, enlace de salto, metadatos semanticos.
 
+  13. Proyectos del Issue #28: la tarjeta Marea Bistro muestra una imagen
+     local dentro de .project-art, con alt text, sin hotlinks, y conserva
+     la etiqueta Demo y la aclaracion de ficcion.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -245,6 +249,47 @@ def check_issue10_projects(failures: list[str]) -> None:
     for marker in ("testimonio", "casos de éxito", "caso de exito", "clientes satisfechos"):
         if marker in low:
             failures.append(f"proyectos contiene una afirmacion no sustentada: {marker}")
+
+
+def check_issue28_demo_image(failures: list[str]) -> None:
+    """Aceptacion del Issue #28: la tarjeta Marea Bistro muestra una imagen local."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="proyectos"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion <section id="proyectos"> en index.html')
+        return
+    section = match.group(1)
+    blocks = re.findall(r'<article class="project card">(.*?)</article>', section, re.S)
+    marea = next((b for b in blocks if "Marea Bistro" in b), None)
+    if marea is None:
+        failures.append("proyectos debe conservar la tarjeta Marea Bistro")
+        return
+    art = re.search(r'<div class="project-art"[^>]*>(.*?)</div>', marea, re.S)
+    if not art or "<img" not in art.group(1):
+        failures.append("la tarjeta Marea Bistro debe mostrar una imagen dentro de .project-art")
+        return
+    img_tag = re.search(r'<img\b[^>]*>', art.group(1))
+    if not img_tag:
+        failures.append("la tarjeta Marea Bistro debe incluir una etiqueta img")
+        return
+    if "alt=" not in img_tag.group(0):
+        failures.append("la imagen de Marea Bistro debe tener alt text")
+    src_match = re.search(r'src="([^"]+)"', img_tag.group(0))
+    if not src_match:
+        failures.append("la imagen de Marea Bistro no tiene src")
+    else:
+        src_value = src_match.group(1)
+        if re.match(r"^https?://", src_value):
+            failures.append("la imagen de Marea Bistro no es local (hotlink)")
+        elif not (ROOT / src_value).exists():
+            failures.append(f"la imagen {src_value} no existe en el repositorio")
+    if ">Demo<" not in marea:
+        failures.append("la tarjeta Marea Bistro debe conservar la etiqueta Demo")
+    if "ficticio" not in marea.lower():
+        failures.append("la tarjeta Marea Bistro debe conservar la aclaracion de ficcion")
 
 
 def check_issue11_showcase(failures: list[str]) -> None:
@@ -472,6 +517,7 @@ def main() -> int:
     check_issue8_homepage(failures)
     check_issue9_services(failures)
     check_issue10_projects(failures)
+    check_issue28_demo_image(failures)
     check_issue11_showcase(failures)
     check_issue12_contact(failures)
     check_issue13_quality(failures)
