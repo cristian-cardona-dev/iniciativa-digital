@@ -60,6 +60,15 @@ El logo integrado en el HTML usa las variables de la paleta (`--violet`,
 claro. `favicon.svg` y `logo-compact.svg` se declaran en el `<head>`
 de `index.html` con `rel="icon"`.
 
+## Muestras de contenido (Issue #30)
+
+El showcase del Issue #11 (`#contenido`) incluye una muestra visual
+local para cada formato editorial: `reel-sample.svg` (portada de Reel),
+`carousel-sample.svg` (carrusel breve), `post-sample.svg` (post) y
+`story-sample.svg` (historia). Son archivos SVG originales con el mismo
+sistema de tokens, sin feeds, embeds ni scripts externos, y cada una
+declara la etiqueta "Ejemplo ilustrativo".
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2
