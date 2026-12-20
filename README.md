@@ -47,18 +47,21 @@ the restrained `.wave` primitive.
 
 ## Logos
 
-`index.html` integra el logotipo vectorial original de GEOS Digital
-(Issue #26) con el mismo símbolo en las variantes:
+`index.html` integra el logotipo vectorial de GEOS Digital (Issue #34),
+recreado a partir de la referencia original adjunta a la issue. El logo se
+sirve desde los archivos locales del propio repositorio, sin hotlinks ni
+dependencias externas:
 
-- `logo.svg`: variante principal (símbolo + "GEOS Digital").
-- `logo-compact.svg`: variante compacta (símbolo).
-- `favicon.svg`: favicon SVG derivado del mismo símbolo compacto
-  (Issue #27), local y sin dependencias externas.
+- `logo.svg`: variante principal (símbolo con aro circular glossy
+  violeta a magenta, cinta angular gruesa que conecta tres esferas
+  volumétricas y chevron a la derecha; incluye el wordmark
+  "GEOS Digital" y dimensiones 280×48).
+- `logo-compact.svg`: variante compacta (misma geometría, sin brillos).
+- `favicon.svg`: favicon SVG derivado del mismo símbolo (32×32).
 
-El logo integrado en el HTML usa las variables de la paleta (`--violet`,
-`--tech`, `--cta` e `--ink`), por lo que se adapta a los temas oscuro y
-claro. `favicon.svg` y `logo-compact.svg` se declaran en el `<head>`
-de `index.html` con `rel="icon"`.
+El header y el footer referencian `logo.svg`; el selector de tema usa
+`logo-compact.svg`. `favicon.svg` se declara en el `<head>` de
+`index.html` con `rel="icon"`.
 
 ## Imagen OG (Issue #32)
 
