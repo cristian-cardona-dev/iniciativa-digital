@@ -60,6 +60,14 @@ El logo integrado en el HTML usa las variables de la paleta (`--violet`,
 claro. `favicon.svg` y `logo-compact.svg` se declaran en el `<head>`
 de `index.html` con `rel="icon"`.
 
+## Imagen OG (Issue #32)
+
+`og-image.svg` es el asset local de la imagen social Open Graph: 1200×630,
+basada en el logotipo aprobado en la Issue #26 y en la paleta de los
+tokens. `index.html` la referencia con `og:image`, `og:image:width`,
+`og:image:height`, `og:image:alt` y `twitter:card`/`twitter:image`, usando
+la URL absoluta de GitHub Pages bajo `/iniciativa-digital/`.
+
 ## Muestras de contenido (Issue #30)
 
 El showcase del Issue #11 (`#contenido`) incluye una muestra visual
