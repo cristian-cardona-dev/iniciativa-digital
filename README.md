@@ -29,10 +29,10 @@ Palette (exact reference values):
 | `--cta` | `#FF2E8A` | CTA accent (buttons/CTAs use dark text on it) |
 | `--tech` | `#00E5FF` | Technology accent (decoration, lines and focus) |
 
-Typography: Montserrat for headings, Inter for body/UI. The token stacks are
-`--font-heading` (Montserrat) and `--font-body` (Inter); both fall back to
-system fonts and no external font is loaded (no third-party runtime
-dependency).
+Typography: Bodoni BD BT for headings and body/UI (the requested font,
+issue #40). The token stacks are `--font-heading` (Bodoni BD BT) and
+`--font-body` (Bodoni BD BT); both fall back to system fonts and no external
+font is loaded (no third-party runtime dependency).
 
 Also defined: spacing scale (`--space-1` to `--space-5`), radii
 (`--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`), layout width

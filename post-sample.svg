@@ -3,14 +3,14 @@
   <desc>Muestra ilustrativa local del formato post: una publicación breve de texto e imagen.</desc>
   <rect width="1080" height="1080" fill="#0B0B1A"/>
   <rect x="60" y="60" width="960" height="960" rx="24" fill="#1F1F2E" stroke="#303b57"/>
-  <text x="140" y="150" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">Publicación breve</text>
-  <text x="140" y="210" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#F5F7FF">Hoy: cómo elegimos la primera tarea para automatizar en un equipo pequeño.</text>
-  <text x="140" y="270" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#B3BDD2">Una idea concreta, una tarea acotada y una decisión con las personas.</text>
-  <text x="140" y="350" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">• La tarea repetitiva se acota al flujo real</text>
-  <text x="140" y="390" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">• La decisión se toma con las personas</text>
-  <text x="140" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">• El resultado es un prototipo revisable</text>
+  <text x="140" y="150" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">Publicación breve</text>
+  <text x="140" y="210" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#F5F7FF">Hoy: cómo elegimos la primera tarea para automatizar en un equipo pequeño.</text>
+  <text x="140" y="270" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#B3BDD2">Una idea concreta, una tarea acotada y una decisión con las personas.</text>
+  <text x="140" y="350" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">• La tarea repetitiva se acota al flujo real</text>
+  <text x="140" y="390" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">• La decisión se toma con las personas</text>
+  <text x="140" y="430" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#B3BDD2">• El resultado es un prototipo revisable</text>
   <rect x="760" y="180" width="260" height="300" rx="18" fill="rgba(125,42,255,0.18)" stroke="#7D2AFF" stroke-width="1"/>
-  <text x="890" y="250" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#F5F7FF">Imagen de apoyo</text>
-  <text x="890" y="290" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">pieza de la publicación</text>
-  <text x="540" y="1000" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#7D2AFF">Ejemplo ilustrativo</text>
+  <text x="890" y="250" text-anchor="middle" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#F5F7FF">Imagen de apoyo</text>
+  <text x="890" y="290" text-anchor="middle" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#B3BDD2">pieza de la publicación</text>
+  <text x="540" y="1000" text-anchor="middle" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#7D2AFF">Ejemplo ilustrativo</text>
 </svg>

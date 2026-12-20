@@ -43,7 +43,7 @@
     <path d="M 100 50 L 108 64 L 100 78" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round"/>
   </svg>
   <!-- Propuesta de valor presente en la web (h1 del hero). -->
-  <text x="600" y="300" text-anchor="middle" font-family="Montserrat, Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#F5F7FF">Soluciones útiles,</text>
-  <text x="600" y="380" text-anchor="middle" font-family="Montserrat, Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#7D2AFF">hechas en comunidad.</text>
-  <text x="600" y="450" text-anchor="middle" font-family="Montserrat, Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#B3BDD2">Personas + tecnología + colaboración</text>
+  <text x="600" y="300" text-anchor="middle" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="72" font-weight="800" fill="#F5F7FF">Soluciones útiles,</text>
+  <text x="600" y="380" text-anchor="middle" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="72" font-weight="800" fill="#7D2AFF">hechas en comunidad.</text>
+  <text x="600" y="450" text-anchor="middle" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="600" fill="#B3BDD2">Personas + tecnología + colaboración</text>
 </svg>

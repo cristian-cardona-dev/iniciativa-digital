@@ -65,6 +65,8 @@ Comprueba:
     integra el logo en el header, el footer y el selector de tema,
     sin el bloque genérico del logo anterior.
 
+  19. Tipografia del Issue #40: la fuente solicitada es Bodoni BD BT.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -842,7 +844,7 @@ def check_brand_tokens(failures: list[str]) -> None:
     for value in palette:
         if value.lower() not in html.lower():
             failures.append(f"index.html no define el token de paleta {value}")
-    for family in ("Montserrat", "Inter"):
+    for family in ("Bodoni BD BT",):
         if family not in html:
             failures.append(f"index.html no declara la familia de tipografia {family}")
     if ":focus-visible" not in html:
@@ -854,6 +856,23 @@ def check_brand_tokens(failures: list[str]) -> None:
     for token in ("--bg", "--surface", "--ink", "--cta", "--tech", "--font-heading", "--font-body"):
         if token not in readme:
             failures.append(f"README.md no documenta el token {token}")
+
+
+def check_issue40_typography(failures: list[str]) -> None:
+    """Aceptacion del Issue #40: Bodoni BD BT es la fuente de la web."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    for old in ("Montserrat", "Inter"):
+        if old in html:
+            failures.append(f"index.html debe usar Bodoni BD BT en lugar de {old}")
+    for token in ("--font-heading", "--font-body"):
+        m = re.search(re.escape(token) + r":\s*'([^']+)'", html)
+        if not m:
+            failures.append(f"index.html no declara la pila de familias de {token}")
+        elif m.group(1) != "Bodoni BD BT":
+            failures.append(f"{token} debe empezar por la familia 'Bodoni BD BT'")
 
 
 def main() -> int:
@@ -877,6 +896,7 @@ def main() -> int:
     check_issue13_quality(failures)
     check_contrast(failures)
     check_brand_tokens(failures)
+    check_issue40_typography(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")
