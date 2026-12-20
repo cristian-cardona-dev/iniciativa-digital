@@ -11,7 +11,7 @@
   <rect x="96" y="106" width="20" height="70" rx="6" fill="rgba(0,229,255,0.25)"/>
   <rect x="128" y="80" width="20" height="96" rx="6" fill="rgba(0,229,255,0.15)"/>
   <rect x="160" y="76" width="20" height="100" rx="6" fill="rgba(0,229,255,0.35)"/>
-  <text x="64" y="73" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#7D2AFF">Indicadores definidos</text>
-  <text x="64" y="214" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#F5F7FF">Panel conceptual de indicadores</text>
-  <text x="64" y="234" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" fill="#B3BDD2">ilustrativo: sin datos reales ni cifras presentadas como reales</text>
+  <text x="64" y="73" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#7D2AFF">Indicadores definidos</text>
+  <text x="64" y="214" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#F5F7FF">Panel conceptual de indicadores</text>
+  <text x="64" y="234" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="11" fill="#B3BDD2">ilustrativo: sin datos reales ni cifras presentadas como reales</text>
 </svg>

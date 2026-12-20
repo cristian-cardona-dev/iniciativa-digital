@@ -6,15 +6,15 @@
   <circle cx="66" cy="58" r="20" fill="rgba(125,42,255,0.12)" aria-hidden="true"/>
   <circle cx="440" cy="204" r="24" fill="rgba(0,229,255,0.10)" aria-hidden="true"/>
   <rect x="48" y="50" width="252" height="44" rx="14" fill="rgba(255,46,138,0.18)" stroke="rgba(255,46,138,0.5)"/>
-  <text x="64" y="78" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#B3BDD2">Necesito una reserva para el sábado</text>
+  <text x="64" y="78" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#B3BDD2">Necesito una reserva para el sábado</text>
   <rect x="48" y="106" width="252" height="56" rx="14" fill="rgba(125,42,255,0.18)" stroke="rgba(125,42,255,0.5)"/>
-  <text x="64" y="132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#F5F7FF">Asistente (borrador): falta confirmar la fecha</text>
-  <text x="64" y="154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#B3BDD2">exacta y el nombre de contacto.</text>
+  <text x="64" y="132" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#F5F7FF">Asistente (borrador): falta confirmar la fecha</text>
+  <text x="64" y="154" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#B3BDD2">exacta y el nombre de contacto.</text>
   <rect x="48" y="176" width="200" height="24" rx="12" fill="#7D2AFF" fill-opacity="0.18"/>
-  <text x="64" y="192" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#F5F7FF">Borrador pendiente de revisión humana</text>
+  <text x="64" y="192" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#F5F7FF">Borrador pendiente de revisión humana</text>
   <rect x="356" y="50" width="84" height="132" rx="14" fill="rgba(0,229,255,0.12)" stroke="rgba(0,229,255,0.5)"/>
   <circle cx="398" cy="90" r="13" fill="#00E5FF"/>
   <path d="M389 90 l5 5 l10 -10" stroke="#0B0B1A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="398" y="122" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#F5F7FF">Revisión humana</text>
-  <text x="398" y="142" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" fill="#B3BDD2">una persona aprueba el borrador</text>
+  <text x="398" y="122" text-anchor="middle" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#F5F7FF">Revisión humana</text>
+  <text x="398" y="142" text-anchor="middle" font-family="Bodoni BD BT, 'Segoe UI', Arial, sans-serif" font-size="10" fill="#B3BDD2">una persona aprueba el borrador</text>
 </svg>
