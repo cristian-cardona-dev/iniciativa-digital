@@ -58,11 +58,12 @@ Comprueba:
      sin métricas ficticias.
 
   18. Logotipo del Issue #34: el SVG de la referencia se recrea en
-    assets locales (logo.svg, logo-compact.svg, favicon.svg) con aro
-    circular de degradado magenta/violeta, tres nodos circulares y
-    trazos angulares conectados; index.html integra el logo en el
-    header, el footer y el selector de tema, sin el bloque genérico
-    del logo anterior.
+    assets locales (logo.svg, logo-compact.svg, favicon.svg) con
+    aro circular glossy (violeta a magenta), cinta angular gruesa
+    que conecta tres esferas volumétricas y chevron a la derecha;
+    logo.svg incluye el wordmark y dimensiones 280x48; index.html
+    integra el logo en el header, el footer y el selector de tema,
+    sin el bloque genérico del logo anterior.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -615,18 +616,29 @@ def check_issue34_logo(failures: list[str]) -> None:
             continue
         if "<title" not in text or "<desc" not in text:
             failures.append(f"el asset {name} debe tener title y desc")
-        low = text.lower()
-        for color in ("#d930ff", "#7d2aff"):
-            if color not in low:
-                failures.append(f"el asset {name} no usa el color de la gradacion {color}")
+        # El degradado del aro va de violeta a magenta.
+        i_violet = text.find("#7D2AFF")
+        i_magenta = text.find("#D930FF")
+        if i_violet < 0 or i_magenta < 0 or i_violet > i_magenta:
+            failures.append(f"el asset {name} el degradado debe ir de violeta a magenta")
         if not re.search(r'<circle[^>]*fill="none"[^>]*stroke="url\(#', text):
             failures.append(f"el asset {name} no declara el aro circular con degradado")
-        circles = len(re.findall(r"<circle\b", text))
-        if circles < 4:
-            failures.append(f"el asset {name} debe tener el aro circular y tres nodos (hay {circles})")
-        lines = len(re.findall(r"<line\b", text))
-        if lines < 3:
-            failures.append(f"el asset {name} debe tener al menos tres trazos angulares (hay {lines})")
+        # Tres esferas volumétricas.
+        spheres = len(re.findall(r'<circle[^>]*fill="url\(#', text))
+        if spheres < 3:
+            failures.append(f"el asset {name} debe tener tres esferas volumétricas (hay {spheres})")
+        # Cinta angular gruesa (en logo.svg y logo-compact.svg).
+        if name in ("logo.svg", "logo-compact.svg") and not re.search(r'stroke-width="(1[0-9]|[2-9][0-9])"', text):
+            failures.append(f"el asset {name} debe tener una cinta angular gruesa (stroke-width >= 10)")
+        # Chevron a la derecha.
+        if not re.search(r'<path[^>]*d="M [^"]*L [^"]*L ', text):
+            failures.append(f"el asset {name} debe tener el chevron a la derecha")
+        # logo.svg incluye el wordmark "GEOS Digital".
+        if name == "logo.svg" and "GEOS Digital" not in text:
+            failures.append("logo.svg no incluye el wordmark 'GEOS Digital'")
+        # logo.svg tiene dimensiones estables (280x48) para el .brand-mark.
+        if name == "logo.svg" and (not re.search(r'\bwidth="280"', text) or not re.search(r'\bheight="48"', text)):
+            failures.append("logo.svg debe declarar width=280 height=48 para dimensiones estables en el .brand-mark")
 
 
 def check_issue11_showcase(failures: list[str]) -> None:

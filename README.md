@@ -52,9 +52,11 @@ recreado a partir de la referencia original adjunta a la issue. El logo se
 sirve desde los archivos locales del propio repositorio, sin hotlinks ni
 dependencias externas:
 
-- `logo.svg`: variante principal (símbolo: aro circular con degradado
-  magenta/violeta, tres nodos circulares y trazos angulares conectados).
-- `logo-compact.svg`: variante compacta (misma geometría, sin brillo).
+- `logo.svg`: variante principal (símbolo con aro circular glossy
+  violeta a magenta, cinta angular gruesa que conecta tres esferas
+  volumétricas y chevron a la derecha; incluye el wordmark
+  "GEOS Digital" y dimensiones 280×48).
+- `logo-compact.svg`: variante compacta (misma geometría, sin brillos).
 - `favicon.svg`: favicon SVG derivado del mismo símbolo (32×32).
 
 El header y el footer referencian `logo.svg`; el selector de tema usa
