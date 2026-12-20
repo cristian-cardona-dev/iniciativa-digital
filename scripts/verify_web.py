@@ -57,6 +57,13 @@ Comprueba:
      con aria-hidden; el panel de indicadores se marca como ilustrativo
      sin métricas ficticias.
 
+  18. Logotipo del Issue #34: el SVG de la referencia se recrea en
+    assets locales (logo.svg, logo-compact.svg, favicon.svg) con aro
+    circular de degradado magenta/violeta, tres nodos circulares y
+    trazos angulares conectados; index.html integra el logo en el
+    header, el footer y el selector de tema, sin el bloque genérico
+    del logo anterior.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -575,6 +582,53 @@ def check_issue32_og_image(failures: list[str]) -> None:
                 failures.append(f"el asset del OG contiene una afirmacion no sustentada: {marker}")
 
 
+def check_issue34_logo(failures: list[str]) -> None:
+    """Aceptacion del Issue #34: logotipo GEOS Digital fiel a la referencia."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    # El bloque generico del logo anterior no debe volver a introducirse.
+    for bad in ('M4 28 L16 9 L28 28 Z', 'M12 28 L16 15 L20 28 Z'):
+        if bad in html:
+            failures.append(f"index.html vuelve a contener el bloque generico del logo: {bad}")
+    for name in ("logo.svg", "logo-compact.svg", "favicon.svg"):
+        if not (ROOT / name).exists():
+            failures.append(f"falta el asset del logotipo {name}")
+    if 'src="logo.svg"' not in html:
+        failures.append('index.html no referencia el asset logo.svg')
+    if 'src="logo-compact.svg"' not in html:
+        failures.append('index.html no referencia el asset logo-compact.svg')
+    if 'href="favicon.svg"' not in html:
+        failures.append('index.html no declara el favicon favicon.svg')
+    for name in ("logo.svg", "logo-compact.svg", "favicon.svg"):
+        path = ROOT / name
+        if not path.exists():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            failures.append(f"el asset {name} no es texto legible")
+            continue
+        if not re.search(r"<svg[\s>]", text) or not re.search(r'viewBox="[^"]+"', text):
+            failures.append(f"el asset {name} no es un SVG con viewBox")
+            continue
+        if "<title" not in text or "<desc" not in text:
+            failures.append(f"el asset {name} debe tener title y desc")
+        low = text.lower()
+        for color in ("#d930ff", "#7d2aff"):
+            if color not in low:
+                failures.append(f"el asset {name} no usa el color de la gradacion {color}")
+        if not re.search(r'<circle[^>]*fill="none"[^>]*stroke="url\(#', text):
+            failures.append(f"el asset {name} no declara el aro circular con degradado")
+        circles = len(re.findall(r"<circle\b", text))
+        if circles < 4:
+            failures.append(f"el asset {name} debe tener el aro circular y tres nodos (hay {circles})")
+        lines = len(re.findall(r"<line\b", text))
+        if lines < 3:
+            failures.append(f"el asset {name} debe tener al menos tres trazos angulares (hay {lines})")
+
+
 def check_issue11_showcase(failures: list[str]) -> None:
     """Aceptacion del Issue #11: showcase editorial honesto, sin embeds ni metricas."""
     if not INDEX.exists():
@@ -805,6 +859,7 @@ def main() -> int:
     check_issue30_samples(failures)
     check_issue31_pillar_images(failures)
     check_issue32_og_image(failures)
+    check_issue34_logo(failures)
     check_issue11_showcase(failures)
     check_issue12_contact(failures)
     check_issue13_quality(failures)

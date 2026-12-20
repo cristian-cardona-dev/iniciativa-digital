@@ -1,6 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="geos-compact">
-  <title id="geos-compact">GEOS Digital</title>
-  <path d="M4 28 L16 9 L28 28 Z" fill="#7D2AFF"/>
-  <path d="M12 28 L16 15 L20 28 Z" fill="#00E5FF"/>
-  <circle cx="16" cy="9" r="3" fill="#FF2E8A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="32" height="32" role="img" aria-labelledby="geos-compact-title geos-compact-desc">
+  <title id="geos-compact-title">Logotipo GEOS Digital</title>
+  <desc id="geos-compact-desc">Símbolo GEOS Digital en versión compacta: aro circular con degradado magenta y violeta, tres nodos circulares y trazos angulares conectados en el centro.</desc>
+  <defs>
+    <linearGradient id="geos-ring-compact" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D930FF"/>
+      <stop offset="1" stop-color="#7D2AFF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="url(#geos-ring-compact)" stroke-width="6"/>
+  <g stroke-linecap="round">
+    <line x1="64" y1="64" x2="64" y2="38" stroke="#D930FF" stroke-width="5"/>
+    <line x1="64" y1="64" x2="41.5" y2="51" stroke="#00E5FF" stroke-width="5"/>
+    <line x1="64" y1="64" x2="86.5" y2="51" stroke="#FF2E8A" stroke-width="5"/>
+  </g>
+  <circle cx="64" cy="12" r="6" fill="#D930FF"/>
+  <circle cx="18.97" cy="38" r="6" fill="#7D2AFF"/>
+  <circle cx="113.03" cy="38" r="6" fill="#FF2E8A"/>
 </svg>
