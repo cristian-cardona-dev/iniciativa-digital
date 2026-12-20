@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-image-title og-image-desc">
+  <title id="og-image-title">Geos Digital — Soluciones en comunidad</title>
+  <desc id="og-image-desc">Imagen social Open Graph de 1200x630 con el logotipo GEOS Digital, la paleta de la web y la propuesta de valor: soluciones útiles hechas en comunidad.</desc>
+  <defs>
+    <linearGradient id="og-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B1A"/>
+      <stop offset="1" stop-color="#141B34"/>
+    </linearGradient>
+    <radialGradient id="og-glow-violet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7D2AFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7D2AFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-glow-tech" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00E5FF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="og-glow-cta" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF2E8A" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FF2E8A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og-bg)"/>
+  <circle cx="1060" cy="70" r="270" fill="url(#og-glow-violet)"/>
+  <circle cx="120" cy="580" r="230" fill="url(#og-glow-tech)"/>
+  <circle cx="1010" cy="540" r="190" fill="url(#og-glow-cta)"/>
+  <!-- Logotipo aprobado en la Issue #26 (símbolo + "GEOS Digital"). -->
+  <svg x="80" y="92" width="280" height="48" viewBox="0 0 280 48" role="img" aria-labelledby="og-logo-title">
+    <title id="og-logo-title">GEOS Digital</title>
+    <path d="M4 28 L16 9 L28 28 Z" fill="#7D2AFF"/>
+    <path d="M12 28 L16 15 L20 28 Z" fill="#00E5FF"/>
+    <circle cx="16" cy="9" r="3" fill="#FF2E8A"/>
+    <text x="44" y="33" font-family="Montserrat, Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#F5F7FF">GEOS Digital</text>
+  </svg>
+  <!-- Propuesta de valor presente en la web (h1 del hero). -->
+  <text x="600" y="300" text-anchor="middle" font-family="Montserrat, Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#F5F7FF">Soluciones útiles,</text>
+  <text x="600" y="380" text-anchor="middle" font-family="Montserrat, Inter, Arial, sans-serif" font-size="72" font-weight="800" fill="#7D2AFF">hechas en comunidad.</text>
+  <text x="600" y="450" text-anchor="middle" font-family="Montserrat, Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#B3BDD2">Personas + tecnología + colaboración</text>
+</svg>

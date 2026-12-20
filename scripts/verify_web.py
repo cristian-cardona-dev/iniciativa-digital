@@ -45,6 +45,11 @@ Comprueba:
      cada tarjeta conserva la etiqueta "Ejemplo ilustrativo" y los
      assets vectoriales declaran esa etiqueta.
 
+ 16. Imagen OG del Issue #32: asset local de 1200x630 basado en el
+    logotipo de la Issue #26 y la paleta de la web, con la propuesta
+    de valor presente; index.html declara og:image, dimensiones y
+    twitter:card, sin métricas, clientes ni claims no demostrados.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -419,6 +424,81 @@ def check_issue30_samples(failures: list[str]) -> None:
             failures.append(f"el showcase debe reconocer el formato {fmt}")
 
 
+def check_issue32_og_image(failures: list[str]) -> None:
+    """Aceptacion del Issue #32: imagen OG local de 1200x630 con logo y valor."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    base = "https://cristian-cardona-dev.github.io/iniciativa-digital/"
+    m = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+    if not m:
+        failures.append("index.html no tiene el metadato og:image")
+        return
+    url = m.group(1)
+    if not url.startswith("http"):
+        failures.append("og:image debe ser una URL absoluta")
+    elif not url.startswith(base):
+        failures.append(f"og:image debe apuntar a {base} (hay {url})")
+    for name, expected in (("og:image:width", "1200"), ("og:image:height", "630")):
+        mm = re.search(r'<meta property="%s" content="([^"]+)"' % name, html)
+        if not mm:
+            failures.append(f"index.html no tiene el metadato {name}")
+        elif mm.group(1) != expected:
+            failures.append(f"{name} debe ser {expected} (hay {mm.group(1)})")
+    if 'name="twitter:card" content="summary_large_image"' not in html:
+        failures.append('index.html no tiene twitter:card summary_large_image')
+    m_twitter = re.search(r'<meta name="twitter:image" content="([^"]+)"', html)
+    if not m_twitter or m_twitter.group(1) != url:
+        failures.append("twitter:image debe coincidir con og:image")
+    # La imagen referenciada existe en el repositorio (ruta local, sin hotlink).
+    path_match = re.match(r"^https?://[^/]+/(.+)$", url)
+    if not path_match:
+        failures.append("og:image debe ser una URL con ruta local")
+        return
+    filename = path_match.group(1).rstrip("/").split("/")[-1]
+    asset = ROOT / filename
+    if not asset.exists():
+        failures.append(f"la imagen {filename} no existe en el repositorio")
+        return
+    suffix = asset.suffix.lower()
+    if suffix == ".png":
+        data = asset.read_bytes()
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
+            failures.append("og-image no es un PNG valido")
+        else:
+            width = int.from_bytes(data[16:20], "big")
+            height = int.from_bytes(data[20:24], "big")
+            if (width, height) != (1200, 630):
+                failures.append(f"el PNG del OG debe ser 1200x630 (hay {width}x{height})")
+    elif suffix == ".svg":
+        try:
+            text = asset.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            text = ""
+        if not (re.search(r'\bwidth="1200"', text) and re.search(r'\bheight="630"', text)):
+            failures.append("el SVG del OG debe ser 1200x630 (width=1200 height=630)")
+        for color in ("#0B0B1A", "#7D2AFF", "#00E5FF", "#FF2E8A", "#F5F7FF", "#B3BDD2"):
+            if color not in text:
+                failures.append(f"el SVG del OG no usa el token de paleta {color}")
+        if "GEOS Digital" not in text:
+            failures.append("el SVG del OG no incluye el logotipo GEOS Digital")
+        for value in ("Soluciones", "comunidad"):
+            if value not in text:
+                failures.append(f"el SVG del OG no incluye la propuesta de valor ({value})")
+    else:
+        failures.append(f"el asset del OG no es un SVG ni un PNG (es {suffix})")
+    # Sin métricas, clientes ni claims no demostrados.
+    if suffix in (".svg", ".htm", ".html"):
+        try:
+            text = asset.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            text = ""
+        for marker in ("%", "clientes satisfechos", "testimonio", "resultados garantizados"):
+            if marker in text:
+                failures.append(f"el asset del OG contiene una afirmacion no sustentada: {marker}")
+
+
 def check_issue11_showcase(failures: list[str]) -> None:
     """Aceptacion del Issue #11: showcase editorial honesto, sin embeds ni metricas."""
     if not INDEX.exists():
@@ -647,6 +727,7 @@ def main() -> int:
     check_issue28_demo_image(failures)
     check_issue29_concept_image(failures)
     check_issue30_samples(failures)
+    check_issue32_og_image(failures)
     check_issue11_showcase(failures)
     check_issue12_contact(failures)
     check_issue13_quality(failures)
