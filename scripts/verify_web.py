@@ -50,6 +50,13 @@ Comprueba:
     de valor presente; index.html declara og:image, dimensiones y
     twitter:card, sin métricas, clientes ni claims no demostrados.
 
+  17. Ilustraciones del Issue #31: cada pilar de la sección de soluciones
+     muestra una imagen local distinta y relacionada con su descripción,
+     con alt text, dimensiones width/height y src local; los assets
+     comparten la paleta del sistema y marcan la decoración redundante
+     con aria-hidden; el panel de indicadores se marca como ilustrativo
+     sin métricas ficticias.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -424,6 +431,75 @@ def check_issue30_samples(failures: list[str]) -> None:
             failures.append(f"el showcase debe reconocer el formato {fmt}")
 
 
+def check_issue31_pillar_images(failures: list[str]) -> None:
+    """Aceptacion del Issue #31: ilustracion local y compartida para cada pilar."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    match = re.search(r'<section[^>]*id="soluciones"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not match:
+        failures.append('falta la seccion <section id="soluciones"> en index.html')
+        return
+    section = match.group(1)
+    blocks = re.findall(r'<article class="pillar card">(.*?)</article>', section, re.S)
+    if len(blocks) != 4:
+        failures.append(f"los pilares deben ser 4 (hay {len(blocks)})")
+    keywords = ("asistente", "supervisión", "composición", "panel")
+    srcs = []
+    for i, block in enumerate(blocks, start=1):
+        imgs = re.findall(r'<img\b[^>]*>', block)
+        if not imgs:
+            failures.append(f"el pilar {i} no muestra una imagen")
+            continue
+        for img_tag in imgs:
+            if "alt=" not in img_tag:
+                failures.append(f"la imagen del pilar {i} no tiene alt text")
+            alt_match = re.search(r'alt="([^"]*)"', img_tag)
+            if alt_match and alt_match.group(1).strip():
+                alt_low = alt_match.group(1).lower()
+                if i <= len(keywords) and keywords[i - 1] not in alt_low:
+                    failures.append(f"la imagen del pilar {i} no esta relacionada con su descripcion (falta: {keywords[i - 1]})")
+            else:
+                failures.append(f"la imagen del pilar {i} tiene alt text vacio")
+            src_match = re.search(r'src="([^"]+)"', img_tag)
+            if not src_match:
+                failures.append(f"la imagen del pilar {i} no tiene src")
+                continue
+            src_value = src_match.group(1)
+            if re.match(r"^https?://", src_value):
+                failures.append(f"la imagen del pilar {i} no es local (hotlink)")
+                continue
+            if not (ROOT / src_value).exists():
+                failures.append(f"la imagen {src_value} del pilar {i} no existe en el repositorio")
+                continue
+            if not re.search(r'\bwidth="', img_tag) or not re.search(r'\bheight="', img_tag):
+                failures.append(f"la imagen del pilar {i} debe tener dimensiones width/height")
+            srcs.append(src_value)
+            # El asset SVG comparte la paleta y el lenguaje visual del sistema.
+            try:
+                text = (ROOT / src_value).read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                text = ""
+            for color in ("#0B0B1A", "#1F1F2E", "#303b57", "#7D2AFF", "#00E5FF", "#F5F7FF", "#B3BDD2"):
+                if color.lower() not in text.lower():
+                    failures.append(f"el asset {src_value} no usa el token de paleta {color}")
+            if 'aria-hidden="true"' not in text:
+                failures.append(f"el asset {src_value} debe marcar la decoracion redundante con aria-hidden")
+            if "<title" not in text or "<desc" not in text:
+                failures.append(f"el asset {src_value} debe tener title y desc")
+    if len(srcs) != len(set(srcs)):
+        failures.append("las imagenes de los pilares no son distintas")
+    growth = next((b for b in blocks if "Crecimiento medible" in b), None)
+    if growth is None:
+        failures.append("faltan los pilares con sus ilustraciones")
+    else:
+        if "ilustrativo" not in growth.lower():
+            failures.append("el pilar de Crecimiento medible debe marcar su panel como ilustrativo")
+        if re.search(r"\d+(?:\.\d+)?\s*%", growth):
+            failures.append("el pilar de Crecimiento medible no debe afirmar metricas")
+
+
 def check_issue32_og_image(failures: list[str]) -> None:
     """Aceptacion del Issue #32: imagen OG local de 1200x630 con logo y valor."""
     if not INDEX.exists():
@@ -727,6 +803,7 @@ def main() -> int:
     check_issue28_demo_image(failures)
     check_issue29_concept_image(failures)
     check_issue30_samples(failures)
+    check_issue31_pillar_images(failures)
     check_issue32_og_image(failures)
     check_issue11_showcase(failures)
     check_issue12_contact(failures)
