@@ -28,6 +28,7 @@ Palette (exact reference values):
 | `--magenta` | `#D930FF` | Magenta accent |
 | `--cta` | `#FF2E8A` | CTA accent (buttons/CTAs use dark text on it) |
 | `--tech` | `#00E5FF` | Technology accent (decoration, lines and focus) |
+| `--on-accent` | `#0B0B1A` | Text over accent buttons/CTAs (AA >= 4.5) |
 
 Typography: Bodoni BD BT for headings and body/UI (the requested font,
 issue #40). The token stacks are `--font-heading` (Bodoni BD BT) and
@@ -44,6 +45,16 @@ Proposed free alternative (if real availability is required for all
 visitors): *Bodoni Moda* (SIL OFL), which can be self-hosted locally (or
 served from a font CDN), so the site would no longer depend on a commercial
 font.
+
+### Roles semánticos (Issue #42)
+
+`index.html` define un único conjunto de tokens con roles semánticos:
+fondo (`--bg`), superficie (`--surface`), texto (`--ink`/`--muted`),
+borde (`--line`), primario (`--cta`), secundario (`--tech`),
+acento (`--violet`) y estado (`--violet-soft`/`--tint-*`).
+`--on-accent` define el texto sobre los acentos (CTA/primario): oscuro
+sobre `--cta` (AA >= 4.5). Fuera de las definiciones de tokens no
+deben quedar literales de color.
 
 Also defined: spacing scale (`--space-1` to `--space-5`), radii
 (`--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`), layout width
