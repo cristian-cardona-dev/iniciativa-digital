@@ -67,6 +67,14 @@ Comprueba:
 
   19. Tipografia del Issue #40: la fuente solicitada es Bodoni BD BT.
 
+  20. Acordeon del Issue #41: cada tarjeta .need.card muestra su resumen
+     inicial (etiqueta, titulo, primera informacion y acciones) y un
+     control accesible "Ver más" (boton nativo con type="button",
+     aria-expanded, aria-controls) que expande/contrae el resto de la
+     informacion sin quitarla del HTML; el contenido colapsado se
+     oculta con hidden y el script actualiza aria-expanded y la
+     etiqueta "Ver menos".
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -875,6 +883,41 @@ def check_issue40_typography(failures: list[str]) -> None:
             failures.append(f"{token} debe empezar por la familia 'Bodoni BD BT'")
 
 
+def check_issue41_cards_accordion(failures: list[str]) -> None:
+    """Aceptacion del Issue #41: tarjetas con resumen inicial y control 'Ver más'."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    blocks = re.findall(r'<article class="need card">(.*?)</article>', html, re.S)
+    if not blocks:
+        failures.append("no hay tarjetas .need.card para el acordeon del Issue #41")
+        return
+    for i, block in enumerate(blocks, start=1):
+        if "Ver más" not in block:
+            failures.append(f"la tarjeta de necesidad {i} no tiene el control 'Ver más'")
+        if 'aria-expanded="false"' not in block:
+            failures.append(f'la tarjeta de necesidad {i} debe iniciar colapsada (aria-expanded="false")')
+        if not re.search(r'<button[^>]*>\s*Ver más\s*</button>', block):
+            failures.append(f"la tarjeta de necesidad {i} no tiene un boton cuyo texto es 'Ver más'")
+        if not re.search(r'<button[^>]*type="button"', block):
+            failures.append(f"la tarjeta de necesidad {i} debe usar un boton real (type=\"button\")")
+        ctrl = re.search(r'<button[^>]*\baria-controls="([^"]+)"', block)
+        if not ctrl:
+            failures.append(f"la tarjeta de necesidad {i} no declara aria-controls en el control 'Ver más'")
+            continue
+        cid = ctrl.group(1)
+        if not re.search(r'\bid="%s"' % re.escape(cid), html):
+            failures.append(f"la tarjeta de necesidad {i} apunta a un id inexistente: {cid}")
+            continue
+        if not re.search(r'<[^>]*\bid="%s"[^>]*\bhidden\b' % re.escape(cid), html):
+            failures.append(f"la tarjeta de necesidad {i} debe ocultar su contenido colapsado (hidden)")
+    # el script mantiene el estado del acordeon (aria-expanded y etiqueta)
+    script = re.search(r'<script>(.*?)</script>', html, re.S)
+    if not script or "aria-expanded" not in script.group(1) or "Ver menos" not in script.group(1):
+        failures.append("el script debe actualizar aria-expanded y la etiqueta 'Ver menos'")
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -897,6 +940,7 @@ def main() -> int:
     check_contrast(failures)
     check_brand_tokens(failures)
     check_issue40_typography(failures)
+    check_issue41_cards_accordion(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")
