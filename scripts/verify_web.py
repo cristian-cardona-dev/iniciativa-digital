@@ -100,6 +100,16 @@ Comprueba:
       aria-controls, cierre con Escape y enlaces de 48px) sin ocultar
       los enlaces de navegacion.
 
+  24. Tarjetas unificadas del Issue #45: patron visual unico para todas
+      las tarjetas (superficie --surface, borde --border, radio
+      --card-radius, sombra --shadow-1 y padding --card-padding), sin
+      fondos saturados en tarjetas, violeta como acento principal de los
+      badges (turquesa solo en la variante puntual .badge--tech),
+      iconografia unificada (etiqueta de tarjeta como badge, chip de
+      numero y flecha de 38px) y estados hover/focus/active normalizados
+      en tarjetas, botones y enlaces; conserva las ilustraciones del
+      Issue #31 y las muestras del Issue #30.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -1166,6 +1176,97 @@ def check_issue43_typography(failures: list[str]) -> None:
             failures.append("no debe quedar un literal de tamano/line-height: " + fixed)
 
 
+def check_issue45_card_system(failures: list[str]) -> None:
+    """Aceptacion del Issue #45: patron unico de tarjetas y acentos."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    style = re.search(r"<style>(.*?)</style>", html, re.S)
+    if not style:
+        failures.append("index.html no tiene bloque <style>")
+        return
+    css = style.group(1)
+
+    # 1. Tokens del patron de tarjeta en :root.
+    for token in ("--card-radius", "--card-padding"):
+        if not re.search(re.escape(token) + r"\s*:", css):
+            failures.append(f"falta el token {token} de las tarjetas (Issue #45)")
+
+    # 2. Regla unica: superficie, borde, radio y sombra por token.
+    shared = re.search(
+        r"\.card,\.demo,\.need,\.path,\.project,\.agreement,\.step\{([^}]*)\}", css
+    )
+    if not shared:
+        failures.append(
+            "falta la regla unica de tarjetas (.card,.demo,.need,.path,.project,.agreement,.step)"
+        )
+    else:
+        for token in ("var(--surface)", "var(--border)", "var(--card-radius)", "var(--shadow-1)"):
+            if token not in shared.group(1):
+                failures.append(f"la regla unica de tarjetas no usa {token}")
+
+    # 3. Padding unico por token en cada tarjeta.
+    for selector in (".need{", ".pillar{", ".path{", ".agreement{", ".step{",
+                     ".project-copy{", ".demo-window{"):
+        block = re.search(r"(?m)^\s*" + re.escape(selector) + r"[^}]*\}", css)
+        if not block:
+            failures.append(f"falta la regla {selector[:-1]}")
+        elif "var(--card-padding)" not in block.group(0):
+            failures.append(f"{selector[:-1]} no usa var(--card-padding) (patron unico)")
+
+    # 4. Ninguna tarjeta usa un color saturado de fondo.
+    for selector in (".card", ".need", ".pillar", ".path", ".project", ".agreement", ".step"):
+        for block in re.findall(re.escape(selector) + r"\{[^}]*\}", css):
+            if re.search(r"background:\s*var\(--(?:violet|cta|magenta|tint|tech)", block):
+                failures.append(
+                    f"la tarjeta {selector} usa un color saturado de fondo: {block[:70]}"
+                )
+
+    # 5. Violeta como acento principal; turquesa solo puntual.
+    badge = re.search(r"\.badge\{([^}]*)\}", css)
+    if not badge or "var(--violet-soft)" not in badge.group(1):
+        failures.append("el badge por defecto debe usar el acento violeta (--violet-soft)")
+    if not re.search(r"\.badge--tech\{", css):
+        failures.append("falta la variante puntual .badge--tech (turquesa)")
+    if not re.search(r"\.step span\{[^}]*var\(--violet-soft\)", css):
+        failures.append("los numeros de paso deben usar el chip violeta del sistema")
+
+    # 6. Iconografia unificada en el HTML: etiquetas de tarjeta como badge.
+    labels = re.findall(r'<article class="need card"><span class="badge">', html)
+    if len(labels) < 8:
+        failures.append(
+            f"las tarjetas de servicio y formato deben usar la etiqueta badge unificada (hay {len(labels)})"
+        )
+    if re.search(r'<article class="need card"><span>[^<]*</span>', html):
+        failures.append("queda una etiqueta de tarjeta sin el patron badge unificada")
+
+    # 7. Estados unificados de tarjeta, botones y enlaces.
+    for marker in (
+        ".card:hover",
+        ".card:focus-within",
+        ".chip:active{",
+        ".expand-toggle:active{",
+        ".review button:focus-visible{",
+        ".project-link:hover{",
+        ".project-link:focus-visible{",
+        ".need .nextstep:focus-visible",
+    ):
+        if marker not in html:
+            failures.append(f"falta el estado unificado de interaccion: {marker}")
+    toggles = re.findall(r'<button class="btn ghost expand-toggle"', html)
+    if len(toggles) < 8:
+        failures.append(
+            f"el control 'Ver mas' debe reutilizar el patron .btn.ghost (hay {len(toggles)})"
+        )
+
+    # 8. Coordinacion con el Issue #31: las ilustraciones se conservan.
+    if html.count('src="pillar-') != 4:
+        failures.append("las cuatro ilustraciones de pilares del Issue #31 deben conservarse")
+    if html.count("-sample.svg\"") != 4:
+        failures.append("las cuatro muestras visuales del Issue #30 deben conservarse")
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -1192,6 +1293,7 @@ def main() -> int:
     check_issue42_palette(failures)
     check_issue43_typography(failures)
     check_issue44_hero_nav(failures)
+    check_issue45_card_system(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")

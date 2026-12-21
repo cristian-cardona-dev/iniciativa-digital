@@ -94,8 +94,46 @@ mensaje comercial aprobado:
 
 Reusable patterns: `.btn` (variants `.primary`, `.soft`, `.ghost`), `.nav`
 and `.nav-cta`, `.card` (applied to `.need`, `.path`, `.project`, `.demo`,
-`.agreement`), `.badge`, `.section-head`, `.cta`, the `.glass` modifier and
-the restrained `.wave` primitive.
+`.agreement`, `.pillar` and `.step`), `.badge` (variants `.badge--tech`),
+`.section-head`, `.cta`, the `.glass` modifier and the restrained `.wave`
+primitive.
+
+## Tarjetas unificadas (Issue #45)
+
+`index.html` define un único patrón de tarjeta reutilizable para todas
+las tarjetas del sitio, eliminando la apariencia multicolor y desigual:
+
+- **Patrón único:** una sola regla (`.card,.demo,.need,.path,.project,
+  .agreement,.step`) aporta superficie `--surface`, borde `--border`,
+  radio `--card-radius` y sombra `--shadow-1`; el nuevo token
+  `--card-padding` (20px, en el bloque `:root`) unifica el padding de
+  `.need`, `.pillar`, `.path`, `.agreement`, `.step`, `.project-copy` y
+  `.demo-window`. Los radios y paddings literales de tarjeta (22px, 18px,
+  14px, 12px) desaparecen.
+- **Superficies neutras:** ninguna tarjeta usa un color saturado de
+  fondo. El fondo violeta de `.agreement` se sustituye por `--surface`
+  con acento de borde violeta (`border-left:3px solid var(--violet)`).
+  En el tema claro las tarjetas son blancas sobre `--bg` gris claro.
+- **Acentos:** violeta (`--violet-soft`) es el acento por defecto de los
+  badges, los chips de número y los estados de tarjeta; el turquesa
+  queda reservado a la variante puntual `.badge--tech`, al anillo de
+  foco `--focus-ring` y a los tokens decorativos; el coral `--cta`
+  sigue reservado a los CTA (`.btn.primary`, `.cta`, `.review button`).
+- **Iconografía:** la etiqueta de cada tarjeta de servicio y formato es
+  ahora un `.badge` igual al de los pilares; los números de los pasos
+  son chips violetas de 30px con la misma tipografía; la flecha de ruta
+  mantiene 38px sobre un círculo violeta.
+- **Títulos y descripciones:** `.need`, `.pillar` y `.project-copy`
+  comparten el mismo ritmo (badge → `h3` con `margin:0` → descripción →
+  acciones alineadas al fondo con `margin-top:auto`).
+- **Botones y enlaces:** el control «Ver más» reutiliza `.btn.ghost`
+  (`.btn ghost expand-toggle`) y `.nextstep`/`.project-link` comparten
+  patrón (texto en tinta, subrayado en hover, `--focus-ring` en foco y
+  `translateY(1px)` en active). `.chip`, `.review button` y las
+  tarjetas (`.card:hover`, `.card:focus-within`) completan los estados
+  hover/focus/active con transiciones comunes.
+- **Coordinación:** se conservan sin cambios las ilustraciones de los
+  pilares del Issue #31 y las muestras visuales del Issue #30.
 
 ### Typography scale (Issue #43)
 
