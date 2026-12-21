@@ -29,6 +29,10 @@ Palette (exact reference values):
 | `--cta` | `#FF2E8A` | CTA accent (buttons/CTAs use dark text on it) |
 | `--tech` | `#00E5FF` | Technology accent (decoration, lines and focus) |
 | `--on-accent` | `#0B0B1A` | Text over accent buttons/CTAs (AA >= 4.5) |
+| `--hero-bg` | `#0F172A` | Hero background: azul profundo (Issue #44) |
+| `--hero-ink` | `#FFFFFF` | Hero text: blanco sobre azul profundo |
+| `--hero-muted` | `#B3BDD2` | Hero secondary text (AA >= 4.5 sobre `--hero-bg`) |
+| `--hero-accent` | `#7C3AED` | Hero accent: violeta en el titular (AA grande >= 3.0) |
 
 Typography: Bodoni BD BT for headings and body/UI (the requested font,
 issue #40). The token stacks are `--font-heading` (Bodoni BD BT) and
@@ -61,6 +65,32 @@ Also defined: spacing scale (`--space-1` to `--space-5`), radii
 (`--container`), borders (`--border`), shadows (`--shadow-1`, `--shadow-2`),
 gradients (`--grad-brand`, `--grad-tech`, `--grad-cta`) and the focus ring
 (`--focus-ring`).
+
+## Hero y navegación (Issue #44)
+
+`index.html` renueva la primera impresión de la portada sin alterar el
+mensaje comercial aprobado:
+
+- **Barra ordenada:** logo (izquierda), navegación y CTA de contacto
+  `Contacto → #contacto` (derecha), más el selector de tema. El enlace
+  existente `Súmate → #sumate` se conserva dentro del menú.
+- **Hero premium:** panel de azul profundo (`--hero-bg`) con texto
+  blanco (`--hero-ink`), acento violeta en el titular (`--hero-accent`)
+  y eyebrow con barra violeta. Estos tokens son fijos: el hero conserva
+  el mismo aspecto en el tema claro.
+- **Jerarquía de acciones:** la primaria (`Explorar soluciones`, `.btn
+  primary`) es dominante con halo violeta (`--hero-glow`); la secundaria
+  (`Conocer la iniciativa`) es discreta (`.btn.ghost`).
+- **Composición visual:** el mockup web (demo interactivo, sin cambios
+  funcionales) se atenúa como panel de cristal y un mockup móvil
+  decorativo (`aria-hidden`) completa la escena sin competir con el
+  mensaje.
+- **Estados unificados:** menú, botones, CTA y tema definen hover,
+  `:focus-visible` (con `--focus-ring`) y `:active` con el mismo patrón.
+- **Menú móvil:** por debajo de 1240px la navegación se pliega tras un
+  botón con `aria-expanded`/`aria-controls`; el panel se abre/cierra con
+  clic, enlace pulsado y `Escape`, los enlaces miden 48px y al volver a
+  escritorio el menú se restablece.
 
 Reusable patterns: `.btn` (variants `.primary`, `.soft`, `.ghost`), `.nav`
 and `.nav-cta`, `.card` (applied to `.need`, `.path`, `.project`, `.demo`,
