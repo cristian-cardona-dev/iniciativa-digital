@@ -82,6 +82,13 @@ Comprueba:
       texto sobre acentos (--on-accent) para los botones sobre
       --cta.
 
+  22. Tipografia del Issue #43: escala tipografica unificada con
+      tokens (--heading-1..4, --line-height-heading/--line-height-body,
+      --text-xs..--text-lg), line-heights de encabezados y cuerpo
+      consistentes, sin literales de tamano/line-height fuera de los
+      tokens, sin overrides de tamano por componente, manteniendo
+      Bodoni BD BT a la cabeza de las pilas de fuente.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -963,6 +970,81 @@ def check_issue42_palette(failures: list[str]) -> None:
         failures.append("faltan los tokens de color sobre los acentos (--on-accent)")
 
 
+def check_issue43_typography(failures: list[str]) -> None:
+    """Aceptacion del Issue #43: tipografia consistente con escala de tokens."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    style = re.search(r"<style>(.*?)</style>", html, re.S)
+    if not style:
+        failures.append("index.html no tiene bloque <style>")
+        return
+    css = style.group(1)
+
+    # Tokens de escala tipografica declarados en :root.
+    for token in (
+        "--heading-1",
+        "--heading-2",
+        "--heading-3",
+        "--heading-4",
+        "--line-height-heading",
+        "--line-height-body",
+        "--text-xs",
+        "--text-sm",
+        "--text-md",
+        "--text-lg",
+    ):
+        if not re.search(re.escape(token) + r":", css):
+            failures.append(f"falta el token de tipografia {token}")
+
+    # Reglas base de encabezado unificadas con la escala y line-heights.
+    if not re.search(r"h1,h2,h3,h4,h5,h6\{[^}]*line-height:var\(--line-height-heading\)", css):
+        failures.append("faltan line-heights de encabezado unificadas con var(--line-height-heading)")
+    for n in (1, 2, 3, 4):
+        if not re.search(r"h%d\{font-size:var\(--heading-%d\)" % (n, n), css):
+            failures.append(f"falta la regla base h{n} con el token de tamano --heading-{n}")
+
+    # Sin literales de tamano/line-height fuera de los bloques de tokens.
+    in_token_block = False
+    for line in css.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(":root{") or stripped.startswith("body.light{"):
+            in_token_block = True
+            continue
+        if in_token_block:
+            if stripped == "}":
+                in_token_block = False
+            continue
+        if re.search(r"font-size:\s*[\d.]", line) or re.search(r"line-height:\s*[\d.]", line):
+            failures.append("fuera de los tokens hay un tamano/line-height literal: " + stripped[:70])
+
+    # Sin overrides de tamano por componente ni ajustes fijos en el responsive.
+    for bad in (
+        ".section-head h2{font-size:",
+        ".end h2{font-size:",
+        ".hero h1{font-size:",
+        ".path b{font-size:",
+        ".need h3{font-size:",
+        ".pillar h3{font-size:",
+    ):
+        if bad in css:
+            failures.append("no debe haber overrides de tamano por componente: " + bad)
+    for fixed in (
+        "font-size:44px",
+        "font-size:40px",
+        "font-size:34px",
+        "font-size:29px",
+        "font-size:17px",
+        "font-size:21px",
+        "font-size:19px",
+        "line-height:1.55",
+        "line-height:1.7",
+    ):
+        if fixed in css:
+            failures.append("no debe quedar un literal de tamano/line-height: " + fixed)
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -987,6 +1069,7 @@ def main() -> int:
     check_issue40_typography(failures)
     check_issue41_cards_accordion(failures)
     check_issue42_palette(failures)
+    check_issue43_typography(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")

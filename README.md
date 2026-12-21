@@ -67,6 +67,56 @@ and `.nav-cta`, `.card` (applied to `.need`, `.path`, `.project`, `.demo`,
 `.agreement`), `.badge`, `.section-head`, `.cta`, the `.glass` modifier and
 the restrained `.wave` primitive.
 
+### Typography scale (Issue #43)
+
+`index.html` declares a single typography scale in the `:root` token
+block, so every heading and component uses tokens instead of ad-hoc
+`px`/`rem` literals outside the token blocks:
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--heading-1` | `clamp(2.5rem, 6vw, 4.5rem)` | `h1` |
+| `--heading-2` | `clamp(1.8rem, 3.5vw, 2.6rem)` | `h2` |
+| `--heading-3` | `1.35rem` | `h3` |
+| `--heading-4` | `1.1rem` | `h4` |
+| `--line-height-heading` | `1.15` | line-height for h1..h6 |
+| `--line-height-body` | `1.5` | line-height for body copy and `.lead` |
+| `--text-xs` | `0.75rem` | labels, badges, micro text |
+| `--text-sm` | `0.875rem` | buttons, chips, links, secondary text |
+| `--text-md` | `1.1rem` | lead text |
+| `--text-lg` | `1.25rem` | larger emphasized text |
+
+The heading sizes are fluid (`clamp`) for desktop/tablet, so no fixed
+size overrides are needed in the responsive media queries; the previous
+overrides (`.hero h1{font-size:44px}`, `.section-head h2{font-size:40px}`,
+`.end h2{font-size:34px}`, `.section-head h2,.end h2{font-size:29px}`)
+were removed and the base heading scale applies at every breakpoint.
+
+## Tipografía (Issue #43)
+
+`index.html` define una escala tipográfica única en el bloque `:root`
+(tokens `--heading-1`..`--heading-4`, line-heights `--line-height-heading`
+y `--line-height-body`, y textos `--text-xs`..`--text-lg`). Todas las
+reglas de encabezados (`h1`..`h4`) y de componentes (botones, badges,
+etiquetas, microcopy, tarjetas) usan estas variables; no quedan
+literales de `font-size`/`line-height` fuera de los tokens.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--heading-1` | `clamp(2.5rem, 6vw, 4.5rem)` | `h1` (fluido en desktop/tablet) |
+| `--heading-2` | `clamp(1.8rem, 3.5vw, 2.6rem)` | `h2` (fluido en desktop/tablet) |
+| `--heading-3` | `1.35rem` | `h3` |
+| `--heading-4` | `1.1rem` | `h4` |
+| `--line-height-heading` | `1.15` | line-height de encabezados |
+| `--line-height-body` | `1.5` | cuerpo, lead y textos de tarjeta |
+| `--text-xs` | `0.75rem` | etiquetas, badges, microcopy |
+| `--text-sm` | `0.875rem` | controles y enlaces de acción |
+| `--text-md` | `1.1rem` | lead / textos destacados |
+| `--text-lg` | `1.25rem` | textos de apoyo |
+
+La familia de tipografía sigue siendo Bodoni BD BT (primera familia en
+`--font-heading` y `--font-body`), sin Montserrat ni Inter.
+
 ## Logos
 
 `index.html` integra el logotipo vectorial de GEOS Digital (Issue #34),
