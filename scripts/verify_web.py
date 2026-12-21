@@ -89,6 +89,17 @@ Comprueba:
       tokens, sin overrides de tamano por componente, manteniendo
       Bodoni BD BT a la cabeza de las pilas de fuente.
 
+  23. Hero y navegacion del Issue #44: tokens del hero (azul profundo
+      #0F172A, texto blanco #FFFFFF y acento violeta #7C3AED) usados
+      por las reglas CSS del hero; barra ordenada logo -> boton de menu
+      -> navegacion -> CTA de contacto (#contacto) conservando el
+      enlace Súmate; estados unificados hover/focus/active en menu y
+      botones; accion primaria dominante y secundaria discreta dentro
+      del hero con el mensaje comercial intacto; composicion visual con
+      mockup movil decorativo; y menu movil accesible (aria-expanded,
+      aria-controls, cierre con Escape y enlaces de 48px) sin ocultar
+      los enlaces de navegacion.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -970,6 +981,116 @@ def check_issue42_palette(failures: list[str]) -> None:
         failures.append("faltan los tokens de color sobre los acentos (--on-accent)")
 
 
+def check_issue44_hero_nav(failures: list[str]) -> None:
+    """Aceptacion del Issue #44: hero premium y navegacion accesible."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+
+    # 1. Tokens del hero: azul profundo, texto blanco y acento violeta.
+    for token, value in (
+        ("--hero-bg", "#0F172A"),
+        ("--hero-ink", "#FFFFFF"),
+        ("--hero-accent", "#7C3AED"),
+    ):
+        if not re.search(re.escape(token) + r"\s*:\s*" + re.escape(value), html):
+            failures.append(f"index.html no define {token}:{value}")
+
+    # 2. El CSS del hero usa esos tokens (sin literales de color).
+    hero_css = re.search(r"\.hero\{[^}]*\}", html)
+    if not hero_css:
+        failures.append("falta la regla CSS del hero")
+    else:
+        for token in ("var(--hero-bg)", "var(--hero-ink)"):
+            if token not in hero_css.group(0):
+                failures.append(f"el hero debe usar {token} (Issue #44)")
+    if not re.search(r"\.hero h1 em\{[^}]*var\(--hero-accent\)", html):
+        failures.append("el acento del titular del hero debe usar --hero-accent")
+
+    # 3. Barra ordenada: logo -> boton de menu -> navegacion -> CTA de contacto.
+    header = re.search(r"<header[^>]*>(.*?)</header>", html, re.S)
+    if not header:
+        failures.append("falta el header en index.html")
+    else:
+        block = header.group(1)
+        positions = [
+            block.find('class="brand"'),
+            block.find('id="nav-toggle"'),
+            block.find('<nav class="nav"'),
+            block.find('class="nav-cta"'),
+        ]
+        if any(p < 0 for p in positions):
+            failures.append("la barra debe tener logo, boton de menu, navegacion y CTA")
+        elif positions != sorted(positions):
+            failures.append("el orden de la barra debe ser logo, menu, navegacion y CTA (Issue #44)")
+        if not re.search(r'<a class="nav-cta" href="#contacto">Contacto</a>', block):
+            failures.append("el CTA de la barra debe ser un enlace a #contacto")
+        if '<a href="#sumate">Súmate</a>' not in block:
+            failures.append("el menu debe conservar el enlace Súmate existente")
+
+    # 4. Estados unificados hover/focus/active del menu y de los botones.
+    for marker in (
+        ".nav a:hover{",
+        ".nav a:focus-visible{",
+        ".nav a:not(.nav-cta):active{",
+        ".nav a.nav-cta:hover{",
+        ".nav a.nav-cta:focus-visible{",
+        ".nav a.nav-cta:active{",
+        ".nav-toggle:hover{",
+        ".nav-toggle:focus-visible{",
+        ".nav-toggle:active{",
+        ".theme:hover{",
+        ".theme:active{",
+        ".btn:active{",
+        ".cta:active{",
+    ):
+        if marker not in html:
+            failures.append(f"falta el estado unificado de interaccion: {marker}")
+
+    # 5. Hero: primaria dominante, secundaria discreta y mensaje intacto.
+    hero = re.search(r'<section class="hero">(.*?)</section>', html, re.S)
+    if not hero:
+        failures.append("falta la seccion hero en index.html")
+    else:
+        block = hero.group(1)
+        if 'class="btn primary"' not in block:
+            failures.append("el hero debe mantener la accion primaria (btn primary)")
+        if 'class="btn ghost"' not in block:
+            failures.append("el hero debe usar una accion secundaria discreta (btn ghost)")
+        if 'class="btn soft"' in block:
+            failures.append("el hero no debe dejar una secundaria con el mismo peso visual")
+        for message in (
+            "Soluciones útiles,",
+            "hechas en comunidad.",
+            "Unimos a personas con distintas habilidades",
+            "No necesitas saber de tecnología para aportar una buena idea.",
+        ):
+            if message not in block:
+                failures.append(f"el hero debe conservar el mensaje comercial: {message}")
+        if not re.search(r'<div class="hero-phone" aria-hidden="true">', block):
+            failures.append("el hero debe incluir el mockup movil decorativo (aria-hidden)")
+        if 'class="hero-visual"' not in block:
+            failures.append("el hero debe envolver su visual en .hero-visual")
+
+    # 6. Menu movil accesible y responsive.
+    if 'id="nav-toggle"' not in html or 'aria-controls="nav-menu"' not in html:
+        failures.append("falta el boton accesible del menu movil (aria-controls)")
+    if 'id="nav-menu"' not in html:
+        failures.append("falta el id del panel de navegacion")
+    if ".nav a:not(.nav-cta){display:none}" in html:
+        failures.append("el menu no debe ocultar los enlaces de navegacion (Issue #44)")
+    if "@media(max-width:1240px)" not in html:
+        failures.append("falta el corte responsive del menu movil (@media max-width:1240px)")
+    script = re.search(r"<script>(.*?)</script>", html, re.S)
+    if not script:
+        failures.append("falta el script de la pagina")
+    else:
+        for marker in ("setNav", "nav-toggle", "aria-expanded", "Escape"):
+            if marker not in script.group(1):
+                failures.append(f"el script debe gestionar el menu movil (falta: {marker})")
+
+
 def check_issue43_typography(failures: list[str]) -> None:
     """Aceptacion del Issue #43: tipografia consistente con escala de tokens."""
     if not INDEX.exists():
@@ -1070,6 +1191,7 @@ def main() -> int:
     check_issue41_cards_accordion(failures)
     check_issue42_palette(failures)
     check_issue43_typography(failures)
+    check_issue44_hero_nav(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")
