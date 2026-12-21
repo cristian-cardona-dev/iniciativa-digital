@@ -39,6 +39,8 @@
   --magenta:#D930FF;
   --cta:#FF2E8A;
   --tech:#00E5FF;
+  /* Texto sobre los acentos (CTA/primario): oscuro sobre --cta (AA >= 4.5). */
+  --on-accent:#0B0B1A;
   --violet-soft:rgba(125,42,255,.18);
   --magenta-soft:rgba(217,48,255,.18);
   --cta-soft:rgba(255,46,138,.18);
@@ -47,6 +49,10 @@
   --tint-2:rgba(217,48,255,.20);
   --tint-3:rgba(255,46,138,.18);
 
+  /* Roles semánticos (Issue #42): asignación de roles sobre la paleta.
+     fondo: --bg, superficie: --surface, texto: --ink/--muted,
+     borde: --line, primario: --cta, secundario: --tech,
+     acento: --violet, estado: --violet-soft/--tint-*. */
   /* Tipografia (la fuente solicitada es Bodoni BD BT, comercial y no incluida en el repo; sin dependencias externas) */
   --font-heading:'Bodoni BD BT','Segoe UI',Arial,sans-serif;
   --font-body:'Bodoni BD BT','Segoe UI',Arial,sans-serif;
@@ -112,7 +118,7 @@ body.light{
    ========================================================================== */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-body);background:radial-gradient(600px 320px at 15% -5%,rgba(125,42,255,.25),transparent 70%),radial-gradient(700px 360px at 90% 0%,rgba(0,229,255,.18),transparent 70%),radial-gradient(800px 400px at 50% 110%,rgba(217,48,255,.16),transparent 70%),var(--bg);color:var(--ink);line-height:1.5}
+body{margin:0;font-family:var(--font-body);background:radial-gradient(600px 320px at 15% -5%,var(--violet-soft),transparent 70%),radial-gradient(700px 360px at 90% 0%,var(--tech-soft),transparent 70%),radial-gradient(800px 400px at 50% 110%,var(--magenta-soft),transparent 70%),var(--bg);color:var(--ink);line-height:1.5}
 h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);line-height:1.15;margin:0}
 h1{font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:-.04em}
 h2{font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.03em}
@@ -127,7 +133,7 @@ ul{margin:0;padding:0}
 
 /* Enlace de salto para navegación por teclado */
 .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-.skip-link:focus-visible{position:static;width:auto;height:auto;padding:10px 14px;background:var(--cta);color:#0B0B1A;font-weight:800}
+.skip-link:focus-visible{position:static;width:auto;height:auto;padding:10px 14px;background:var(--cta);color:var(--on-accent);font-weight:800}
 
 /* ==========================================================================
    Utilidades de layout
@@ -144,7 +150,7 @@ ul{margin:0;padding:0}
 .nav{display:flex;align-items:center;gap:var(--space-4);font-size:14px;color:var(--muted)}
 .nav a{transition:color .2s ease}
 .nav a:hover{color:var(--ink)}
-.nav-cta{padding:10px 15px;border-radius:999px;background:var(--cta);color:#0B0B1A;font-weight:800}
+.nav-cta{padding:10px 15px;border-radius:999px;background:var(--cta);color:var(--on-accent);font-weight:800}
 .nav-cta:hover{filter:brightness(1.12)}
 .theme{border:var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 12px;cursor:pointer}
 .logo-compact{width:20px;height:20px;display:block}
@@ -153,7 +159,7 @@ ul{margin:0;padding:0}
    Botones (patrón reutilizable)
    ========================================================================== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--btn-min-height);padding:0 18px;border:1px solid transparent;border-radius:var(--btn-radius);font-weight:800;font-size:14px;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease,filter .2s ease}
-.btn.primary{background:var(--cta);color:#0B0B1A}
+.btn.primary{background:var(--cta);color:var(--on-accent)}
 .btn.primary:hover{background:var(--magenta)}
 .btn.soft{background:var(--violet-soft);color:var(--ink)}
 .btn.soft:hover{background:var(--violet)}
@@ -163,7 +169,7 @@ ul{margin:0;padding:0}
 .btn:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 
 /* Patrón CTA (llamada a la acción) */
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--btn-min-height);padding:0 22px;border:1px solid transparent;border-radius:var(--btn-radius);font-weight:800;font-size:14px;background:var(--grad-cta);color:#0B0B1A;cursor:pointer}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--btn-min-height);padding:0 22px;border:1px solid transparent;border-radius:var(--btn-radius);font-weight:800;font-size:14px;background:var(--grad-cta);color:var(--on-accent);cursor:pointer}
 .cta:hover{filter:brightness(1.12)}
 .cta:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
 
@@ -190,12 +196,12 @@ ul{margin:0;padding:0}
   border-radius:var(--card-radius);
   box-shadow:var(--shadow-1);
 }
-.demo.glass{background:linear-gradient(160deg,var(--tech-soft),var(--surface))}
+.demo.glass{background:var(--surface)}
 .badge{display:inline-flex;align-items:center;gap:var(--space-1);padding:4px 10px;border-radius:999px;background:var(--tech-soft);color:var(--ink);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 .badge--violet{background:var(--violet-soft);color:var(--ink)}
 
 /* Primitiva de onda restringida (wave). */
-.wave{height:90px;width:100%;opacity:.5;background:linear-gradient(90deg,transparent,var(--tint-1),var(--tint-2),var(--tint-3),transparent);filter:blur(18px)}
+.wave{height:90px;width:100%;opacity:.5;background:linear-gradient(90deg,transparent,var(--violet-soft),transparent);filter:blur(18px)}
 
 /* ==========================================================================
    Demo (asistente IA)
@@ -212,24 +218,21 @@ ul{margin:0;padding:0}
 .chip.active{background:var(--violet-soft);border-color:transparent;color:var(--ink)}
 .chat{display:grid;gap:10px;margin-top:16px}
 .bubble{max-width:82%;padding:12px 14px;border-radius:14px;font-size:13px}
-.bubble.user{margin-left:auto;background:var(--tint-3);color:var(--ink)}
+.bubble.user{margin-left:auto;background:var(--surface);color:var(--ink)}
 .bubble.assistant{background:var(--violet-soft);color:var(--ink)}
 .bubble strong{display:block;font-size:11px;margin-bottom:5px}
 .suggestion{margin-top:8px;padding:9px;border-radius:9px;background:var(--surface);font-size:12px;border:var(--border)}
 .review{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding:10px;border-radius:12px;background:var(--surface);font-size:12px;border:var(--border)}
-.review button{border:0;border-radius:999px;background:var(--cta);color:#0B0B1A;padding:8px 12px;cursor:pointer}
+.review button{border:0;border-radius:999px;background:var(--cta);color:var(--on-accent);padding:8px 12px;cursor:pointer}
 
 /* ==========================================================================
    Rutas (patrón de CTA)
    ========================================================================== */
 .paths{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);padding:18px 0 38px}
 .path{border-radius:var(--radius-lg);padding:22px;display:flex;justify-content:space-between;align-items:center}
-.path.client{background:linear-gradient(160deg,var(--violet-soft),var(--surface));color:var(--ink)}
-.path.join{background:var(--tint-3);color:#0B0B1A}
 .path b{display:block;font-size:20px;margin-top:5px}
 .path small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.path.join small{color:#0B0B1A}
-.path-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(245,247,255,.12)}
+.path-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--line)}
 
 /* ==========================================================================
    Secciones
@@ -244,10 +247,6 @@ section{padding:42px 0;border-top:var(--border)}
    ========================================================================== */
 .needs{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4)}
 .need{min-height:190px;border-radius:var(--card-radius);padding:18px;display:flex;flex-direction:column}
-.need:nth-child(1){background:var(--tint-1)}
-.need:nth-child(2){background:var(--tint-2)}
-.need:nth-child(3){background:var(--tint-3)}
-.need:nth-child(4){background:var(--tint-1)}
 .need>span:first-child{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted)}
 .need h3{font-size:21px;margin:44px 0 8px}
 .need p{color:var(--muted);line-height:1.55;margin:0 0 10px}
@@ -275,10 +274,6 @@ section{padding:42px 0;border-top:var(--border)}
 .pillar .badge{align-self:flex-start}
 .pillar h3{font-size:19px;margin:6px 0 0}
 .pillar p{color:var(--muted);line-height:1.55;margin:0}
-.pillar:nth-child(1){background:var(--tint-1)}
-.pillar:nth-child(2){background:var(--tint-2)}
-.pillar:nth-child(3){background:var(--tint-3)}
-.pillar:nth-child(4){background:var(--tech-soft)}
 /* Ilustraciones de los pilares del Issue #31 (assets locales, sin dependencias externas). */
 .pillar-art{margin-top:auto;padding-top:var(--space-2)}
 .pillar-art img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:var(--border)}
@@ -314,7 +309,7 @@ section{padding:42px 0;border-top:var(--border)}
 /* ==========================================================================
    Cierre y footer
    ========================================================================== */
-.end{margin:40px 0 20px;padding:28px;border-radius:var(--radius-lg);background:linear-gradient(160deg,var(--cta-soft),var(--surface));display:flex;justify-content:space-between;align-items:center;gap:var(--space-4)}
+.end{margin:40px 0 20px;padding:28px;border-radius:var(--radius-lg);background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:var(--space-4)}
 .end h2{margin:6px 0 0;font-size:34px}
 .footer{display:flex;justify-content:space-between;gap:16px;padding:20px 0 30px;color:var(--muted);font-size:12px}
 

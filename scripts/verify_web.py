@@ -75,6 +75,13 @@ Comprueba:
      oculta con hidden y el script actualiza aria-expanded y la
      etiqueta "Ver menos".
 
+  21. Paleta unificada del Issue #42: un unico conjunto de tokens en
+      :root/body.light con roles semanticos (fondo, superficie, texto,
+      borde, primario, secundario y estado) documentado, sin literales
+      de color fuera de las definiciones de tokens, y el token de
+      texto sobre acentos (--on-accent) para los botones sobre
+      --cta.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -918,6 +925,44 @@ def check_issue41_cards_accordion(failures: list[str]) -> None:
         failures.append("el script debe actualizar aria-expanded y la etiqueta 'Ver menos'")
 
 
+def check_issue42_palette(failures: list[str]) -> None:
+    """Aceptacion del Issue #42: un unico conjunto de tokens con roles
+    semanticos y sin colores arbitrarios fuera de las definiciones."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    style = re.search(r"<style>(.*?)</style>", html, re.S)
+    if not style:
+        failures.append("index.html no tiene bloque <style>")
+        return
+    css = style.group(1)
+    in_token_block = False
+    token_lines: list[str] = []
+    for line in css.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(":root{") or stripped.startswith("body.light{"):
+            in_token_block = True
+            token_lines.append(line)
+            continue
+        if in_token_block:
+            token_lines.append(line)
+            if stripped == "}":
+                in_token_block = False
+            continue
+        if re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", line):
+            failures.append(
+                "fuera de las definiciones de tokens hay un literal de color: " + stripped[:70]
+            )
+    token_text = "\n".join(token_lines)
+    if "Roles sem" not in token_text:
+        failures.append(
+            "faltan los roles semanticos (fondo, superficie, texto, borde, primario, secundario y estado) en el bloque de tokens"
+        )
+    if "--on-accent" not in token_text:
+        failures.append("faltan los tokens de color sobre los acentos (--on-accent)")
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -941,6 +986,7 @@ def main() -> int:
     check_brand_tokens(failures)
     check_issue40_typography(failures)
     check_issue41_cards_accordion(failures)
+    check_issue42_palette(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")
