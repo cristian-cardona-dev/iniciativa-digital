@@ -121,6 +121,11 @@
      borde y sombra para todas las tarjetas del sitio. */
   --card-radius:var(--radius-lg);
   --card-padding:20px;
+  /* Portfolio (Issue #46): proporción constante del media de tarjeta (8/5,
+     la misma que la captura 1440x900 de la demo) y columna mínima de la
+     cuadrícula adaptable de proyectos. */
+  --media-ratio:8/5;
+  --project-col-min:320px;
 }
 
 /* Variante clara del mismo sistema (se activa con el selector .light del tema) */
@@ -368,14 +373,35 @@ section{padding:42px 0;border-top:var(--border)}
 .pillar-art img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:var(--border)}
 
 /* ==========================================================================
-   Proyectos
+   Proyectos (Issue #46): portfolio con cuadrícula uniforme y adaptable,
+   media de proporción constante, tratamiento de imagen unificado y
+   jerarquía clara (categoría → nombre → descripción → acción).
    ========================================================================== */
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
-.project{overflow:hidden}
-.project-art{height:210px;padding:var(--space-2);position:relative;overflow:hidden}
-.project-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.project-copy{padding:var(--card-padding);display:flex;flex-direction:column;gap:var(--space-1)}
-.project-copy h3{margin:0}
+/* Cuadrícula uniforme y adaptable: las columnas se calculan desde el ancho
+   disponible (auto-fit + columna mínima --project-col-min), mantienen
+   igualdad de altura (stretch) y colapsan a una sola columna en móvil. */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--project-col-min)),1fr));gap:var(--space-4);align-items:stretch}
+.project{overflow:hidden;display:flex;flex-direction:column}
+/* Media unificado (Issue #46): sangrado completo con proporción constante
+   --media-ratio (8/5), recorte central con object-fit:cover —nunca
+   deforma— y fondo neutro que sostiene el hueco (y el texto alternativo)
+   si la imagen no carga. El borde inferior separa media y copia igual que
+   en el resto de piezas del sistema. */
+.project-art{position:relative;overflow:hidden;aspect-ratio:var(--media-ratio);background:var(--bg);border-bottom:var(--border)}
+.project-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;color:var(--muted);font-size:var(--text-xs)}
+/* Respuesta sutil y accesible: zoom leve del media al hacer hover o al
+   enfocar la tarjeta por teclado, solo cuando el sistema no pide
+   movimiento reducido (el bloque global prefers-reduced-motion anula
+   transiciones). */
+@media (prefers-reduced-motion:no-preference){
+  .project-art img{transition:transform .3s ease}
+  .project:hover .project-art img,.project:focus-within .project-art img{transform:scale(1.04)}
+}
+/* Copia: flex:1 mantiene la acción anclada al fondo para que categoría,
+   nombre y descripción conserven la misma jerarquía en tarjetas de distinto
+   largo dentro de una misma fila. */
+.project-copy{padding:var(--card-padding);display:flex;flex-direction:column;gap:var(--space-1);flex:1}
+.project-copy h3{margin:0;text-wrap:balance}
 .project-copy p{color:var(--muted);line-height:var(--line-height-body)}
 /* Enlaces de tarjeta (Issue #45): mismo patrón que .nextstep — texto en
    tinta, subrayado en hover, anillo de foco y active. */
@@ -473,8 +499,8 @@ section{padding:42px 0;border-top:var(--border)}
 <article class="need card"><span class="badge">04 / Crecimiento</span><h3>Medir para decidir</h3><p><b>Problema:</b> invertir tiempo o dinero sin saber qué funcionó ni qué repetir.</p><span class="badge">Estado: método de medición</span><a class="nextstep" href="#contacto">Definir qué medir ↗</a><button class="btn ghost expand-toggle" type="button" id="servicio-4-toggle" aria-expanded="false" aria-controls="servicio-4-detalles" aria-label="Ver más detalles del servicio 04 / Crecimiento">Ver más</button><div class="card-details" id="servicio-4-detalles" hidden><p><b>Enfoque:</b> definir con quien encarga el trabajo qué indicadores importan desde el inicio, medir el uso y el impacto de lo construido y revisar los resultados juntos. Es un método de trabajo, no una promesa de resultados.</p><p><b>Entregable:</b> la definición de indicadores y una lectura documentada de los resultados del prototipo con los próximos pasos acordados.</p></div></article>
 </div><p class="micro"><b>SocialOps</b> es la capacidad de operaciones de contenido de GEOS Digital —planificación, producción asistida, revisión editorial y publicación controlada—. Está en desarrollo dentro de la iniciativa: en <a href="#proyectos">Proyectos</a> se distingue qué es demo, prototipo o capacidad en curso, y no se afirma que una integración concreta esté en producción si no hay evidencia visible.</p></section>
     <section id="proyectos"><div class="section-head"><div><div class="eyebrow">Prueba y explora</div><h2>Proyectos y conceptos.</h2><p>Cada proyecto indica su estado —demo, prototipo, concepto o trabajo entregado— para distinguir una muestra de un caso real. Cuando se incluya trabajo real de clientes, solo se publicará con permiso y datos aprobados.</p></div></div><div class="projects">
-<article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="desktop-screenshot.png" alt="Vista de la web de Marea Bistro: una demostración de un bistró mediterráneo ficticio con su página principal." width="1280" height="720" loading="lazy"></div><div class="project-copy"><span class="badge">Demo</span><h3>Marea Bistro</h3><p>Una web de demostración para un bistró ficticio. No es un cliente real ni un trabajo entregado: sirve para mostrar cómo podría verse una presencia web completa.</p><a class="project-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero" target="_blank" rel="noopener" aria-label="Visitar demo de Marea Bistro (sitio ficticio, se abre en una pestaña nueva)">Visitar demo ↗</a></div></article>
-<article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="assistant-concept.svg" alt="Mockup conceptual de un asistente: clasificar una solicitud, preparar una respuesta como borrador y la revisión humana antes del envío. CONCEPTO / PROTOTIPO NO PRODUCTIVO." width="800" height="460" loading="lazy"></div><div class="project-copy"><span class="badge">Concepto</span><h3>Asistente para tareas repetitivas</h3><p>Concepto en desarrollo dentro de la iniciativa: clasificar solicitudes y preparar respuestas con revisión humana. El mockup local muestra el paso de revisión humana antes del envío; no es un servicio desplegado ni un trabajo de cliente. Etiqueta: CONCEPTO / PROTOTIPO NO PRODUCTIVO.</p><a class="project-link" href="#sumate" aria-label="Explorar colaboración para el concepto de asistente">Explorar colaboración ↗</a></div></article>
+<article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="desktop-screenshot.webp" alt="Vista de la web de Marea Bistro: una demostración de un bistró mediterráneo ficticio con su página principal." width="1440" height="900" loading="lazy" decoding="async"></div><div class="project-copy"><span class="badge">Demo</span><h3>Marea Bistro</h3><p>Una web de demostración para un bistró ficticio. No es un cliente real ni un trabajo entregado: sirve para mostrar cómo podría verse una presencia web completa.</p><a class="project-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero" target="_blank" rel="noopener" aria-label="Visitar demo de Marea Bistro (sitio ficticio, se abre en una pestaña nueva)">Visitar demo ↗</a></div></article>
+<article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="assistant-concept.svg" alt="Mockup conceptual de un asistente: clasificar una solicitud, preparar una respuesta como borrador y la revisión humana antes del envío. CONCEPTO / PROTOTIPO NO PRODUCTIVO." width="800" height="460" loading="lazy" decoding="async"></div><div class="project-copy"><span class="badge">Concepto</span><h3>Asistente para tareas repetitivas</h3><p>Concepto en desarrollo dentro de la iniciativa: clasificar solicitudes y preparar respuestas con revisión humana. El mockup local muestra el paso de revisión humana antes del envío; no es un servicio desplegado ni un trabajo de cliente. Etiqueta: CONCEPTO / PROTOTIPO NO PRODUCTIVO.</p><a class="project-link" href="#sumate" aria-label="Explorar colaboración para el concepto de asistente">Explorar colaboración ↗</a></div></article>
 </div></section>
     <section id="contenido"><div class="section-head"><div><div class="eyebrow">Contenido con criterio editorial</div><h2>Formas breves de explicar lo que hacemos.</h2><p>Los formatos que usamos para contar ideas de IA, automatización y crecimiento sin ruido: cada pieza se planifica, se produce con ayuda de IA y la revisa una persona antes de publicarse.</p></div></div><div class="needs">
 <article class="need card"><span class="badge">01 / Reels</span><h3>Vídeos cortos educativos</h3><p>Qué es: una pieza vertical breve que explica una idea en menos de un minuto. Para qué: acercar un tema sin exigir una lectura larga.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un vídeo ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-1-toggle" aria-expanded="false" aria-controls="formato-1-detalles" aria-label="Ver más detalles del formato 01 / Reels">Ver más</button><div class="card-details" id="formato-1-detalles" hidden><p><i>«Tres frases para explicar qué hace la automatización en una pyme, sin humo.»</i></p><div class="sample"><img src="reel-sample.svg" alt="Muestra ilustrativa de un Reel: una pieza vertical con tres frases que explican qué hace la automatización en una pyme, sin humo." width="720" height="1280" loading="lazy"></div></div></article>
