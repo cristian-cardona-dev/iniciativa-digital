@@ -110,6 +110,17 @@ Comprueba:
       en tarjetas, botones y enlaces; conserva las ilustraciones del
       Issue #31 y las muestras del Issue #30.
 
+  25. Portfolio del Issue #46: cuadrícula uniforme y adaptable de
+      proyectos (auto-fit con columna mínima, colapso a una columna en
+      móvil), media con proporción constante --media-ratio (8/5) y
+      object-fit:cover sin deformar, fondo neutro de respaldo si la
+      imagen falla, jerarquía badge → nombre → descripción → acción con
+      la acción anclada al fondo, interacción hover/foco sutil guardada
+      por prefers-reduced-motion, carga diferida con dimensiones reales
+      (lazy + decoding async + width/height correctos) y la captura de
+      la demo servida en WebP optimizado; conserva título, categoría,
+      descripción, etiqueta y destino originales de cada proyecto.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
@@ -1299,6 +1310,151 @@ def check_issue45_card_system(failures: list[str]) -> None:
         failures.append("las cuatro muestras visuales del Issue #30 deben conservarse")
 
 
+def check_issue46_portfolio(failures: list[str]) -> None:
+    """Aceptacion del Issue #46: portfolio renovado con cuadricula uniforme
+    y adaptable, media de proporcion constante sin deformar, optimizacion
+    de peso y carga, y conservacion de titulo, categoria, descripcion,
+    etiqueta y destino de cada proyecto."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    style = re.search(r"<style>(.*?)</style>", html, re.S)
+    if not style:
+        failures.append("index.html no tiene bloque <style>")
+        return
+    css = style.group(1)
+
+    # 1. Tokens de la proporcion de media y de la columna minima.
+    if not re.search(r"--media-ratio\s*:\s*8/5", css):
+        failures.append("falta el token --media-ratio:8/5 (Issue #46)")
+    if not re.search(r"--project-col-min\s*:", css):
+        failures.append("falta el token --project-col-min (Issue #46)")
+
+    # 2. Cuadricula uniforme y adaptable.
+    grid = re.search(r"\.projects\{([^}]*)\}", css)
+    if not grid:
+        failures.append("falta la regla .projects (Issue #46)")
+    else:
+        decl = grid.group(1)
+        if "repeat(auto-fit" not in decl:
+            failures.append(".projects debe usar una cuadricula adaptable (repeat(auto-fit ...))")
+        if "var(--project-col-min)" not in decl:
+            failures.append(".projects debe limitar la columna minima con --project-col-min")
+        if "align-items:stretch" not in decl:
+            failures.append(".projects debe alinear las tarjetas a igual altura (align-items:stretch)")
+    if ".needs,.projects,.about{grid-template-columns:1fr}" not in css:
+        failures.append("falta el colapso a una columna en movil (.needs,.projects,.about)")
+
+    # 3. Media con proporcion constante, recorte central sin deformar y
+    #    fondo neutro de respaldo cuando la imagen no carga.
+    art = re.search(r"\.project-art\{([^}]*)\}", css)
+    if not art:
+        failures.append("falta la regla .project-art (Issue #46)")
+    else:
+        decl = art.group(1)
+        if "aspect-ratio:var(--media-ratio)" not in decl:
+            failures.append(".project-art debe usar la proporcion constante --media-ratio")
+        if "background:var(--bg)" not in decl:
+            failures.append(".project-art debe declarar fondo neutro (respaldo si la imagen falla)")
+        if "overflow:hidden" not in decl:
+            failures.append(".project-art debe recortar el media con overflow:hidden")
+    img_rule = re.search(r"\.project-art img\{([^}]*)\}", css)
+    if not img_rule:
+        failures.append("falta la regla .project-art img (Issue #46)")
+    else:
+        if "object-fit:cover" not in img_rule.group(1):
+            failures.append("las imagenes de proyecto deben usar object-fit:cover (sin deformar)")
+        if "object-position:center" not in img_rule.group(1):
+            failures.append("las imagenes de proyecto deben centrar el recorte (object-position:center)")
+
+    # 4. Interaccion sutil y accesible: zoom guardado por reduced-motion.
+    if "@media (prefers-reduced-motion:no-preference)" not in css:
+        failures.append("falta el guardado prefers-reduced-motion:no-preference (Issue #46)")
+    for marker in (
+        ".project:hover .project-art img",
+        ".project:focus-within .project-art img",
+    ):
+        if marker not in css:
+            failures.append(f"falta la interaccion sutil del media: {marker}")
+
+    # 5. Jerarquia y conservacion del contenido de cada proyecto.
+    match = re.search(r'<section[^>]*id="proyectos"[^>]*>(.*?)</section>', html, re.S)
+    if not match:
+        failures.append('falta la seccion <section id="proyectos"> en index.html')
+        return
+    section = match.group(1)
+    blocks = re.findall(r'<article class="project card">(.*?)</article>', section, re.S)
+    if len(blocks) < 2:
+        failures.append(f"proyectos debe mantener al menos 2 tarjetas (hay {len(blocks)})")
+        return
+    expected = (
+        {
+            "title": "Marea Bistro",
+            "badge": ">Demo<",
+            "href": 'href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero"',
+            "src": "desktop-screenshot.webp",
+            "size": ('width="1440"', 'height="900"'),
+        },
+        {
+            "title": "Asistente para tareas repetitivas",
+            "badge": ">Concepto<",
+            "href": 'href="#sumate"',
+            "src": "assistant-concept.svg",
+            "size": ('width="800"', 'height="460"'),
+        },
+    )
+    for i, (block, exp) in enumerate(zip(blocks, expected), start=1):
+        if exp["title"] not in block:
+            failures.append(f"la tarjeta de proyecto {i} debe conservar el titulo {exp['title']}")
+        if exp["badge"] not in block:
+            failures.append(f"la tarjeta de proyecto {i} debe conservar su categoria {exp['badge']}")
+        if exp["href"] not in block:
+            failures.append(f"la tarjeta de proyecto {i} debe conservar su destino original")
+        # Jerarquia visible: categoria (badge) -> nombre (h3) -> descripcion (p) -> accion.
+        positions = [
+            block.find(exp["badge"]),
+            block.find("<h3>"),
+            block.find("<p>"),
+            block.find('class="project-link"'),
+        ]
+        if any(p < 0 for p in positions) or positions != sorted(positions):
+            failures.append(
+                f"la tarjeta de proyecto {i} debe presentar la jerarquia badge -> h3 -> p -> enlace"
+            )
+        img = re.search(r"<img\b[^>]*>", block)
+        if not img:
+            failures.append(f"la tarjeta de proyecto {i} no muestra imagen")
+            continue
+        tag = img.group(0)
+        if exp["src"] not in tag:
+            failures.append(f"la tarjeta de proyecto {i} debe servir {exp['src']}")
+        for attr in exp["size"]:
+            if attr not in tag:
+                failures.append(
+                    f"la tarjeta de proyecto {i} debe declarar la dimension real {attr} (Issue #46)"
+                )
+        if 'loading="lazy"' not in tag or 'decoding="async"' not in tag:
+            failures.append(
+                f"la tarjeta de proyecto {i} debe cargar su imagen diferida (lazy + decoding async)"
+            )
+        src_match = re.search(r'src="([^"]+)"', tag)
+        if src_match and not re.match(r"^https?://", src_match.group(1)):
+            if not (ROOT / src_match.group(1)).exists():
+                failures.append(f"la imagen {src_match.group(1)} no existe en el repositorio")
+
+    # 6. Peso: la captura de la demo se sirve en WebP optimizado.
+    if "desktop-screenshot.png" in html:
+        failures.append("la demo debe servirse en WebP optimizado, no en el PNG original (Issue #46)")
+    webp = ROOT / "desktop-screenshot.webp"
+    if not webp.exists():
+        failures.append("falta desktop-screenshot.webp (Issue #46)")
+    elif webp.stat().st_size > 400_000:
+        failures.append(
+            f"desktop-screenshot.webp pesa {webp.stat().st_size} B y debe quedar por debajo de 400000 B"
+        )
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -1326,6 +1482,7 @@ def main() -> int:
     check_issue43_typography(failures)
     check_issue44_hero_nav(failures)
     check_issue45_card_system(failures)
+    check_issue46_portfolio(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")

@@ -142,6 +142,50 @@ las tarjetas del sitio, eliminando la apariencia multicolor y desigual:
 - **Coordinación:** se conservan sin cambios las ilustraciones de los
   pilares del Issue #31 y las muestras visuales del Issue #30.
 
+## Portfolio y tarjetas de proyectos (Issue #46)
+
+`index.html` renueva la sección `#proyectos` sin alterar el contenido de
+cada proyecto:
+
+- **Cuadrícula uniforme y adaptable:** `.projects` usa
+  `repeat(auto-fit,minmax(min(100%,var(--project-col-min)),1fr))` con
+  `align-items:stretch`, de modo que las columnas se calculan desde el
+  ancho disponible (token `--project-col-min`, 320px) y las tarjetas de
+  una fila mantienen igual altura; en ≤900px colapsa a una sola columna
+  con el marcador compartido `.needs,.projects,.about{grid-template-columns:1fr}`.
+- **Media con proporción constante:** el nuevo token `--media-ratio`
+  (8/5) fija `aspect-ratio` en `.project-art`, que ahora es de sangrado
+  completo (sin padding interior) con `border-bottom` de separación. La
+  captura de la demo (1440×900 = 8/5) encaja sin recorte; el mockup del
+  concepto (800×460) solo pierde ~4% por lado con el recorte central
+  `object-fit:cover; object-position:center`, que nunca deforma la
+  imagen. `width`/`height` declarados ahora coinciden con el tamaño real
+  (1440×900; antes decía 1280×720).
+- **Respaldo si la imagen falla:** `.project-art` tiene fondo neutro
+  `var(--bg)` y el texto alternativo se estila en `--muted`/`--text-xs`,
+  de modo que un error de carga deja un hueco neutro legible en lugar de
+  un icono roto.
+- **Jerarquía clara:** cada tarjeta presenta badge (categoría) → `h3`
+  (nombre, con `text-wrap:balance`) → `p` (descripción en `--muted`) →
+  `.project-link` (acción). `.project` es flex-column y `.project-copy`
+  usa `flex:1`, así la acción queda anclada al fondo y las tarjetas de
+  una misma fila alinean sus elementos aunque el texto varíe en largo.
+- **Interacciones sutiles y accesibles:** el media hace un zoom de
+  `scale(1.04)` en `.project:hover` y `.project:focus-within`, dentro de
+  `@media (prefers-reduced-motion:no-preference)` para no afectar a quien
+  pide movimiento reducido; se mantienen los estados heredados del
+  patrón `.card` (borde violeta, sombra, elevación) y de `.project-link`.
+- **Peso y carga:** la captura `desktop-screenshot.png` (1440×900,
+  1.120.379 B) se reconvirtió a `desktop-screenshot.webp` (1440×900,
+  179.264 B, calidad 85, diferencia media ~1,6/255 = 0,6%), un −84% de
+  peso sin pérdida visible; el PNG original se eliminó al quedar sin
+  referencias. Ambas imágenes declaran `loading="lazy"`,
+  `decoding="async"` y sus dimensiones reales (sin CLS).
+- **Conservación:** títulos, categorías (`Demo`/`Concepto`), descripciones,
+  etiquetas (`CONCEPTO / PROTOTIPO NO PRODUCTIVO`) y destinos
+  (demo externa con `target="_blank" rel="noopener"`, `#sumate`) quedan
+  intactos; la captura se verifica con `check_issue46_portfolio`.
+
 ### Typography scale (Issue #43)
 
 `index.html` declares a single typography scale in the `:root` token
