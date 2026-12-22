@@ -11,7 +11,8 @@ Comprueba:
      y claro (texto normal >= 4.5:1; acento de titulares grandes >= 3.0:1).
   7. Home del Issue #8: un unico h1, nav/main, hero con CTA primario, footer con ruta de
      contacto, los cuatro pilares exactos (ES/EN), CSS responsive y reduced-motion, y sin
-     scripts externos ni anadidos de tracking/analytics/cookies/formularios.
+     scripts externos ni anadidos de tracking/analytics/cookies; el unico formulario
+     admitido es el de contacto del Issue #47.
   8. Servicios del Issue #9: al menos cuatro tarjetas por necesidad con problema,
      enfoque, entregable y estado explicito; SocialOps presentado con su estado
      real; sin garantias ni resultados inventados; CTA solo a rutas existentes.
@@ -22,7 +23,7 @@ Comprueba:
      ilustrativos, flujo SocialOps con revision y aprobacion humana, hashtags
      como metadatos opcionales sin promesa de alcance, sin embeds ni metricas.
  11. Contacto del Issue #12: guia de que contar en el correo sin promesas de
-     plazo, solo la direccion existente, sin formularios ni trackers, y la
+     plazo, solo la direccion existente, sin trackers ni formularios ajenos al
      privacidad conserva sus placeholders legales sin inventar datos.
  12. Calidad del Issue #13: contraste WCAG computado desde las variables CSS
      (ambos temas), landmarks unicos, jerarquia de encabezados sin saltos,
@@ -120,6 +121,15 @@ Comprueba:
       (lazy + decoding async + width/height correctos) y la captura de
       la demo servida en WebP optimizado; conserva título, categoría,
       descripción, etiqueta y destino originales de cada proyecto.
+
+  26. Secciones, contacto y footer del Issue #47: ritmo vertical unificado
+      (--section-pad/--section-gap), bandas alternas claro/profundo desde
+      #soluciones con el token --hero-bg, cabecera .section-head en cada
+      sección informativa, panel de roles sobre el patrón de tarjeta,
+      formulario de contacto accesible (etiquetas visibles, ayuda y error por
+      aria-describedby, estados con --danger, validación en el navegador sin
+      endpoint externo ni envíos por red) y footer con lista de enlaces
+      coherente con la navegación, ruta de contacto y sin redes inventadas.
 
 Salida: OK o lista de fallos, codigo 1.
 """
@@ -235,8 +245,14 @@ def check_issue8_homepage(failures: list[str]) -> None:
     ):
         if marker in low:
             failures.append(f"index.html anade marcador de tracking/cookies: {marker}")
-    if re.search(r"<form[\s>]", html, re.I):
-        failures.append("index.html anade un formulario")
+    # Issue #47: el sitio incluye un unico formulario de contacto propio,
+    # sin endpoint externo (validacion solo en el navegador). Cualquier
+    # otro formulario sigue prohibido.
+    forms = re.findall(r"<form[^>]*>", html, re.I)
+    if len(forms) > 1:
+        failures.append("index.html solo debe incluir el formulario de contacto (Issue #47)")
+    elif forms and 'id="contact-form"' not in forms[0]:
+        failures.append("el unico formulario permitido es el de contacto (id=contact-form)")
 
     # 7. Los cuatro pilares exactos, en espanol o ingles.
     pillars = (
@@ -774,8 +790,13 @@ def check_issue12_contact(failures: list[str]) -> None:
         if "subject=" not in href:
             failures.append(f"la ruta de contacto debe llevar asunto prellenado: {href[:60]}")
 
-    if re.search(r"<form[\s>]", html, re.I):
-        failures.append("index.html no debe anadir formularios (Issue #12)")
+    # Issue #47: se sustituye la prohibicion absoluta de formularios por un
+    # formulario unico de contacto (id=contact-form) sin endpoint externo.
+    forms = re.findall(r"<form[^>]*>", html, re.I)
+    if len(forms) > 1:
+        failures.append("index.html no debe anadir mas de un formulario (Issue #12/#47)")
+    elif forms and 'id="contact-form"' not in forms[0]:
+        failures.append("index.html no debe anadir formularios ajenos al de contacto (Issue #12/#47)")
 
     privacy = PRIVACY.read_text(encoding="utf-8") if PRIVACY.exists() else ""
     if "[pendiente de definir]" not in privacy:
@@ -1455,6 +1476,110 @@ def check_issue46_portfolio(failures: list[str]) -> None:
         )
 
 
+def check_issue47_sections(failures: list[str]) -> None:
+    """Aceptacion del Issue #47: secciones informativas unificadas,
+    formulario de contacto accesible y footer coherente."""
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    style = re.search(r"<style>(.*?)</style>", html, re.S)
+    css = style.group(1) if style else ""
+
+    # 1. Tokens de ritmo vertical y de estado del formulario.
+    for token in ("--section-pad", "--section-gap", "--danger", "--danger-soft"):
+        if not re.search(re.escape(token) + r"\s*:", css):
+            failures.append(f"falta el token {token} (Issue #47)")
+    if "section{padding:var(--section-pad) 0" not in css:
+        failures.append("falta el ritmo unico de secciones: section{padding:var(--section-pad) 0")
+    if ".section-head{display:flex" not in css:
+        failures.append("falta la cabecera unificada .section-head")
+
+    # 2. Bandas alternas claro/profundo desde #soluciones hasta el cierre.
+    for sid in ("servicios", "contenido", "sumate"):
+        if not re.search(r'<section class="band-deep" id="%s"' % sid, html):
+            failures.append(f"la seccion #{sid} debe ser una banda profunda (band-deep)")
+    for sid in ("soluciones", "proyectos", "nosotros"):
+        if not re.search(r'<section id="%s"' % sid, html):
+            failures.append(f"la seccion #{sid} debe conservar el fondo claro")
+    if ".band-deep{background:var(--hero-bg)" not in css:
+        failures.append("las bandas profundas deben reutilizar el token --hero-bg")
+
+    # 3. Cabecera comun en todas las secciones informativas.
+    for sid in ("soluciones", "servicios", "proyectos", "contenido", "nosotros", "sumate"):
+        match = re.search(r'<section[^>]*id="%s"[^>]*>(.*?)</section>' % sid, html, re.S)
+        if not match:
+            failures.append(f"falta la seccion #{sid}")
+        elif 'class="section-head"' not in match.group(1):
+            failures.append(f"#{sid} debe usar la cabecera unificada .section-head")
+
+    # 4. Nosotros comparte el patron de tarjeta con beneficios y pilares.
+    roles = re.search(r"\.roles\{([^}]*)\}", css)
+    if not roles or "var(--card-padding)" not in roles.group(1):
+        failures.append("el panel de roles debe usar el patron de tarjeta (Issue #47)")
+
+    # 5. Formulario de contacto accesible y sin envio a terceros.
+    form = re.search(r'<form[^>]*id="contact-form"[^>]*>(.*?)</form>', html, re.S)
+    if not form:
+        failures.append("falta el formulario de contacto id=contact-form")
+    else:
+        block = form.group(0)
+        if "novalidate" not in block:
+            failures.append("el formulario debe usar novalidate para mostrar errores propios")
+        if re.search(r'<form[^>]*\baction\s*=', block, re.I):
+            failures.append("el formulario no debe declarar action (sin envio a terceros)")
+        for field in ("cf-name", "cf-email", "cf-msg"):
+            if not re.search(r'<label[^>]*for="%s"' % field, block):
+                failures.append(f"el campo {field} debe tener etiqueta visible asociada")
+            if 'aria-describedby="%s-hint %s-error"' % (field, field) not in block:
+                failures.append(f"el campo {field} debe describir su ayuda y su error (aria-describedby)")
+            if not re.search(r'<[^>]*id="%s-error"[^>]*\bhidden\b' % field, block):
+                failures.append(f"el campo {field} debe reservar su mensaje de error (hidden)")
+        if not re.search(r'<input[^>]*id="cf-email"[^>]*\btype="email"', block):
+            failures.append("el campo de correo debe usar type=email")
+        if block.count("required") < 3:
+            failures.append("los tres campos obligatorios deben declarar required")
+        if 'role="status"' not in block:
+            failures.append("el resultado del envio debe anunciarse con role=status")
+        if not re.search(r'<button[^>]*type="submit"', block):
+            failures.append("el formulario debe usar un boton nativo type=submit")
+        if 'id="cf-open"' not in block or "mailto:digital.support.geos@gmail.com" not in block:
+            failures.append("el exito debe ofrecer una ruta mailto local para enviar el mensaje")
+    if "fetch(" in html or "XMLHttpRequest" in html:
+        failures.append("index.html no debe enviar datos por red (Issue #47)")
+
+    # 6. La validacion vive en el unico bloque de script existente.
+    script = re.search(r"<script>(.*?)</script>", html, re.S)
+    if not script:
+        failures.append("falta el script de la pagina")
+    else:
+        for marker in ("contact-form", "aria-invalid", "cf-status", "mailto:digital.support.geos@gmail.com?subject="):
+            if marker not in script.group(1):
+                failures.append(f"el script debe validar el formulario (falta: {marker})")
+
+    # 7. Footer unificado, coherente con la navegacion y sin datos inventados.
+    footer = re.search(r"<footer[\s>].*?</footer>", html, re.S)
+    if not footer:
+        failures.append("falta el footer en index.html")
+    else:
+        block = footer.group(0)
+        if '<ul class="footer-links"' not in block:
+            failures.append("el footer debe listar sus enlaces en una lista (sin un segundo nav)")
+        if re.search(r"<nav[\s>]", block, re.I):
+            failures.append("el footer no debe anadir un landmark nav adicional")
+        if "privacidad.html" not in block:
+            failures.append("el footer debe conservar el enlace a privacidad.html")
+        if "mailto:digital.support.geos@gmail.com" not in block:
+            failures.append("el footer debe exponer la direccion de contacto existente")
+        if 'src="logo.svg"' not in block:
+            failures.append("el footer debe conservar el logotipo del sistema")
+        if ".footer{display:flex" not in css or ".footer-links{" not in css:
+            failures.append("falta el estilo unificado del footer con tokens del sistema")
+    for social in ("facebook.com", "instagram.com", "linkedin.com", "twitter.com"):
+        if social in html:
+            failures.append(f"no inventar redes sociales en el footer (Issue #47): {social}")
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -1483,6 +1608,7 @@ def main() -> int:
     check_issue44_hero_nav(failures)
     check_issue45_card_system(failures)
     check_issue46_portfolio(failures)
+    check_issue47_sections(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")

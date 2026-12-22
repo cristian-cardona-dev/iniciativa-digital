@@ -126,6 +126,15 @@
      cuadrícula adaptable de proyectos. */
   --media-ratio:8/5;
   --project-col-min:320px;
+  /* Secciones (Issue #47): ritmo vertical único de todas las secciones y
+     separación entre cabecera y contenido. */
+  --section-pad:clamp(44px,5vw,64px);
+  --section-gap:24px;
+  /* Formulario de contacto (Issue #47): estado de error con AA >= 4.5
+     sobre superficie en ambos temas (oscuro sobre --surface, tinta oscura
+     sobre --surface claro). El éxito reutiliza el acento violeta. */
+  --danger:#FF6B6B;
+  --danger-soft:rgba(255,107,107,.16);
 }
 
 /* Variante clara del mismo sistema (se activa con el selector .light del tema) */
@@ -143,6 +152,10 @@ body.light{
   --tint-1:rgba(125,42,255,.12);
   --tint-2:rgba(217,48,255,.14);
   --tint-3:rgba(255,46,138,.14);
+  /* Error del formulario (Issue #47): rojo oscuro con AA >= 4.5 sobre
+     superficie blanca (6.2:1) en el tema claro. */
+  --danger:#C1121F;
+  --danger-soft:rgba(193,18,31,.10);
   --shadow-1:0 8px 24px rgba(24,34,58,.10);
   --shadow-2:0 24px 60px rgba(24,34,58,.16);
 }
@@ -318,7 +331,7 @@ ul{margin:0;padding:0}
 /* ==========================================================================
    Rutas (patrón de CTA)
    ========================================================================== */
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);padding:18px 0 38px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);padding:18px 0 38px;border-top:none}
 .path{padding:var(--card-padding);display:flex;justify-content:space-between;align-items:center}
 .path b{display:block;margin-top:5px}
 .path small{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
@@ -327,12 +340,27 @@ ul{margin:0;padding:0}
 .path-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--violet-soft);color:var(--ink)}
 
 /* ==========================================================================
-   Secciones
+   Secciones (Issue #47)
+   Ritmo vertical único con tokens: fondo claro (tema) alternando con
+   azul profundo (--hero-bg, tokens fijos como en el hero) según un patrón
+   definido: light → deep → light → deep... desde #soluciones hasta el
+   cierre. Las bandas profundas usan la tipografía del hero (--hero-ink
+   titulares, --hero-muted cuerpo) para mantener AA en ambos temas; las
+   tarjetas conservan su superficie --surface dentro de la banda.
    ========================================================================== */
-section{padding:42px 0;border-top:var(--border)}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
-.section-head h2{margin:8px 0 0}
+section{padding:var(--section-pad) 0;border-top:var(--border)}
+.band-deep{background:var(--hero-bg);border-top-color:var(--hero-line)}
+.band-deep .section-head h2,.band-deep .about h2,.band-deep h2{color:var(--hero-ink)}
+.band-deep .section-head p,.band-deep .eyebrow,.band-deep .micro,.band-deep .about p,.band-deep .lead{color:var(--hero-muted)}
+.band-deep .card{color:var(--ink)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:var(--section-gap)}
+.section-head h2{margin:8px 0 0;text-wrap:balance}
 .section-head p{color:var(--muted);margin:6px 0}
+/* Ritmo vertical: el párrafo de cierre y el acuerdo heredan el mismo
+   gap que la cabecera de sección, y los enlaces dentro de texto llevan
+   subrayado (diferenciación sin depender solo del color). */
+.needs+.micro,.steps+.micro,.pillars+.micro{margin-top:var(--section-gap)}
+.micro a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
 
 /* ==========================================================================
    Tarjetas de necesidad (patrón .card, Issue #45)
@@ -414,10 +442,15 @@ section{padding:42px 0;border-top:var(--border)}
 /* ==========================================================================
    Nosotros
    ========================================================================== */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+/* Nosotros (Issue #47): misma cabecera que .section-head (eyebrow → h2 →
+   párrafo con el mismo ritmo de márgenes) y el panel de roles comparte el
+   patrón de tarjeta del resto de secciones informativas. */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);align-items:stretch}
+.about-text{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--card-padding)}
+.about-text h3{margin:0}
 .about p{color:var(--muted);line-height:var(--line-height-body)}
-.roles{display:flex;flex-wrap:wrap;gap:8px}
-.role{padding:9px 12px;border-radius:999px;border:var(--border);background:var(--surface);font-size:var(--text-sm)}
+.roles{display:flex;flex-wrap:wrap;align-content:center;gap:var(--space-1);padding:var(--card-padding);background:var(--surface);border:var(--border);border-radius:var(--card-radius);box-shadow:var(--shadow-1)}
+.role{padding:8px 14px;border-radius:999px;background:var(--violet-soft);color:var(--ink);font-size:var(--text-sm);font-weight:700}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2)}
 .step{padding:var(--card-padding)}
 /* Iconografía unificada (Issue #45): el número es un chip violeta con el
@@ -427,15 +460,60 @@ section{padding:42px 0;border-top:var(--border)}
 .step p{color:var(--muted);font-size:var(--text-sm)}
 /* Acuerdo (Issue #45): superficie neutra como el resto de tarjetas y
    acento violeta en el borde, en lugar de fondo saturado. */
-.agreement{margin-top:var(--space-2);padding:var(--card-padding);border-left:3px solid var(--violet);color:var(--muted);font-size:var(--text-sm)}
+.agreement{margin-top:var(--section-gap);padding:var(--card-padding);border-left:3px solid var(--violet);color:var(--muted);font-size:var(--text-sm)}
 .agreement b{color:var(--ink)}
 
 /* ==========================================================================
-   Cierre y footer
+   Contacto y footer (Issue #47)
    ========================================================================== */
-.end{margin:40px 0 20px;padding:28px;border-radius:var(--radius-lg);background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:var(--space-4)}
-.end h2{margin:6px 0 0}
-.footer{display:flex;justify-content:space-between;gap:16px;padding:20px 0 30px;color:var(--muted);font-size:var(--text-xs)}
+/* Panel de cierre: dos columnas (mensaje + formulario) sobre la misma
+   superficie neutra del sistema, con el mismo radio, borde y sombra. */
+.end{margin:40px 0 20px;padding:clamp(24px,3vw,36px);border:var(--border);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow-1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--space-4);align-items:start}
+.end h2{margin:6px 0 0;text-wrap:balance}
+.end .micro{margin-top:var(--space-2);color:var(--muted)}
+.contact-copy .btn.cta{margin-top:var(--space-3)}
+
+/* Formulario de contacto: etiquetas visibles, ayuda descrita por
+   aria-describedby y error por campo con el token --danger (AA). */
+.contact-form{display:grid;gap:var(--space-2)}
+.contact-form h3{margin:0}
+.hint{font-size:var(--text-xs);color:var(--muted);line-height:var(--line-height-body);margin:0}
+.field{display:grid;gap:6px}
+.field label{font-size:var(--text-sm);font-weight:800;color:var(--ink)}
+.field abbr{text-decoration:none;color:var(--muted)}
+.contact-form input,.contact-form textarea{width:100%;padding:12px 14px;border:var(--border);border-radius:var(--radius-md);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--text-sm);line-height:var(--line-height-body);transition:border-color .2s ease,background-color .2s ease}
+.contact-form input:hover,.contact-form textarea:hover{border-color:var(--violet)}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{border-color:var(--violet);outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.contact-form textarea{min-height:120px;resize:vertical}
+.field [aria-invalid="true"]{border-color:var(--danger);background:var(--danger-soft)}
+.field-error{font-size:var(--text-xs);font-weight:800;color:var(--danger);line-height:var(--line-height-body);margin:0}
+.field-error[hidden]{display:none}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-top:var(--space-1)}
+.form-note{font-size:var(--text-xs);color:var(--muted);max-width:38ch}
+.form-status{padding:12px 14px;border:var(--border);border-radius:var(--radius-md);background:var(--violet-soft);color:var(--ink);font-size:var(--text-sm);margin:0}
+.form-status[hidden]{display:none}
+.form-status.is-error{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.form-success{display:grid;gap:var(--space-2);padding:var(--card-padding);border:var(--border);border-radius:var(--card-radius);background:var(--violet-soft)}
+.form-success[hidden]{display:none}
+.form-success p{font-size:var(--text-sm);color:var(--ink);line-height:var(--line-height-body)}
+.form-success-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+
+/* Footer unificado (Issue #47): misma jerarquía que la navegación,
+   tokens del sistema y cierre de contacto visible. */
+.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-4) 0 var(--space-3);border-top:var(--border);color:var(--muted);font-size:var(--text-xs)}
+.footer-brand{display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.footer .brand-mark{width:148px;height:auto;display:block}
+.footer-tag{color:var(--muted);font-size:var(--text-xs)}
+.footer-links{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
+.footer-links a{font-weight:800;color:var(--ink)}
+.footer-links a:hover{text-decoration:underline}
+.footer-links a:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.footer-links a:active{transform:translateY(1px)}
+.footer-contact{display:grid;gap:4px;text-align:end}
+.footer-contact a{font-weight:800;color:var(--ink);text-decoration:underline}
+.footer-contact a:hover{color:var(--violet)}
+.footer-contact a:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.footer-copy{color:var(--muted)}
 
 /* ==========================================================================
    Responsive
@@ -446,6 +524,9 @@ section{padding:42px 0;border-top:var(--border)}
   .demo{max-width:680px}
   .paths{grid-template-columns:1fr}
   .needs,.projects,.about{grid-template-columns:1fr}
+  .end{grid-template-columns:1fr}
+  .footer{flex-direction:column;align-items:flex-start}
+  .footer-contact{text-align:start}
   .pillars{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
 }
@@ -458,9 +539,10 @@ section{padding:42px 0;border-top:var(--border)}
   .section-head{align-items:start}
   .steps{grid-template-columns:1fr}
   .pillars{grid-template-columns:1fr}
-  .end{align-items:flex-start;flex-direction:column}
   .brand-mark{width:120px}
+  .footer .brand-mark{width:120px}
   .footer{flex-direction:column}
+  .footer-contact{text-align:start}
 }
 /* Menú móvil (Issue #44): por debajo de 1240px la navegación se pliega
    tras un botón accesible (aria-expanded/aria-controls) y se despliega
@@ -492,7 +574,7 @@ section{padding:42px 0;border-top:var(--border)}
     <div class="wave" aria-hidden="true"></div>
     <section class="paths"><a class="path client card" href="#contacto"><span><small>Tengo una necesidad</small><b>Quiero explorar una solución</b></span><span class="path-arrow">↗</span></a><a class="path join card" href="#sumate"><span><small>Quiero aportar</small><b>Quiero colaborar</b></span><span class="path-arrow">↗</span></a></section>
     <section id="soluciones"><div class="section-head"><div><div class="eyebrow">Nuestros pilares</div><h2>Cuatro formas de crear valor.</h2><p>Del problema al resultado medible, con revisión humana en cada paso.</p></div></div><div class="pillars"><article class="pillar card"><span class="badge">01 / IA</span><h3>Soluciones con IA</h3><p>Diseñamos asistentes y sistemas que aplican IA a una tarea concreta, con revisión humana y límites definidos.</p><div class="pillar-art"><img src="pillar-assistant.svg" alt="Ilustración del pilar Soluciones con IA: un asistente acotado prepara una respuesta en borrador y una persona la revisa antes de enviar." width="480" height="260" loading="lazy"></div></article><article class="pillar card"><span class="badge">02 / Procesos</span><h3>Automatización de procesos</h3><p>Mapeamos los pasos repetitivos de un flujo y construimos automatizaciones que reducen el trabajo manual, con supervisión de una persona.</p><div class="pillar-art"><img src="pillar-automation.svg" alt="Ilustración del pilar Automatización de procesos: pasos concretos de un flujo con supervisión de una persona." width="480" height="260" loading="lazy"></div></article><article class="pillar card"><span class="badge">03 / Contenido</span><h3>Contenido de alto impacto</h3><p>Producimos vídeo, imágenes y piezas de web con ayuda de IA, revisadas por personas antes de publicarse.</p><div class="pillar-art"><img src="pillar-content.svg" alt="Ilustración del pilar Contenido de alto impacto: una composición de piezas visuales y formatos." width="480" height="260" loading="lazy"></div></article><article class="pillar card"><span class="badge">04 / Crecimiento</span><h3>Crecimiento medible</h3><p>Definimos indicadores desde el inicio para medir el uso y el impacto de lo que construimos y decidir con datos.</p><div class="pillar-art"><img src="pillar-growth.svg" alt="Ilustración del pilar Crecimiento medible: un panel conceptual de indicadores, sin datos reales ni cifras presentadas como reales." width="480" height="260" loading="lazy"></div><p class="micro">Panel conceptual: ilustrativo, sin datos reales ni cifras presentadas como reales.</p></article></div></section>
-    <section id="servicios"><div class="section-head"><div><div class="eyebrow">Por necesidad, no por tecnología</div><h2>Servicios para empezar con algo concreto.</h2><p>Cada servicio parte de un problema claro y termina en algo pequeño y revisable. El estado de cada capacidad se indica en su tarjeta: lo que hoy es prototipo o se construye por proyecto se dice como tal.</p></div></div><div class="needs">
+    <section class="band-deep" id="servicios"><div class="section-head"><div><div class="eyebrow">Por necesidad, no por tecnología</div><h2>Servicios para empezar con algo concreto.</h2><p>Cada servicio parte de un problema claro y termina en algo pequeño y revisable. El estado de cada capacidad se indica en su tarjeta: lo que hoy es prototipo o se construye por proyecto se dice como tal.</p></div></div><div class="needs">
 <article class="need card"><span class="badge">01 / IA</span><h3>Asistentes para consultas repetitivas</h3><p><b>Problema:</b> responder lo mismo una y otra vez consume tiempo y retrasa las respuestas a clientes o equipos.</p><span class="badge">Estado: prototipo guiado</span><a class="nextstep" href="#contacto">Contar una necesidad ↗</a><button class="btn ghost expand-toggle" type="button" id="servicio-1-toggle" aria-expanded="false" aria-controls="servicio-1-detalles" aria-label="Ver más detalles del servicio 01 / IA">Ver más</button><div class="card-details" id="servicio-1-detalles" hidden><p><b>Enfoque:</b> un asistente acotado a una tarea y a fuentes autorizadas; cada respuesta es un borrador que una persona revisa antes de enviar, como en el ejemplo de esta página.</p><p><b>Entregable:</b> un prototipo revisable del asistente y los criterios acordados: qué puede responder, qué información necesita y qué deriva a una persona.</p></div></article>
 <article class="need card"><span class="badge">02 / Procesos</span><h3>Automatización de pasos repetitivos</h3><p><b>Problema:</b> copiar datos entre herramientas, ordenar solicitudes o perseguir tareas pendientes consume horas cada semana.</p><span class="badge">Estado: se construye por proyecto</span><a class="nextstep" href="#contacto">Describir el proceso ↗</a><button class="btn ghost expand-toggle" type="button" id="servicio-2-toggle" aria-expanded="false" aria-controls="servicio-2-detalles" aria-label="Ver más detalles del servicio 02 / Procesos">Ver más</button><div class="card-details" id="servicio-2-detalles" hidden><p><b>Enfoque:</b> mapear el flujo actual y automatizar solo pasos acotados y verificables, con supervisión de una persona y registro de cada paso ejecutado.</p><p><b>Entregable:</b> una automatización pequeña funcionando sobre un flujo real, explicada paso a paso para poder revisarla y ajustarla.</p></div></article>
 <article class="need card"><span class="badge">03 / Contenido</span><h3>Vídeo, imágenes y web</h3><p><b>Problema:</b> publicar de forma constante con recursos limitados deja las redes y la web sin actualizar.</p><span class="badge">Estado: disponible para piezas concretas</span><a class="nextstep" href="#contacto">Pedir una pieza ↗</a><button class="btn ghost expand-toggle" type="button" id="servicio-3-toggle" aria-expanded="false" aria-controls="servicio-3-detalles" aria-label="Ver más detalles del servicio 03 / Contenido">Ver más</button><div class="card-details" id="servicio-3-detalles" hidden><p><b>Enfoque:</b> producción asistida por IA —piezas verticales subtituladas, packs de imágenes, carruseles o una landing responsive— revisada por personas antes de publicarse.</p><p><b>Entregable:</b> las piezas acordadas en los formatos pedidos —por ejemplo, un vídeo vertical subtitulado, un pack de imágenes o una landing— y, si aplica, una página responsive con contacto por correo.</p></div></article>
@@ -502,18 +584,158 @@ section{padding:42px 0;border-top:var(--border)}
 <article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="desktop-screenshot.webp" alt="Vista de la web de Marea Bistro: una demostración de un bistró mediterráneo ficticio con su página principal." width="1440" height="900" loading="lazy" decoding="async"></div><div class="project-copy"><span class="badge">Demo</span><h3>Marea Bistro</h3><p>Una web de demostración para un bistró ficticio. No es un cliente real ni un trabajo entregado: sirve para mostrar cómo podría verse una presencia web completa.</p><a class="project-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero" target="_blank" rel="noopener" aria-label="Visitar demo de Marea Bistro (sitio ficticio, se abre en una pestaña nueva)">Visitar demo ↗</a></div></article>
 <article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="assistant-concept.svg" alt="Mockup conceptual de un asistente: clasificar una solicitud, preparar una respuesta como borrador y la revisión humana antes del envío. CONCEPTO / PROTOTIPO NO PRODUCTIVO." width="800" height="460" loading="lazy" decoding="async"></div><div class="project-copy"><span class="badge">Concepto</span><h3>Asistente para tareas repetitivas</h3><p>Concepto en desarrollo dentro de la iniciativa: clasificar solicitudes y preparar respuestas con revisión humana. El mockup local muestra el paso de revisión humana antes del envío; no es un servicio desplegado ni un trabajo de cliente. Etiqueta: CONCEPTO / PROTOTIPO NO PRODUCTIVO.</p><a class="project-link" href="#sumate" aria-label="Explorar colaboración para el concepto de asistente">Explorar colaboración ↗</a></div></article>
 </div></section>
-    <section id="contenido"><div class="section-head"><div><div class="eyebrow">Contenido con criterio editorial</div><h2>Formas breves de explicar lo que hacemos.</h2><p>Los formatos que usamos para contar ideas de IA, automatización y crecimiento sin ruido: cada pieza se planifica, se produce con ayuda de IA y la revisa una persona antes de publicarse.</p></div></div><div class="needs">
+    <section class="band-deep" id="contenido"><div class="section-head"><div><div class="eyebrow">Contenido con criterio editorial</div><h2>Formas breves de explicar lo que hacemos.</h2><p>Los formatos que usamos para contar ideas de IA, automatización y crecimiento sin ruido: cada pieza se planifica, se produce con ayuda de IA y la revisa una persona antes de publicarse.</p></div></div><div class="needs">
 <article class="need card"><span class="badge">01 / Reels</span><h3>Vídeos cortos educativos</h3><p>Qué es: una pieza vertical breve que explica una idea en menos de un minuto. Para qué: acercar un tema sin exigir una lectura larga.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un vídeo ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-1-toggle" aria-expanded="false" aria-controls="formato-1-detalles" aria-label="Ver más detalles del formato 01 / Reels">Ver más</button><div class="card-details" id="formato-1-detalles" hidden><p><i>«Tres frases para explicar qué hace la automatización en una pyme, sin humo.»</i></p><div class="sample"><img src="reel-sample.svg" alt="Muestra ilustrativa de un Reel: una pieza vertical con tres frases que explican qué hace la automatización en una pyme, sin humo." width="720" height="1280" loading="lazy"></div></div></article>
 <article class="need card"><span class="badge">02 / Carruseles</span><h3>Carruseles paso a paso</h3><p>Qué es: una secuencia de imágenes que desarrolla una idea en orden. Para qué: guardar y compartir explicaciones secuenciales, como un mini-tutorial.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un carrusel ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-2-toggle" aria-expanded="false" aria-controls="formato-2-detalles" aria-label="Ver más detalles del formato 02 / Carruseles">Ver más</button><div class="card-details" id="formato-2-detalles" hidden><p><i>«1/5 El problema · 2/5 La idea · 3/5 El prototipo · 4/5 Lo que aprendimos · 5/5 Siguiente paso»</i></p><div class="sample"><img src="carousel-sample.svg" alt="Muestra ilustrativa de un carrusel breve: cinco pasos que desarrollan el problema, la idea, el prototipo y lo que se aprende." width="1080" height="540" loading="lazy"></div></div></article>
 <article class="need card"><span class="badge">03 / Posts</span><h3>Posts breves y directos</h3><p>Qué es: una publicación corta de texto e imagen para anunciar o explicar algo concreto. Para qué: mantener presencia con mensajes claros y útiles.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un post ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-3-toggle" aria-expanded="false" aria-controls="formato-3-detalles" aria-label="Ver más detalles del formato 03 / Posts">Ver más</button><div class="card-details" id="formato-3-detalles" hidden><p><i>«Hoy: cómo elegimos la primera tarea para automatizar en un equipo pequeño.»</i></p><div class="sample"><img src="post-sample.svg" alt="Muestra ilustrativa de un post: una publicación corta que explica cómo elegimos la primera tarea para automatizar en un equipo pequeño." width="1080" height="1080" loading="lazy"></div></div></article>
 <article class="need card"><span class="badge">04 / Historias</span><h3>Historias para conversar</h3><p>Qué es: un formato breve y directo para abrir una conversación. Para qué: preguntar, recoger ideas y responder a la comunidad sin saturarla.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Empezar una conversación ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-4-toggle" aria-expanded="false" aria-controls="formato-4-detalles" aria-label="Ver más detalles del formato 04 / Historias">Ver más</button><div class="card-details" id="formato-4-detalles" hidden><p><i>«¿Qué tarea repetitiva te quita más tiempo esta semana? Cuéntanos.»</i></p><div class="sample"><img src="story-sample.svg" alt="Muestra ilustrativa de una historia: una pregunta sobre la tarea repetitiva que más tiempo quita esta semana." width="720" height="1280" loading="lazy"></div></div></article>
-</div><div class="steps"><div class="step"><span>01</span><b>Planificar</b><p>Tema, audiencia y formato con criterio editorial.</p></div><div class="step"><span>02</span><b>Producir con IA</b><p>Borradores de texto, imagen o vídeo asistidos por IA.</p></div><div class="step"><span>03</span><b>Revisar y aprobar</b><p>Una persona revisa y aprueba antes de publicar.</p></div><div class="step"><span>04</span><b>Publicar y revisar</b><p>Publicación controlada y revisión de lo publicado para ajustar el siguiente paso.</p></div></div><p class="micro"><b>SocialOps</b> es la capacidad de GEOS Digital para operar este flujo de contenido de forma sistemática. La producción de piezas concretas (servicio 03) está disponible; el sistema operativo para escalar este flujo es una capacidad interna en desarrollo: los ejemplos de esta sección son ilustrativos y no describen resultados reales de campañas. Hashtags de referencia como metadatos opcionales de descubrimiento (no garantizan alcance): #GEOSDigital #SocialOps #IA #Automatización #ContenidoDigital #MarketingIA #Crecimiento.</p></section><section id="nosotros"><div class="about"><div><div class="eyebrow">Nosotros</div><h2>Una iniciativa abierta a más voces.</h2><p>Conectamos a quienes conocen un problema con quienes pueden ayudar a resolverlo desde tecnología, diseño, sector, investigación o comunicación.</p></div><div class="roles"><span class="role">Desarrollo</span><span class="role">Diseño</span><span class="role">Conocimiento de sector</span><span class="role">Investigación</span><span class="role">Pruebas</span><span class="role">Comunicación</span></div></div></section>
-    <section id="sumate"><div class="section-head"><div><div class="eyebrow">Cómo empezar juntos</div><h2>De una necesidad a algo que se pueda probar.</h2></div></div><div class="steps"><div class="step"><span>01</span><b>Compartir el reto</b><p>Cuéntanos a quién afecta y qué cuesta resolver hoy.</p></div><div class="step"><span>02</span><b>Sumar perspectivas</b><p>Incluir perfiles y conocimiento que ayuden a entenderlo.</p></div><div class="step"><span>03</span><b>Probar una idea</b><p>Diseñar un prototipo pequeño y revisable.</p></div><div class="step"><span>04</span><b>Aprender y mejorar</b><p>Probar con personas y decidir próximos pasos.</p></div></div><div class="agreement card"><b>Acuerdos claros desde el inicio:</b> alcance, tiempos, datos, propiedad y condiciones se definen antes de construir.</div></section>
-    <section class="end" id="contacto"><div><div class="eyebrow">El próximo proyecto puede empezar aquí</div><h2>¿Vienes con una idea o con ganas de ayudar?</h2><p class="micro">Escríbenos contándonos qué necesitas, para quién sería y qué plazo imaginas. Intentamos leer cada mensaje y responder por correo; si tu asunto es urgente, dilo en el asunto.</p></div><a class="btn cta" href="mailto:digital.support.geos@gmail.com?subject=Quiero%20participar">Abrir conversación ↗</a></section>
-  </main><footer class="footer"><img class="brand-mark" src="logo.svg" alt="Logotipo GEOS Digital"><span>Contacto: digital.support.geos@gmail.com</span><a href="privacidad.html">Aviso de privacidad</a></footer></div>
+</div><div class="steps"><div class="step"><span>01</span><b>Planificar</b><p>Tema, audiencia y formato con criterio editorial.</p></div><div class="step"><span>02</span><b>Producir con IA</b><p>Borradores de texto, imagen o vídeo asistidos por IA.</p></div><div class="step"><span>03</span><b>Revisar y aprobar</b><p>Una persona revisa y aprueba antes de publicar.</p></div><div class="step"><span>04</span><b>Publicar y revisar</b><p>Publicación controlada y revisión de lo publicado para ajustar el siguiente paso.</p></div></div><p class="micro"><b>SocialOps</b> es la capacidad de GEOS Digital para operar este flujo de contenido de forma sistemática. La producción de piezas concretas (servicio 03) está disponible; el sistema operativo para escalar este flujo es una capacidad interna en desarrollo: los ejemplos de esta sección son ilustrativos y no describen resultados reales de campañas. Hashtags de referencia como metadatos opcionales de descubrimiento (no garantizan alcance): #GEOSDigital #SocialOps #IA #Automatización #ContenidoDigital #MarketingIA #Crecimiento.</p></section><section id="nosotros"><div class="section-head"><div><div class="eyebrow">Nosotros</div><h2>Una iniciativa abierta a más voces.</h2></div></div><div class="about"><div class="card about-text"><h3>Distintas miradas sobre el mismo problema</h3><p>Conectamos a quienes conocen un problema con quienes pueden ayudar a resolverlo desde tecnología, diseño, sector, investigación o comunicación.</p></div><div class="roles card"><span class="role">Desarrollo</span><span class="role">Diseño</span><span class="role">Conocimiento de sector</span><span class="role">Investigación</span><span class="role">Pruebas</span><span class="role">Comunicación</span></div></div></section>
+    <section class="band-deep" id="sumate"><div class="section-head"><div><div class="eyebrow">Cómo empezar juntos</div><h2>De una necesidad a algo que se pueda probar.</h2></div></div><div class="steps"><div class="step"><span>01</span><b>Compartir el reto</b><p>Cuéntanos a quién afecta y qué cuesta resolver hoy.</p></div><div class="step"><span>02</span><b>Sumar perspectivas</b><p>Incluir perfiles y conocimiento que ayuden a entenderlo.</p></div><div class="step"><span>03</span><b>Probar una idea</b><p>Diseñar un prototipo pequeño y revisable.</p></div><div class="step"><span>04</span><b>Aprender y mejorar</b><p>Probar con personas y decidir próximos pasos.</p></div></div><div class="agreement card"><b>Acuerdos claros desde el inicio:</b> alcance, tiempos, datos, propiedad y condiciones se definen antes de construir.</div></section>
+    <section class="end" id="contacto">
+      <div class="contact-copy">
+        <div class="eyebrow">El próximo proyecto puede empezar aquí</div>
+        <h2>¿Vienes con una idea o con ganas de ayudar?</h2>
+        <p class="micro">Escríbenos contándonos qué necesitas, para quién sería y qué plazo imaginas. Intentamos leer cada mensaje y responder por correo; si tu asunto es urgente, dilo en el asunto.</p>
+        <a class="btn cta" href="mailto:digital.support.geos@gmail.com?subject=Quiero%20participar">Abrir conversación ↗</a>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate aria-labelledby="contact-form-title">
+        <h3 id="contact-form-title">Prepara tu mensaje</h3>
+        <p class="hint">Los campos con <abbr title="obligatorio">*</abbr> son obligatorios. Nada se envía hasta que tú abras tu aplicación de correo.</p>
+        <div class="field">
+          <label for="cf-name">Nombre <abbr title="obligatorio">*</abbr></label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-hint cf-name-error">
+          <p class="hint" id="cf-name-hint">Cómo te presentas en el mensaje.</p>
+          <p class="field-error" id="cf-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="cf-email">Correo <abbr title="obligatorio">*</abbr></label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cf-email-hint cf-email-error">
+          <p class="hint" id="cf-email-hint">A esta dirección se enviará la respuesta.</p>
+          <p class="field-error" id="cf-email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="cf-for">¿Para quién sería?</label>
+          <input id="cf-for" name="for" type="text" aria-describedby="cf-for-hint">
+          <p class="hint" id="cf-for-hint">Proyecto, equipo o comunidad que lo usaría (opcional).</p>
+        </div>
+        <div class="field">
+          <label for="cf-msg">¿Qué necesitas? <abbr title="obligatorio">*</abbr></label>
+          <textarea id="cf-msg" name="message" rows="5" required aria-describedby="cf-msg-hint cf-msg-error"></textarea>
+          <p class="hint" id="cf-msg-hint">Cuéntanos el problema, para quién sería y qué plazo imaginas.</p>
+          <p class="field-error" id="cf-msg-error" hidden></p>
+        </div>
+        <div class="form-foot">
+          <button class="btn cta" type="submit">Preparar mensaje</button>
+          <p class="form-note">Validación en tu navegador: ningún dato sale de esta página ni se envía a terceros.</p>
+        </div>
+        <p class="form-status" id="cf-status" role="status" hidden></p>
+        <div class="form-success" id="cf-success" hidden>
+          <p><b>Mensaje listo.</b> Nada se ha enviado todavía: al continuar se abrirá tu aplicación de correo con el asunto y el cuerpo ya preparados para que revises y envíes.</p>
+          <div class="form-success-actions">
+            <a class="btn ghost" id="cf-open" href="mailto:digital.support.geos@gmail.com?subject=Consulta%20desde%20la%20web">Abrir mi correo y enviar ↗</a>
+            <button class="btn ghost" type="button" id="cf-edit">Editar mensaje</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main><footer class="footer">
+    <div class="footer-brand"><img class="brand-mark" src="logo.svg" alt="Logotipo GEOS Digital"><p class="footer-tag">Soluciones útiles, hechas en comunidad.</p></div>
+    <ul class="footer-links">
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contenido">Contenido</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="privacidad.html">Aviso de privacidad</a></li>
+    </ul>
+    <div class="footer-contact">
+      <span>Contacto: <a href="mailto:digital.support.geos@gmail.com?subject=Consulta%20desde%20la%20web">digital.support.geos@gmail.com</a></span>
+      <span class="footer-copy">© 2026 GEOS Digital · Iniciativa abierta</span>
+    </div>
+  </footer></div>
   <script>
     const cases={reserve:{q:'¿Tienen una mesa para cuatro el sábado?',a:'Detecto una solicitud de reserva. Falta confirmar fecha y nombre.',s:'¿A nombre de quién la reservamos?'},requests:{q:'¿Cuándo llega mi pedido?',a:'La consulta requiere consultar una fuente autorizada.',s:'¿Confirmas el correo asociado al pedido?'},catalog:{q:'¿Qué servicio organiza citas?',a:'Conviene conocer el flujo de trabajo antes de recomendar una herramienta.',s:'¿Cuántas personas usarían el sistema?'}};
     const root=document.documentElement,q=document.querySelector('#q'),a=document.querySelector('#answer'),s=document.querySelector('#suggestion');document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');const c=cases[b.dataset.case];q.textContent=c.q;a.textContent=c.a;s.textContent=c.s}));document.querySelector('#theme').addEventListener('click',()=>document.body.classList.toggle('light'));const toggles=document.querySelectorAll('.expand-toggle');toggles.forEach(b=>{b.addEventListener('click',()=>{const el=document.getElementById(b.getAttribute('aria-controls'));if(!el)return;el.hidden=!el.hidden;const open=!el.hidden;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Ver menos':'Ver más';});});const navToggle=document.getElementById('nav-toggle'),navMenu=document.getElementById('nav-menu');function setNav(open){navMenu.classList.toggle('open',open);navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Cerrar menú de navegación':'Abrir menú de navegación');}navToggle.addEventListener('click',()=>setNav(!navMenu.classList.contains('open')));navMenu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>setNav(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.contains('open')){setNav(false);navToggle.focus();}});window.matchMedia('(min-width:1241px)').addEventListener('change',e=>{if(e.matches)setNav(false);});
+/* Formulario de contacto (Issue #47): validación en el navegador, sin
+   envío a terceros. Si todo es válido se prepara un correo con asunto y
+   cuerpo ya rellenos para que la persona lo revise antes de enviarlo. */
+const contactForm=document.getElementById('contact-form');
+if(contactForm){
+  const cfStatus=document.getElementById('cf-status'),cfSuccess=document.getElementById('cf-success'),cfOpen=document.getElementById('cf-open'),cfEdit=document.getElementById('cf-edit');
+  const cfRules=[
+    {id:'cf-name',test:v=>v.trim().length>=2,msg:'Escribe tu nombre para saber cómo dirigirnos a ti.'},
+    {id:'cf-email',test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),msg:'Revisa el correo: necesitamos una dirección válida para poder responderte.'},
+    {id:'cf-msg',test:v=>v.trim().length>=20,msg:'Cuéntanos un poco más: al menos 20 caracteres sobre qué necesitas.'}
+  ];
+  function cfError(field,message){
+    const box=document.getElementById(field.id+'-error');
+    if(!box)return;
+    if(message){field.setAttribute('aria-invalid','true');box.textContent=message;box.hidden=false;}
+    else{field.removeAttribute('aria-invalid');box.textContent='';box.hidden=true;}
+  }
+  function cfCheck(rule){
+    const field=document.getElementById(rule.id);
+    const ok=rule.test(field.value);
+    cfError(field,ok?'':rule.msg);
+    return ok;
+  }
+  cfRules.forEach(rule=>{const field=document.getElementById(rule.id);field.addEventListener('input',()=>{if(field.hasAttribute('aria-invalid'))cfCheck(rule);});});
+  contactForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    cfStatus.hidden=true;cfStatus.classList.remove('is-error');
+    const invalid=cfRules.filter(rule=>!cfCheck(rule));
+    if(invalid.length){
+      cfStatus.textContent='Revisa los campos marcados: faltan '+invalid.length+' por completar.';
+      cfStatus.classList.add('is-error');
+      cfStatus.hidden=false;
+      document.getElementById(invalid[0].id).focus();
+      cfSuccess.hidden=true;
+      return;
+    }
+    const name=document.getElementById('cf-name').value.trim();
+    const email=document.getElementById('cf-email').value.trim();
+    const audience=document.getElementById('cf-for').value.trim();
+    const message=document.getElementById('cf-msg').value.trim();
+    const subject='Consulta desde la web: '+(message.split(/[.!\n]/)[0]||'quiero conversar').slice(0,60);
+    const body='Nombre: '+name+'\nCorreo: '+email+'\nPara quién sería: '+(audience||'sin especificar')+'\n\n'+message;
+    cfOpen.href='mailto:digital.support.geos@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    cfSuccess.hidden=false;
+    cfOpen.focus();
+  });
+  cfEdit.addEventListener('click',()=>{cfSuccess.hidden=true;document.getElementById('cf-msg').focus();});
+}
+/* Formulario de contacto (Issue #47): validacion en el navegador, sin
+   endpoint externo ni envio a terceros. Cada campo muestra su error con
+   aria-invalid y aria-describedby, y el exito prepara un mailto local. */
+const contactForm=document.getElementById('contact-form');
+if(contactForm){
+  const status=document.getElementById('cf-status'),success=document.getElementById('cf-success'),openLink=document.getElementById('cf-open'),editBtn=document.getElementById('cf-edit');
+  const fields=[
+    {el:document.getElementById('cf-name'),err:document.getElementById('cf-name-error'),test:v=>v.trim().length>=2?null:'Escribe tu nombre para saber cómo dirigirnos a ti.'},
+    {el:document.getElementById('cf-email'),err:document.getElementById('cf-email-error'),test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?null:'Revisa el correo: necesitamos una dirección válida para responderte.'},
+    {el:document.getElementById('cf-msg'),err:document.getElementById('cf-msg-error'),test:v=>v.trim().length>=20?null:'Cuéntanos un poco más: al menos 20 caracteres describen la necesidad.'}
+  ];
+  function validateField(f,silent){
+    const bad=f.test(f.el.value||'');
+    if(bad){f.el.setAttribute('aria-invalid','true');f.err.textContent=bad;f.err.hidden=false;}
+    else{f.el.removeAttribute('aria-invalid');f.err.textContent='';f.err.hidden=true;}
+    if(bad&&!silent)f.el.focus();
+    return !bad;
+  }
+  fields.forEach(f=>{f.el.addEventListener('blur',()=>validateField(f,true));f.el.addEventListener('input',()=>{if(f.el.getAttribute('aria-invalid')==='true')validateField(f,true);});});
+  contactForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    let firstBad=null;
+    fields.forEach(f=>{if(!validateField(f,true)&&!firstBad)firstBad=f.el;});
+    if(firstBad){status.hidden=false;status.classList.add('is-error');status.textContent='Revisa los campos marcados: faltan datos para preparar el mensaje.';firstBad.focus();return;}
+    status.classList.remove('is-error');status.hidden=false;status.textContent='Campos validados en tu navegador. Ningún dato ha salido de esta página.';
+    const body='Nombre: '+fields[0].el.value.trim()+'\nCorreo: '+fields[1].el.value.trim()+'\nPara quién sería: '+(document.getElementById('cf-for').value.trim()||'(sin indicar)')+'\n\nQué necesitas:\n'+fields[2].el.value.trim();
+    openLink.href='mailto:digital.support.geos@gmail.com?subject='+encodeURIComponent('Consulta desde la web: '+(fields[0].el.value.trim()||'nuevo mensaje'))+'&body='+encodeURIComponent(body);
+    success.hidden=false;
+    openLink.focus();
+  });
+  editBtn.addEventListener('click',()=>{success.hidden=true;status.hidden=true;fields[0].el.focus();});
+}
   </script>
 </body>
 </html>
