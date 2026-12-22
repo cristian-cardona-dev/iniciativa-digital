@@ -1215,13 +1215,45 @@ def check_issue45_card_system(failures: list[str]) -> None:
         elif "var(--card-padding)" not in block.group(0):
             failures.append(f"{selector[:-1]} no usa var(--card-padding) (patron unico)")
 
-    # 4. Ninguna tarjeta usa un color saturado de fondo.
-    for selector in (".card", ".need", ".pillar", ".path", ".project", ".agreement", ".step"):
-        for block in re.findall(re.escape(selector) + r"\{[^}]*\}", css):
-            if re.search(r"background:\s*var\(--(?:violet|cta|magenta|tint|tech)", block):
-                failures.append(
-                    f"la tarjeta {selector} usa un color saturado de fondo: {block[:70]}"
-                )
+    # 4. Superficies neutras: se parsean reglas reales (no subcadenas) para que
+    #    reañadir un fondo saturado a cualquier tarjeta rompa la verificacion.
+    card_classes = {"card", "demo", "need", "pillar", "path", "project", "agreement", "step"}
+    neutral_backgrounds = ("var(--surface)", "var(--bg)", "var(--hero-panel)", "transparent")
+
+    def _last_compound(selector: str) -> str:
+        return re.split(r"[ >+~]", selector.strip())[-1]
+
+    def _classes(compound: str) -> set[str]:
+        return set(re.findall(r"\.([A-Za-z][\w-]*)", compound))
+
+    rules = [
+        ([s.strip() for s in m.group(1).split(",")], m.group(2))
+        for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)
+    ]
+    for selectors, declarations in rules:
+        if not any(_classes(_last_compound(sel)) & card_classes for sel in selectors):
+            continue
+        background = re.search(r"background(?:-color)?\s*:\s*([^;]+)", declarations)
+        if background and background.group(1).strip() not in neutral_backgrounds:
+            failures.append(
+                f"la tarjeta {', '.join(selectors)} usa un fondo no neutro: {background.group(1).strip()}"
+            )
+
+    shared_selectors = (
+        {s.strip() for s in shared.group(0).split("{")[0].split(",")} if shared else set()
+    )
+    for selector in (".card", ".demo", ".need", ".pillar", ".path", ".project", ".agreement", ".step"):
+        if selector in shared_selectors:
+            continue
+        class_lists = [
+            value.split()
+            for value in re.findall(r'class="([^"]*)"', html)
+            if selector[1:] in value.split()
+        ]
+        if not class_lists or not all("card" in value for value in class_lists):
+            failures.append(
+                f"la tarjeta {selector} no esta cubierta por la regla unica ni por la clase card"
+            )
 
     # 5. Violeta como acento principal; turquesa solo puntual.
     badge = re.search(r"\.badge\{([^}]*)\}", css)
