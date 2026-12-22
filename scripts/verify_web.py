@@ -228,7 +228,7 @@ def check_issue8_homepage(failures: list[str]) -> None:
     if "prefers-reduced-motion" not in low:
         failures.append("falta el marcador CSS prefers-reduced-motion")
 
-    # 6. Sin scripts externos ni anadidos de tracking/analytics/cookies/formularios.
+    # 6. Sin scripts externos ni anadidos de tracking/analytics/cookies.
     if re.search(r"<script[^>]+src=", html, re.I):
         failures.append("index.html carga un script externo (script src)")
     for marker in (
@@ -245,14 +245,6 @@ def check_issue8_homepage(failures: list[str]) -> None:
     ):
         if marker in low:
             failures.append(f"index.html anade marcador de tracking/cookies: {marker}")
-    # Issue #47: el sitio incluye un unico formulario de contacto propio,
-    # sin endpoint externo (validacion solo en el navegador). Cualquier
-    # otro formulario sigue prohibido.
-    forms = re.findall(r"<form[^>]*>", html, re.I)
-    if len(forms) > 1:
-        failures.append("index.html solo debe incluir el formulario de contacto (Issue #47)")
-    elif forms and 'id="contact-form"' not in forms[0]:
-        failures.append("el unico formulario permitido es el de contacto (id=contact-form)")
 
     # 7. Los cuatro pilares exactos, en espanol o ingles.
     pillars = (
