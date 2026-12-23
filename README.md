@@ -312,6 +312,33 @@ local para cada formato editorial: `reel-sample.svg` (portada de Reel),
 sistema de tokens, sin feeds, embeds ni scripts externos, y cada una
 declara la etiqueta "Ejemplo ilustrativo".
 
+## Auditoría final del rediseño (Issue #48)
+
+Auditoría del estado integrado de `main` (SHA `96fcbb662b1bd3f190055db286a809f6ad88a14c`) sobre los criterios de la issue #48: revisión de móvil, tablet y escritorio en anchos representativos; corrección de desbordamientos, saltos de layout y alineaciones; contraste y foco visible en elementos interactivos; navegación por teclado y etiquetas accesibles; animaciones, transiciones y preferencia de movimiento reducido; optimización de imágenes y ausencia de cambios de layout durante la carga; verificación de navegación, formularios, CTAs y enlaces; comparación visual de las secciones.
+
+Matriz de viewports (dimensiones exactas, viewport emulado en Chrome):
+
+| Viewport | Dispositivo | Resultado |
+| --- | --- | --- |
+| 320×700 | móvil mínimo | sin desbordamiento horizontal |
+| 360×800 | móvil | sin desbordamiento horizontal |
+| 390×844 | móvil | sin desbordamiento horizontal |
+| 768×1024 | tableta | sin desbordamiento horizontal |
+| 1440×900 | escritorio | sin desbordamiento horizontal |
+
+Capturas de evidencia (guardadas en la raíz del repositorio): `captura-issue48-desktop-1440x900.png`, `captura-issue48-mobile-390x844.png`, `captura-issue48-tablet-768x1024.png`, `captura-issue48-servicios.png`, `captura-issue48-proyectos.png`, `captura-issue48-contacto.png`.
+
+Defectos encontrados y corregidos:
+
+- Topbar desbordado en anchos ≤360px (el botón de tema y el logo compacto sobresalían del viewport). Corrección: en `@media(max-width:420px)` se oculta el tagline del logo (`.brand small{display:none}`) y el ancho del logo se reduce a 96px (`.brand-mark{width:96px}`).
+- Las imágenes del logo no declaraban dimensiones (`width`/`height`), lo que permitía layout shift (CLS) al cargar la cabecera y el footer. Se añadieron las dimensiones reales: `logo.svg` 280×48 y `logo-compact.svg` 32×32.
+
+Criterios verificados: sin desbordamientos en la matriz; contraste AA computado desde las variables CSS (tema oscuro y claro, ver `check_contrast`); foco visible por teclado (`:focus-visible` con `--focus-ring`); navegación por teclado (saltar al contenido, orden de foco, menú móvil con `aria-expanded`/`aria-controls`, cierre con Escape); etiquetas accesibles en todos los controles interactivos; estados hover/focus/active normalizados; `prefers-reduced-motion` anula animaciones y transiciones globalmente; imágenes con `loading`/`decoding` y dimensiones reales donde aplica; formulario de contacto con validación en el navegador, `aria-invalid`, mensajes de error y estado de éxito; enlaces internos resueltos y enlaces externos con `rel="noopener"`.
+
+Verificación determinista: `python scripts/verify_web.py` imprime `OK`; `npm run check` ejecuta el mismo verificador y también imprime `OK`. El nuevo chequeo `check_issue48_final_audit` valida el topbar compacto en ≤420px y las dimensiones de los logos.
+
+Trazabilidad: skills cargadas y usadas — `issueflow-verify` (comprobaciones deterministas), `issueflow-status` (contrato de estado), `superpowers-verification-before-completion` (evidencia antes de afirmar completitud). No hay subagentes (no disponibles para el executor); MCP usada para el navegador (emulación de viewport y mediciones DOM). `update-changelog` y `validate` se cargaron pero no aplicadas (el README no tiene tabla de changelog ni el flujo de planes del skill validate).
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2
