@@ -336,6 +336,18 @@ Validaciones:
 - `python scripts/test_issue59_catalog.py`
 - `npm run check`
 
+## Control editorial (Issue #63)
+
+La página `editorial-control.html` ofrece una demostración local del flujo
+editorial. Reutiliza `content/catalog.manifest.json` y permite revisar estados,
+autorizaciones independientes para showcase y redes, retirada de showcase e
+invalidación por hash/version. No realiza envíos reales, no conecta APIs ni
+publica contenido externo.
+
+Validaciones específicas: `python scripts/test_issue63_editorial_control.py`,
+`python scripts/verify_editorial_control.py` y
+`python scripts/verify_web.py`.
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2
