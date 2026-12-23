@@ -194,13 +194,13 @@ el footer bajo un mismo sistema visual de bandas alternas:
 - **Bandas alternas claro/azul profundo:** `.band-deep` se aplica a
   `#servicios`, `#contenido` y `#sumate` (fondo `--hero-bg`/azul
   profundo con texto claro), mientras `#soluciones`, `#proyectos` y
-  `#nosotros` conservan la banda clara; la alternancia se mantiene
-  incluso al reordenar en móvil (≤900px) porque cada sección lleva su
+  `#nosotros` conservan la banda clara; la alternancia se conserva en
+  móvil (≤900px) porque cada sección apila su contenido llevando su
   banda consigo.
 - **Cabecera de sección unificada:** todas las secciones usan el mismo
-  patrón `.section-head` (eyebrow + `h2` + `p` lead centrado) con la
-  escala tipográfica del Issue #43; desaparecen estilos de titular
-  sueltos por sección.
+  patrón `.section-head` (epígrafe `.eyebrow` + `h2` + `p` introductorio
+  con el mismo ritmo de márgenes) con la escala tipográfica del Issue
+  #43; desaparecen estilos de titular sueltos por sección.
 - **Nueva sección `#nosotros`:** presenta el bloque institucional
   (quiénes somos / cómo trabajamos) con tarjetas que reutilizan el
   marcador compartido `.needs,.projects,.about{grid-template-columns:1fr}`
@@ -209,7 +209,8 @@ el footer bajo un mismo sistema visual de bandas alternas:
   con validación puramente cliente (sin red): al enviar vacío o inválido
   marca los campos con `aria-invalid="true"` y mensajes `.field-error`,
   enfoca el primer error y anuncia el estado en un live region
-  (`.field-status`/`is-error`); con datos válidos muestra el estado de
+  (`#cf-status` con `role="status"` y la clase `is-error`); con datos
+  válidos muestra el estado de
   éxito `#cf-success` con un enlace `mailto:digital.support.geos@gmail.com?subject=…`
   que abre el cliente de correo del visitante. Ninguna petición XHR/Fetch
   sale de la página (verificado con captura de red en cero requests).
