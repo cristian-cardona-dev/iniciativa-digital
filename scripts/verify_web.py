@@ -1701,6 +1701,48 @@ def check_issue59_catalog(failures: list[str]) -> None:
                     failures.append(f"catalog.examples.json.{key} referencia item inexistente: {item_id}")
 
 
+def check_issue63_editorial_control(failures: list[str]) -> None:
+    """Aceptacion del Issue #63: control editorial, autorizaciones y retirada local."""
+    html_path = ROOT / "editorial-control.html"
+    js_path = ROOT / "scripts" / "editorial-control.js"
+    manifest = ROOT / "content" / "catalog.manifest.json"
+
+    if not html_path.exists():
+        failures.append("falta editorial-control.html (Issue #63)")
+    if not js_path.exists():
+        failures.append("falta scripts/editorial-control.js (Issue #63)")
+    if not manifest.exists():
+        failures.append("falta content/catalog.manifest.json (Issue #63)")
+
+    if html_path.exists():
+        html = html_path.read_text(encoding="utf-8")
+        for marker in (
+            'id="editorial-control"',
+            'id="editorial-items"',
+            'id="state-select"',
+            'id="reason"',
+            'showcaseApproved',
+            'socialApproved',
+            'withdraw',
+            'hash',
+        ):
+            if marker not in html:
+                failures.append(f"editorial-control.html falta marcador: {marker}")
+
+    if js_path.exists():
+        js = js_path.read_text(encoding="utf-8")
+        for marker in (
+            "catalog.manifest.json",
+            "showcaseApproved",
+            "socialApproved",
+            "withdrawn",
+            "hash",
+            "localStorage",
+        ):
+            if marker not in js:
+                failures.append(f"editorial-control.js falta marcador: {marker}")
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -1731,6 +1773,7 @@ def main() -> int:
     check_issue46_portfolio(failures)
     check_issue47_sections(failures)
     check_issue59_catalog(failures)
+    check_issue63_editorial_control(failures)
     check_pages_publication(failures)
     if failures:
         for f in failures:
