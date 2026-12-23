@@ -338,15 +338,32 @@ Validaciones:
 
 ## Control editorial (Issue #63)
 
-La página `editorial-control.html` ofrece una demostración local del flujo
-editorial. Reutiliza `content/catalog.manifest.json` y permite revisar estados,
+La página `editorial-control.html` es un fixture local: no está enlazada
+desde el sitio público ni desplegada en Pages. Es un ejemplo local del flujo
+editorial; reutiliza `content/catalog.manifest.json` y permite revisar estados,
 autorizaciones independientes para showcase y redes, retirada de showcase e
 invalidación por hash/version. No realiza envíos reales, no conecta APIs ni
 publica contenido externo.
 
 Validaciones específicas: `python scripts/test_issue63_editorial_control.py`,
 `python scripts/verify_editorial_control.py` y
-`python scripts/verify_web.py`.
+`python scripts/verify_web.py`. Consulte también la documentación en
+docs/governance-target-model.md.
+
+## Despliegue de Pages (allowlist)
+
+Pages publica solo los archivos permitidos en el allowlist definido en
+`scripts/build_pages.py`. Los archivos publicados son: `index.html`,
+`privacidad.html`, `favicon.svg`, `logo.svg`, `logo-compact.svg`,
+`og-image.svg`, `assistant-concept.svg`, `desktop-screenshot.webp`,
+`pillar-assistant.svg`, `pillar-automation.svg`, `pillar-content.svg`,
+`pillar-growth.svg`, `reel-sample.svg`, `carousel-sample.svg`,
+`post-sample.svg` y `story-sample.svg`.
+
+Los archivos `editorial-control.html`, `editorial-control.js`, `scripts/`,
+`content/` y las capturas no se publican: `editorial-control`,
+`scripts/` y `content/` quedan fuera del despliegue de Pages. El modelo de
+gobernanza del control editorial está en docs/governance-target-model.md.
 
 # Trigger CI for PR #17 merge
 # CI trigger

@@ -1,18 +1,10 @@
 (() => {
   const STORAGE_KEY = 'issue63-editorial-control-v1';
+  const DEMO_OWNER = 'demo local (no real)';
+  const DEFAULT_STATES = ['draft', 'in_review', 'approved', 'rejected', 'withdrawn'];
 
-  const simpleHash = async (text) => {
-    if (typeof crypto !== 'undefined' && crypto.subtle) {
-      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(bytes)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
-    }
-    let hash = 2166136261;
-    for (let i = 0; i < text.length; i += 1) {
-      hash ^= text.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    return (hash >>> 0).toString(16).padStart(8, '0');
-  };
+  let manifest = null;
+  let decisions = readDecisions();
 
   const readDecisions = () => {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
@@ -23,124 +15,252 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(decisions));
   };
 
-  const withdraw = (item, decision, reason) => {
-    decision.state = 'withdrawn';
-    decision.showcaseApproved = false;
-    decision.socialApproved = false;
-    decision.reason = reason || 'Retirada del showcase/local.';
-    decision.updatedAt = new Date().toISOString();
+  // Serializa las mutaciones para evitar carreras por operaciones
+  // asíncronas concurrentes al guardar decisiones.
+  let queue = Promise.resolve();
+  const enqueue = (task) => {
+    const run = queue.then(task);
+    queue = run.then(() => {}, () => {});
+    return run;
   };
 
-  const setDecision = (decisions, item, patch) => {
-    const version = item.versions && item.versions[0] ? item.versions[0] : `${item.id}-v1`;
-    const baseText = JSON.stringify({ item, version });
-    simpleHash(baseText).then((hash) => {
-      const previous = decisions[item.id];
-      if (previous && previous.hash !== hash) {
-        previous.showcaseApproved = false;
-        previous.socialApproved = false;
-        previous.reason = 'Hash/version cambió; aprobaciones anteriores invalidadas.';
+  // Identidad de la versión exacta de cada pieza.
+  const versionOf = (item) => (item.versions && item.versions.length > 0 ? item.versions[0] : null);
+  const versionId = (item) => {
+    const version = versionOf(item);
+    if (version && typeof version === 'string') return version;
+    return item.id ? `${item.id}-v1` : 'sin versión';
+  };
+  const versionHashPayload = (item) => JSON.stringify({ id: item.id, version: versionOf(item) ? versionOf(item).id : null });
+
+  // Hash SHA-256 completo (64 caracteres) de la versión exacta.
+  // Si WebCrypto no está disponible se devuelve null y se muestra
+  // 'no disponible' en lugar de inventar un hash.
+  const computeVersionHash = async (item) => {
+    if (typeof crypto === 'undefined' || !crypto.subtle) return null;
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(versionHashPayload(item)));
+    return Array.from(new Uint8Array(bytes)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  };
+
+  // Invalida aprobaciones previas cuando cambia la versión/hashes:
+  // si el hash de la versión cambió, se resetean showcaseApproved y
+  // socialApproved y la razón queda fijada a la invalidación.
+  const wasInvalidated = (previous, hash) =>
+    !!(hash && previous && previous.hash && previous.hash !== hash);
+
+  const setDecision = (item, patch) => {
+    return enqueue(async () => {
+      const hash = await computeVersionHash(item);
+      const previous = decisions[item.id] || {};
+      const invalidated = wasInvalidated(previous, hash);
+      const next = { ...(previous || {}), hash, owner: DEMO_OWNER, updatedAt: new Date().toISOString(), ...patch };
+      if (invalidated) {
+        next.showcaseApproved = false;
+        next.socialApproved = false;
+        next.reason = 'Hash/version cambió; aprobaciones anteriores invalidadas.';
       }
-      const next = { ...(previous || {}), hash, owner: 'Owner ficticio', updatedAt: new Date().toISOString(), ...patch };
       decisions[item.id] = next;
       writeDecisions(decisions);
       render();
     });
   };
 
-  let manifest;
-  let decisions = readDecisions();
+  const withdraw = (item) => {
+    setDecision(item, { state: 'withdrawn', showcaseApproved: false, socialApproved: false, reason: 'Retirada del showcase/local.' });
+  };
+
+  // Refresca los hashes de versión de todas las piezas y
+  // invalida aprobaciones cuando cambia el contenido/version.
+  const refreshVersionHashes = async () => {
+    if (!manifest || !Array.isArray(manifest.items)) return;
+    for (const item of manifest.items) {
+      const hash = await computeVersionHash(item);
+      const previous = decisions[item.id];
+      if (previous && hash && previous.hash && previous.hash !== hash) {
+        previous.showcaseApproved = false;
+        previous.socialApproved = false;
+        previous.reason = 'Hash/version cambió; aprobaciones anteriores invalidadas.';
+      }
+      if (hash && previous) {
+        previous.hash = hash;
+      }
+    }
+    writeDecisions(decisions);
+  };
+
+  const text = (value, fallback) => {
+    if (value === null || value === undefined || value === '') return fallback || '';
+    return String(value);
+  };
 
   const render = () => {
     const container = document.getElementById('editorial-items');
-    const status = document.getElementById('editorial-status');
-    if (!container) return;
+    if (!container || !manifest) return;
+    container.textContent = '';
 
-    container.innerHTML = manifest.items.map((item) => {
-      const version = item.versions && item.versions[0] ? item.versions[0] : `${item.id}-v1`;
-      const versionText = typeof version === 'string' ? version : JSON.stringify(version);
-      const decision = decisions[item.id] || {
-        state: item.state || 'draft',
-        reason: '',
-        showcaseApproved: item.showcaseApproved === true,
-        socialApproved: item.socialApproved === true,
-        hash: versionText,
-        owner: 'Owner ficticio',
-        updatedAt: '',
-      };
+    const states = Array.isArray(manifest.states) && manifest.states.length > 0 ? manifest.states : DEFAULT_STATES;
 
-      const rights = (item.assets || []).map((assetId) => {
-        const asset = manifest.assets.find((candidate) => candidate.id === assetId);
-        return asset ? `${asset.rights?.license || 'sin licencia'} / ${asset.consent?.required ? 'consentimiento requerido' : 'sin consentimiento requerido'}` : 'asset sin datos';
-      }).join('<br>') || 'Sin assets registrados';
+    (manifest.items || []).forEach((item) => {
+      const decision = decisions[item.id] || {};
+      const version = versionId(item);
+      const hash = decision.hash || null;
 
-      return `<article class="card" data-item-id="${item.id}">
-        <div class="eyebrow">${item.type || 'contenido'}</div>
-        <h2>${item.title}</h2>
-        <div class="meta">Versión/hash: ${versionText}</div>
-        <div class="badges">
-          <span class="badge">${decision.state}</span>
-          ${decision.showcaseApproved ? '<span class="badge approved">Showcase aprobado</span>' : '<span class="badge">Showcase no aprobado</span>'}
-          ${decision.socialApproved ? '<span class="badge approved">Redes aprobadas</span>' : '<span class="badge">Redes no aprobadas</span>'}
-        </div>
-        <p class="meta"><b>Derechos/consentimiento:</b><br>${rights}</p>
-        <div class="flags">
-          <label class="flag"><input type="checkbox" data-showcase="${item.id}" ${decision.showcaseApproved ? 'checked' : ''}> Aprobado para showcase</label>
-          <label class="flag"><input type="checkbox" data-social="${item.id}" ${decision.socialApproved ? 'checked' : ''}> Aprobado para redes</label>
-        </div>
-        <textarea class="reason" data-reason="${item.id}" aria-label="Razón para ${item.title}" placeholder="Razón visible...">${decision.reason || ''}</textarea>
-        <div class="actions">
-          <select data-state="${item.id}" aria-label="Estado de ${item.title}">
-            ${['draft','in_review','approved','rejected','withdrawn'].map((state) => `<option ${decision.state === state ? 'selected' : ''}>${state}</option>`).join('')}
-          </select>
-          <button class="btn" type="button" data-save="${item.id}">Guardar local</button>
-          <button class="btn secondary" type="button" data-simulate="${item.id}">Simular cambio hash</button>
-          <button class="btn danger" type="button" data-withdraw="${item.id}">Retirar showcase</button>
-        </div>
-        <p class="hash">Owner: ${decision.owner || 'Owner ficticio'} · Hash: ${decision.hash || versionText}</p>
-      </article>`;
-    }).join('');
+      // Sin inserciones HTML: todos los textos provienen de textContent.
+      const article = document.createElement('article');
+      article.className = 'card';
+      article.setAttribute('data-item-id', text(item.id, 'sin-id'));
 
+      const eyebrow = document.createElement('div');
+      eyebrow.className = 'eyebrow';
+      eyebrow.textContent = text(item.type, 'contenido');
+
+      const heading = document.createElement('h2');
+      heading.textContent = text(item.title, 'Sin título');
+
+      const versionDiv = document.createElement('div');
+      versionDiv.className = 'meta';
+      versionDiv.textContent = 'Versión: ' + version + ' · Hash: ' + (hash || 'hash no disponible (requiere WebCrypto)');
+
+      const badgesDiv = document.createElement('div');
+      badgesDiv.className = 'badges';
+      const stateBadge = document.createElement('span');
+      stateBadge.className = 'badge';
+      stateBadge.textContent = text(decision.state || item.state || 'draft', 'draft');
+      const showcaseSpan = document.createElement('span');
+      showcaseSpan.className = 'badge' + (decision.showcaseApproved ? ' approved' : '');
+      showcaseSpan.textContent = decision.showcaseApproved ? 'Showcase aprobado' : 'Showcase no aprobado';
+      const socialSpan = document.createElement('span');
+      socialSpan.className = 'badge' + (decision.socialApproved ? ' approved' : '');
+      socialSpan.textContent = decision.socialApproved ? 'Redes aprobadas' : 'Redes no aprobadas';
+      badgesDiv.appendChild(stateBadge);
+      badgesDiv.appendChild(showcaseSpan);
+      badgesDiv.appendChild(socialSpan);
+
+      const metaDiv = document.createElement('div');
+      metaDiv.className = 'meta';
+      const rightsLines = (item.assets || []).map((assetId) => {
+        const asset = (manifest.assets || []).find((candidate) => candidate && candidate.id === assetId);
+        if (!asset) return 'asset sin datos';
+        const license = text(asset.rights && asset.rights.license, 'sin licencia');
+        const consent = asset.consent && asset.consent.required ? 'consentimiento requerido' : 'sin consentimiento requerido';
+        return license + ' / ' + consent;
+      });
+      metaDiv.textContent = 'Derechos/consentimiento:' + (rightsLines.length > 0 ? ' ' + rightsLines.join(' · ') : ' Sin assets registrados');
+
+      const flagsDiv = document.createElement('div');
+      flagsDiv.className = 'flags';
+      const showcaseFlag = document.createElement('label');
+      showcaseFlag.className = 'flag';
+      const showcaseInput = document.createElement('input');
+      showcaseInput.type = 'checkbox';
+      showcaseInput.setAttribute('data-showcase', text(item.id, ''));
+      showcaseInput.checked = !!decision.showcaseApproved;
+      const showcaseText = document.createElement('span');
+      showcaseText.textContent = 'Aprobado para showcase';
+      showcaseFlag.appendChild(showcaseInput);
+      showcaseFlag.appendChild(showcaseText);
+      const socialFlag = document.createElement('label');
+      socialFlag.className = 'flag';
+      const socialInput = document.createElement('input');
+      socialInput.type = 'checkbox';
+      socialInput.setAttribute('data-social', text(item.id, ''));
+      socialInput.checked = !!decision.socialApproved;
+      const socialText = document.createElement('span');
+      socialText.textContent = 'Aprobado para redes';
+      socialFlag.appendChild(socialInput);
+      socialFlag.appendChild(socialText);
+      flagsDiv.appendChild(showcaseFlag);
+      flagsDiv.appendChild(socialFlag);
+
+      const reasonBox = document.createElement('textarea');
+      reasonBox.className = 'reason';
+      reasonBox.setAttribute('data-reason', text(item.id, ''));
+      reasonBox.placeholder = 'Razón visible...';
+      reasonBox.value = text(decision.reason, '');
+
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'actions';
+      const stateSelect = document.createElement('select');
+      stateSelect.setAttribute('data-state', text(item.id, ''));
+      stateSelect.setAttribute('aria-label', 'Estado de ' + text(item.title, 'la pieza'));
+      states.forEach((state) => {
+        const option = document.createElement('option');
+        option.value = state;
+        option.textContent = state;
+        if (text(decision.state, item.state || 'draft') === state) option.selected = true;
+        stateSelect.appendChild(option);
+      });
+      actionsDiv.appendChild(stateSelect);
+
+      const saveButton = document.createElement('button');
+      saveButton.type = 'button';
+      saveButton.className = 'btn';
+      saveButton.setAttribute('data-save', text(item.id, ''));
+      saveButton.textContent = 'Guardar local';
+
+      const withdrawButton = document.createElement('button');
+      withdrawButton.type = 'button';
+      withdrawButton.className = 'btn danger';
+      withdrawButton.setAttribute('data-withdraw', text(item.id, ''));
+      withdrawButton.textContent = 'Retirar';
+
+      actionsDiv.appendChild(saveButton);
+      actionsDiv.appendChild(withdrawButton);
+
+      const hashLine = document.createElement('p');
+      hashLine.className = 'hash';
+      hashLine.textContent = 'Owner: ' + (decision.owner || DEMO_OWNER) + ' · Hash: ' + (hash || 'hash no disponible (requiere WebCrypto)');
+
+      article.appendChild(eyebrow);
+      article.appendChild(heading);
+      article.appendChild(versionDiv);
+      article.appendChild(badgesDiv);
+      article.appendChild(metaDiv);
+      article.appendChild(flagsDiv);
+      article.appendChild(reasonBox);
+      article.appendChild(actionsDiv);
+      article.appendChild(hashLine);
+
+      container.appendChild(article);
+    });
+
+    // Eventos: solo se leen valores del DOM y se guardan de forma
+    // serializada (ver enqueue/setDecision).
     container.querySelectorAll('[data-save]').forEach((button) => {
       button.addEventListener('click', () => {
         const id = button.getAttribute('data-save');
-        const item = manifest.items.find((candidate) => candidate.id === id);
-        const state = container.querySelector(`[data-state="${id}"]`).value;
-        const reason = container.querySelector(`[data-reason="${id}"]`).value;
-        const showcaseApproved = container.querySelector(`[data-showcase="${id}"]`).checked;
-        const socialApproved = container.querySelector(`[data-social="${id}"]`).checked;
-        setDecision(decisions, item, { state, reason, showcaseApproved, socialApproved });
-      });
-    });
-
-    container.querySelectorAll('[data-simulate]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const id = button.getAttribute('data-simulate');
-        const item = manifest.items.find((candidate) => candidate.id === id);
-        const old = decisions[id] || {};
-        const fakeChangedHash = `${old.hash || id}-changed-${Date.now()}`;
-        decisions[id] = { ...old, hash: fakeChangedHash, showcaseApproved:false, socialApproved:false, reason:'Hash/version cambió; aprobaciones invalidadas.', state:'in_review', updatedAt:new Date().toISOString(), owner:'Owner ficticio' };
-        writeDecisions(decisions);
-        render();
+        const item = (manifest.items || []).find((candidate) => candidate && candidate.id === id);
+        if (!item) return;
+        const stateSelect = container.querySelector('[data-state="' + id + '"]');
+        const reasonBox = container.querySelector('[data-reason="' + id + '"]');
+        const showcaseInput = container.querySelector('[data-showcase="' + id + '"]');
+        const socialInput = container.querySelector('[data-social="' + id + '"]');
+        setDecision(item, {
+          state: stateSelect ? stateSelect.value : 'draft',
+          reason: reasonBox ? reasonBox.value : '',
+          showcaseApproved: showcaseInput ? showcaseInput.checked : false,
+          socialApproved: socialInput ? socialInput.checked : false
+        });
       });
     });
 
     container.querySelectorAll('[data-withdraw]').forEach((button) => {
       button.addEventListener('click', () => {
         const id = button.getAttribute('data-withdraw');
-        const item = manifest.items.find((candidate) => candidate.id === id);
-        setDecision(decisions, item, { state:'withdrawn', showcaseApproved:false, socialApproved:false, reason:'Retirada del showcase. El asset original no se elimina.' });
+        const item = (manifest.items || []).find((candidate) => candidate && candidate.id === id);
+        if (item) withdraw(item);
       });
     });
-
-    status.textContent = `${manifest.items.length} piezas cargadas. Persistencia local ficticia; sin publicación real.`;
   };
 
   const init = async () => {
     const response = await fetch('content/catalog.manifest.json');
     if (!response.ok) throw new Error(`No se pudo cargar el catálogo: ${response.status}`);
     manifest = await response.json();
+    await refreshVersionHashes();
     render();
+    const status = document.getElementById('editorial-status');
+    if (status) status.textContent = `${(manifest.items || []).length} piezas cargadas. Persistencia local ficticia; sin publicación real.`;
   };
 
   init().catch((error) => {

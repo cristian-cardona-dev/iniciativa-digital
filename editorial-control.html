@@ -1,4 +1,4 @@
-<!doctype>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -15,13 +15,15 @@
     .card h2{font-size:1.15rem;margin:.25rem 0}.meta{color:var(--muted);font-size:.88rem}.badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.badge{border:1px solid var(--border);border-radius:999px;padding:4px 9px;font-size:.78rem}.badge.approved{border-color:var(--ok);color:var(--ok)}.badge.rejected{border-color:var(--danger);color:var(--danger)}
     .flags{display:grid;gap:8px;margin:12px 0}.flag{display:flex;gap:8px;align-items:center}.reason{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--border);border-radius:10px;background:var(--violet);color:white;padding:9px 12px;cursor:pointer}.btn.secondary{background:transparent}.btn.danger{background:#a11d35}
     .hash{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}.statusline{margin-top:12px;color:var(--muted)}
+    .demo-warning{margin:0 0 12px;padding:10px 12px;border:1px solid var(--danger);border-radius:10px;background:rgba(255,122,122,.08);color:#ffb4b4;font-size:.88rem}
   </style>
 </head>
 <body>
 <main id="editorial-control">
-  <div class="eyebrow">Control editorial — decisión ficticia</div>
+  <div class="eyebrow">Control editorial — fixture local</div>
   <h1>Aprobación de piezas</h1>
-  <p class="lede">Dos autorizaciones independientes por versión exacta. Esta demo solo guarda decisiones locales; no publica ni llama APIs reales.</p>
+  <p class="lede">Dos autorizaciones independientes por versión exacta. Esta demo es un fixture local: solo guarda decisiones en el navegador; no publica ni llama APIs reales.</p>
+  <p class="demo-warning">DEMO LOCAL — no autoriza publicación ni cambia el sitio público</p>
   <p class="meta"><code>showcaseApproved</code> · <code>socialApproved</code> · <code>hash</code> · <code>withdrawn</code></p>
   <div class="toolbar">
     <div class="field"><label for="state-select">Estado global</label><select id="state-select"><option>draft</option><option>in_review</option><option>approved</option><option>rejected</option><option>withdrawn</option></select></div>
