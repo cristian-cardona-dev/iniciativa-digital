@@ -186,6 +186,47 @@ cada proyecto:
   (demo externa con `target="_blank" rel="noopener"`, `#sumate`) quedan
   intactos; la captura se verifica con `check_issue46_portfolio`.
 
+## Secciones informativas, contacto y footer (Issue #47)
+
+`index.html` unifica las secciones informativas, el bloque de contacto y
+el footer bajo un mismo sistema visual de bandas alternas:
+
+- **Bandas alternas claro/azul profundo:** `.band-deep` se aplica a
+  `#servicios`, `#contenido` y `#sumate` (fondo `--hero-bg`/azul
+  profundo con texto claro), mientras `#soluciones`, `#proyectos` y
+  `#nosotros` conservan la banda clara; la alternancia se conserva en
+  móvil (≤900px) porque cada sección apila su contenido llevando su
+  banda consigo.
+- **Cabecera de sección unificada:** todas las secciones usan el mismo
+  patrón `.section-head` (epígrafe `.eyebrow` + `h2` + `p` introductorio
+  con el mismo ritmo de márgenes) con la escala tipográfica del Issue
+  #43; desaparecen estilos de titular sueltos por sección.
+- **Nueva sección `#nosotros`:** presenta el bloque institucional
+  (quiénes somos / cómo trabajamos) con tarjetas que reutilizan el
+  marcador compartido `.needs,.projects,.about{grid-template-columns:1fr}`
+  y el patrón de tarjetas unificado del Issue #45.
+- **Formulario de contacto validado:** un único `<form id="contact-form">`
+  con validación puramente cliente (sin red): al enviar vacío o inválido
+  marca los campos con `aria-invalid="true"` y mensajes `.field-error`,
+  enfoca el primer error y anuncia el estado en un live region
+  (`#cf-status` con `role="status"` y la clase `is-error`); con datos
+  válidos muestra el estado de
+  éxito `#cf-success` con un enlace `mailto:digital.support.geos@gmail.com?subject=…`
+  que abre el cliente de correo del visitante. Ninguna petición XHR/Fetch
+  sale de la página (verificado con captura de red en cero requests).
+- **Footer rediseñado:** un solo `<footer>` con bloque de marca, columna
+  de enlaces (`<ul class="footer-links">`, sin `<nav>` adicional que
+  rompa el conteo de `check_issue13`), contacto directo (`mailto:`) y
+  nota legal; conserva un único `<script>` inline sin `src`.
+- **Responsive y accesibilidad:** foco visible por teclado en todos los
+  controles (`:focus-visible`), contraste AA en estados de error
+  (`--danger`) y textos secundarios (`--muted`), y un solo `<h1>`,
+  `<header>`, `<nav>`, `<main>` y `<footer>` en todo el documento.
+- **Verificación:** `scripts/verify_web.py` incorpora
+  `check_issue47_sections` (ítem 26 de la docstring) que valida bandas,
+  cabeceras, formulario único, footer y ausencia de marcadores
+  prohibidos (analytics/cookies).
+
 ### Typography scale (Issue #43)
 
 `index.html` declares a single typography scale in the `:root` token
