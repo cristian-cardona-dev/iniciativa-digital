@@ -29,6 +29,34 @@ def is_int(value) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+def check_rights_fields(rights, ctx, errors: list[str]) -> None:
+    if not isinstance(rights, dict):
+        errors.append(f"{ctx} debe ser un objeto")
+        return
+    if not is_str(rights.get("license")) or not is_str(rights.get("attribution")):
+        errors.append(f"{ctx} debe tener license y attribution no vacíos")
+
+
+def check_consent_fields(consent, ctx, errors: list[str]) -> None:
+    if not isinstance(consent, dict):
+        errors.append(f"{ctx} debe ser un objeto")
+        return
+    if not isinstance(consent.get("required"), bool):
+        errors.append(f"{ctx}.required debe ser booleano")
+    if not is_str(consent.get("note")):
+        errors.append(f"{ctx}.note debe ser un texto no vacío")
+
+
+def check_accessibility_fields(access, ctx, errors: list[str]) -> None:
+    if not isinstance(access, dict):
+        errors.append(f"{ctx} debe ser un objeto")
+        return
+    if not is_str(access.get("alt")) or not is_str(access.get("description")):
+        errors.append(f"{ctx} debe tener alt y description no vacíos")
+    if "captions" not in access:
+        errors.append(f"{ctx} falta captions")
+
+
 def validate() -> list[str]:
     errors: list[str] = []
     for path in (MANIFEST, SCHEMA, EXAMPLES):
@@ -113,6 +141,7 @@ def validate() -> list[str]:
     asset_ids: set[str] = set()
     version_ids: set[str] = set()
     campaign_ids: set[str] = set()
+    item_flags: dict[str, str] = {}
 
     taxonomy_categories = set(taxonomy.get("categories", []) if isinstance(taxonomy.get("categories", []), list) else [])
     taxonomy_formats = set(taxonomy.get("formats", []) if isinstance(taxonomy.get("formats", []), list) else [])
@@ -152,9 +181,32 @@ def validate() -> list[str]:
             if not is_bool(item.get(key)):
                 errors.append(f"item {item_id or '?'}.{key} debe ser boolean")
 
-        lifecycle_count = sum(item.get(key) is True for key in LIFECYCLE_KEYS)
-        if item.get("state") == "approved" and lifecycle_count != 1:
+        lifecycle_true = [key for key in LIFECYCLE_KEYS if item.get(key) is True]
+        if len(lifecycle_true) > 1:
+            errors.append(f"item {item_id or '?'} debe tener exactamente una bandera de ciclo verdadera (published/demo/concept/in_production)")
+        if item.get("state") in ("draft", "in_review", "rejected", "withdrawn"):
+            if lifecycle_true:
+                errors.append(f"item {item_id or '?'} con state '{item.get('state')}' no puede tener banderas de ciclo")
+        elif item.get("state") == "approved" and len(lifecycle_true) != 1:
             errors.append(f"item {item_id or '?'} con estado approved debe tener exactamente un flag published/demo/concept/in_production en true")
+        if item.get("published") is True and item.get("showcaseApproved") is not True:
+            errors.append(f"item {item_id or '?'} published=true requiere showcaseApproved=true")
+        if item.get("socialApproved") is True:
+            social_platforms = {"instagram", "youtube", "tiktok", "linkedin"}
+            if not any(p in social_platforms for p in (item.get("platforms") or [])):
+                errors.append(f"item {item_id or '?'} socialApproved=true requiere al menos una plataforma social")
+        if item.get("duration_seconds") is not None:
+            d = item.get("duration_seconds")
+            if not is_int(d):
+                errors.append(f"item {item_id or '?'} duration_seconds debe ser un entero o null")
+            else:
+                duration_cfg = taxonomy.get("duration") if isinstance(taxonomy.get("duration"), dict) else {}
+                if is_int(duration_cfg.get("min_seconds")) and d < duration_cfg["min_seconds"]:
+                    errors.append(f"item {item_id or '?'} duration_seconds menor que min_seconds")
+                if is_int(duration_cfg.get("max_seconds")) and d > duration_cfg["max_seconds"]:
+                    errors.append(f"item {item_id or '?'} duration_seconds mayor que max_seconds")
+        if len(lifecycle_true) == 1 and is_str(item_id):
+            item_flags[item_id] = lifecycle_true[0]
 
         for key, allowed in (("categories", taxonomy_categories), ("formats", taxonomy_formats), ("platforms", taxonomy_platforms)):
             values = item.get(key)
@@ -199,21 +251,9 @@ def validate() -> list[str]:
             if not is_str(url) or not URL_RE.match(url):
                 errors.append(f"asset {asset_id or '?' }.url inválida")
 
-        for key in ("rights", "consent", "accessibility"):
-            if not isinstance(asset.get(key), dict):
-                errors.append(f"asset {asset_id or '?' }.falta {key}")
-
-        rights = asset.get("rights") if isinstance(asset.get("rights"), dict) else {}
-        if not is_str(rights.get("license")) or not is_str(rights.get("attribution")):
-            errors.append(f"asset {asset_id or '?' }.rights incompleto")
-        consent = asset.get("consent") if isinstance(asset.get("consent"), dict) else {}
-        if not is_bool(consent.get("required")) or not is_str(consent.get("note")):
-            errors.append(f"asset {asset_id or '?' }.consent incompleto")
-        accessibility = asset.get("accessibility") if isinstance(asset.get("accessibility"), dict) else {}
-        if not is_str(accessibility.get("alt")) or not is_str(accessibility.get("description")):
-            errors.append(f"asset {asset_id or '?' }.accessibility incompleta")
-        if "captions" not in accessibility:
-            errors.append(f"asset {asset_id or '?' }.accessibility falta captions")
+        check_rights_fields(asset.get("rights"), f"asset {asset_id or '?'}.rights", errors)
+        check_consent_fields(asset.get("consent"), f"asset {asset_id or '?'}.consent", errors)
+        check_accessibility_fields(asset.get("accessibility"), f"asset {asset_id or '?'}.accessibility", errors)
 
     for version in versions:
         if not isinstance(version, dict):
@@ -232,10 +272,14 @@ def validate() -> list[str]:
             errors.append(f"version {version_id or '?' } referencia asset inexistente")
         if not is_int(version.get("version_number")) or version["version_number"] < 1:
             errors.append(f"version {version_id or '?' }.version_number inválido")
+        if version.get("item") in item_ids and version.get("asset") in asset_ids:
+            version_asset = next((a for a in assets if isinstance(a, dict) and a.get("id") == version.get("asset")), None)
+            if version_asset is not None and version_asset.get("item") != version.get("item"):
+                errors.append(f"version {version_id or '?'} el asset '{version.get('asset')}' no pertenece al item '{version.get('item')}'")
 
-        for key in ("rights", "consent", "accessibility"):
-            if not isinstance(version.get(key), dict):
-                errors.append(f"version {version_id or '?' }.falta {key}")
+        check_rights_fields(version.get("rights"), f"version {version_id or '?'}.rights", errors)
+        check_consent_fields(version.get("consent"), f"version {version_id or '?'}.consent", errors)
+        check_accessibility_fields(version.get("accessibility"), f"version {version_id or '?'}.accessibility", errors)
 
     for item in items:
         item_id = item.get("id")
@@ -260,6 +304,20 @@ def validate() -> list[str]:
                 for item_id in values:
                     if item_id not in item_ids:
                         errors.append(f"catalog.examples.json.{key} referencia item inexistente: {item_id}")
+        seen: set[str] = set()
+        for key in ("published", "demo", "concept", "in_production"):
+            values = examples.get(key)
+            if not isinstance(values, list):
+                continue
+            for item_id in values:
+                if item_id in seen:
+                    errors.append(f"catalog.examples.json: id duplicado {item_id}")
+                seen.add(item_id)
+                if item_id in item_flags and item_flags[item_id] != key:
+                    errors.append(f"catalog.examples.json: el item {item_id} no debe aparecer en el grupo {key} (su flag es {item_flags[item_id]})")
+        for item_id in item_ids:
+            if item_id in item_flags and item_id not in seen:
+                errors.append(f"catalog.examples.json: el item {item_id} no aparece en el grupo {item_flags[item_id]}")
 
     if not isinstance(schema, dict):
         errors.append("catalog.schema.json debe ser un objeto")
