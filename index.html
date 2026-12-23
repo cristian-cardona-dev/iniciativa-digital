@@ -656,54 +656,6 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
   <script>
     const cases={reserve:{q:'¿Tienen una mesa para cuatro el sábado?',a:'Detecto una solicitud de reserva. Falta confirmar fecha y nombre.',s:'¿A nombre de quién la reservamos?'},requests:{q:'¿Cuándo llega mi pedido?',a:'La consulta requiere consultar una fuente autorizada.',s:'¿Confirmas el correo asociado al pedido?'},catalog:{q:'¿Qué servicio organiza citas?',a:'Conviene conocer el flujo de trabajo antes de recomendar una herramienta.',s:'¿Cuántas personas usarían el sistema?'}};
     const root=document.documentElement,q=document.querySelector('#q'),a=document.querySelector('#answer'),s=document.querySelector('#suggestion');document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');const c=cases[b.dataset.case];q.textContent=c.q;a.textContent=c.a;s.textContent=c.s}));document.querySelector('#theme').addEventListener('click',()=>document.body.classList.toggle('light'));const toggles=document.querySelectorAll('.expand-toggle');toggles.forEach(b=>{b.addEventListener('click',()=>{const el=document.getElementById(b.getAttribute('aria-controls'));if(!el)return;el.hidden=!el.hidden;const open=!el.hidden;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Ver menos':'Ver más';});});const navToggle=document.getElementById('nav-toggle'),navMenu=document.getElementById('nav-menu');function setNav(open){navMenu.classList.toggle('open',open);navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Cerrar menú de navegación':'Abrir menú de navegación');}navToggle.addEventListener('click',()=>setNav(!navMenu.classList.contains('open')));navMenu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>setNav(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.contains('open')){setNav(false);navToggle.focus();}});window.matchMedia('(min-width:1241px)').addEventListener('change',e=>{if(e.matches)setNav(false);});
-/* Formulario de contacto (Issue #47): validación en el navegador, sin
-   envío a terceros. Si todo es válido se prepara un correo con asunto y
-   cuerpo ya rellenos para que la persona lo revise antes de enviarlo. */
-const contactForm=document.getElementById('contact-form');
-if(contactForm){
-  const cfStatus=document.getElementById('cf-status'),cfSuccess=document.getElementById('cf-success'),cfOpen=document.getElementById('cf-open'),cfEdit=document.getElementById('cf-edit');
-  const cfRules=[
-    {id:'cf-name',test:v=>v.trim().length>=2,msg:'Escribe tu nombre para saber cómo dirigirnos a ti.'},
-    {id:'cf-email',test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),msg:'Revisa el correo: necesitamos una dirección válida para poder responderte.'},
-    {id:'cf-msg',test:v=>v.trim().length>=20,msg:'Cuéntanos un poco más: al menos 20 caracteres sobre qué necesitas.'}
-  ];
-  function cfError(field,message){
-    const box=document.getElementById(field.id+'-error');
-    if(!box)return;
-    if(message){field.setAttribute('aria-invalid','true');box.textContent=message;box.hidden=false;}
-    else{field.removeAttribute('aria-invalid');box.textContent='';box.hidden=true;}
-  }
-  function cfCheck(rule){
-    const field=document.getElementById(rule.id);
-    const ok=rule.test(field.value);
-    cfError(field,ok?'':rule.msg);
-    return ok;
-  }
-  cfRules.forEach(rule=>{const field=document.getElementById(rule.id);field.addEventListener('input',()=>{if(field.hasAttribute('aria-invalid'))cfCheck(rule);});});
-  contactForm.addEventListener('submit',e=>{
-    e.preventDefault();
-    cfStatus.hidden=true;cfStatus.classList.remove('is-error');
-    const invalid=cfRules.filter(rule=>!cfCheck(rule));
-    if(invalid.length){
-      cfStatus.textContent='Revisa los campos marcados: faltan '+invalid.length+' por completar.';
-      cfStatus.classList.add('is-error');
-      cfStatus.hidden=false;
-      document.getElementById(invalid[0].id).focus();
-      cfSuccess.hidden=true;
-      return;
-    }
-    const name=document.getElementById('cf-name').value.trim();
-    const email=document.getElementById('cf-email').value.trim();
-    const audience=document.getElementById('cf-for').value.trim();
-    const message=document.getElementById('cf-msg').value.trim();
-    const subject='Consulta desde la web: '+(message.split(/[.!\n]/)[0]||'quiero conversar').slice(0,60);
-    const body='Nombre: '+name+'\nCorreo: '+email+'\nPara quién sería: '+(audience||'sin especificar')+'\n\n'+message;
-    cfOpen.href='mailto:digital.support.geos@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    cfSuccess.hidden=false;
-    cfOpen.focus();
-  });
-  cfEdit.addEventListener('click',()=>{cfSuccess.hidden=true;document.getElementById('cf-msg').focus();});
-}
 /* Formulario de contacto (Issue #47): validacion en el navegador, sin
    endpoint externo ni envio a terceros. Cada campo muestra su error con
    aria-invalid y aria-describedby, y el exito prepara un mailto local. */
