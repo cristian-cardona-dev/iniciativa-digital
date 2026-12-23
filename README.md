@@ -312,6 +312,30 @@ local para cada formato editorial: `reel-sample.svg` (portada de Reel),
 sistema de tokens, sin feeds, embeds ni scripts externos, y cada una
 declara la etiqueta "Ejemplo ilustrativo".
 
+## Catálogo editorial de contenido (Issue #59)
+
+El catálogo editorial de piezas vive en `content/catalog.manifest.json` y
+usa `content/catalog.schema.json` como contrato estructural. Los ejemplos se
+definen en `content/catalog.examples.json` y no representan permisos reales.
+
+La taxonomía separa:
+
+- origen: `site` / `external`;
+- estados: `draft`, `in_review`, `approved`, `rejected`, `withdrawn`;
+- publicación: `published`, `demo`, `concept`, `in_production`;
+- autorizaciones independientes: `showcaseApproved` y `socialApproved`.
+
+Assets y versiones contienen derechos, consentimiento y metadatos de
+accesibilidad (alt text, captions y descripción). La aprobación en una
+plataforma no implica aprobación en la otra. Cambios de contenido o asset
+requieren revisar y renovar aprobaciones según su hash/version.
+
+Validaciones:
+
+- `python scripts/validate_content_catalog.py`
+- `python scripts/test_issue59_catalog.py`
+- `npm run check`
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2

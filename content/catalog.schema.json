@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Catálogo editorial (Issue #59)",
+  "description": "Esquema del manifiesto único de contenido del catálogo editorial. El validador en scripts/validate_content_catalog.py implementa estas reglas sin dependencias externas.",
+  "type": "object",
+  "required": ["metadata", "taxonomy", "states", "state_transitions", "items", "campaigns", "assets", "versions"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["issue", "title", "version", "language", "synthetic", "note"],
+      "properties": {
+        "issue": { "type": "integer", "minimum": 0 },
+        "title": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 1 },
+        "synthetic": { "type": "boolean" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "required": ["types", "categories", "formats", "platforms", "audiences", "duration"],
+      "properties": {
+        "types": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+        "categories": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+        "formats": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+        "platforms": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+        "audiences": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+        "duration": {
+          "type": "object",
+          "required": ["min_seconds", "max_seconds"],
+          "properties": {
+            "min_seconds": { "type": "integer", "minimum": 1 },
+            "max_seconds": { "type": "integer", "minimum": 2 }
+          },
+          "required": ["min_seconds", "max_seconds"]
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string" }
+    },
+    "state_transitions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/item" }
+    },
+    "campaigns": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/campaign" }
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/asset" }
+    },
+    "versions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/version" }
+    }
+  },
+  "definitions": {
+    "idList": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "lifecycleFlags": {
+      "type": "object",
+      "required": ["published", "demo", "concept", "in_production"],
+      "properties": {
+        "published": { "type": "boolean" },
+        "demo": { "type": "boolean" },
+        "concept": { "type": "boolean" },
+        "in_production": { "type": "boolean" }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "title", "type", "categories", "formats", "platforms", "audience", "origin", "state", "published", "demo", "concept", "in_production", "showcaseApproved", "socialApproved"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "type": { "type": "string" },
+        "categories": { "$ref": "#/definitions/idList" },
+        "formats": { "$ref": "#/definitions/idList" },
+        "platforms": { "$ref": "#/definitions/idList" },
+        "duration_seconds": { "type": ["integer", "null"] },
+        "audience": { "type": "string" },
+        "origin": { "type": "string", "enum": ["site", "external"] },
+        "state": { "type": "string" },
+        "published": { "type": "boolean" },
+        "demo": { "type": "boolean" },
+        "concept": { "type": "boolean" },
+        "in_production": { "type": "boolean" },
+        "showcaseApproved": { "type": "boolean" },
+        "socialApproved": { "type": "boolean" },
+        "assets": { "$ref": "#/definitions/idList" },
+        "versions": { "$ref": "#/definitions/idList" },
+        "campaigns": { "$ref": "#/definitions/idList" }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "required": ["license", "attribution"],
+      "properties": {
+        "license": { "type": "string", "minLength": 1 },
+        "attribution": { "type": "string", "minLength": 1 }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "required": ["required", "note"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "required": ["alt", "captions", "description"],
+      "properties": {
+        "alt": { "type": "string", "minLength": 1 },
+        "captions": { "type": ["string", "null"] },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": ["id", "item", "type", "rights", "consent", "accessibility"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "item": { "type": "string" },
+        "path": { "type": "string" },
+        "url": { "type": "string" },
+        "type": { "type": "string" },
+        "rights": { "$ref": "#/definitions/rights" },
+        "consent": { "$ref": "#/definitions/consent" },
+        "accessibility": { "$ref": "#/definitions/accessibility" }
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": ["id", "item", "asset", "version_number", "rights", "consent", "accessibility"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "item": { "type": "string" },
+        "asset": { "type": "string" },
+        "version_number": { "type": "integer", "minimum": 1 },
+        "rights": { "$ref": "#/definitions/rights" },
+        "consent": { "$ref": "#/definitions/consent" },
+        "accessibility": { "$ref": "#/definitions/accessibility" }
+      }
+    }
+  }
+}

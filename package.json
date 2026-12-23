@@ -3,6 +3,8 @@
   "private": true,
   "description": "Sitio estático público de Geos Digital. El check ejecuta el verificador documentado en README.",
   "scripts": {
-    "check": "python scripts/verify_web.py"
+    "validate-catalog": "python scripts/validate_content_catalog.py",
+    "test-catalog": "python scripts/test_issue59_catalog.py",
+    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/verify_web.py"
   }
 }
