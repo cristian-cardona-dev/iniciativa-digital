@@ -750,6 +750,21 @@ def check_issue11_showcase(failures: list[str]) -> None:
             failures.append(f"el showcase no debe afirmar metricas de audiencia: {marker}")
 
 
+def check_pages_publication(failures: list[str]) -> None:
+    """Pages must redeploy on every merge/push to main and remain manual."""
+    workflow = (ROOT / ".github" / "workflows" / "pages.yml")
+    if not workflow.exists():
+        failures.append("FALLO: falta .github/workflows/pages.yml")
+        return
+    text = workflow.read_text(encoding="utf-8")
+    if "push:" not in text:
+        failures.append("FALLO: Pages no tiene trigger push a main")
+    if "branches: [main]" not in text:
+        failures.append("FALLO: el trigger push de Pages debe limitarse a main")
+    if "workflow_dispatch:" not in text:
+        failures.append("FALLO: Pages debe conservar el despliegue manual")
+
+
 def check_issue12_contact(failures: list[str]) -> None:
     """Aceptacion del Issue #12: contacto claro, sin promesas ni datos legales inventados."""
     if not INDEX.exists():
@@ -1601,6 +1616,7 @@ def main() -> int:
     check_issue45_card_system(failures)
     check_issue46_portfolio(failures)
     check_issue47_sections(failures)
+    check_pages_publication(failures)
     if failures:
         for f in failures:
             print(f"FALLO: {f}")
