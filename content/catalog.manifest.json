@@ -1,0 +1,261 @@
+{
+  "metadata": {
+    "issue": 59,
+    "title": "Definir catálogo editorial de piezas y manifiesto de contenido",
+    "version": "1.0.0",
+    "language": "es",
+    "synthetic": true,
+    "note": "Todos los datos del catálogo son sintéticos y se basan en contenido ya existente del sitio. No se atribuyen permisos, derechos ni consentimientos reales."
+  },
+  "taxonomy": {
+    "types": ["reel", "carousel", "post", "story", "image", "3d", "animation", "motion-graphics"],
+    "categories": ["realismo", "UGC", "influencer", "producto", "publicidad", "storytelling", "educacion", "2d", "3d", "animacion", "motion-graphics"],
+    "formats": ["short", "carousel", "post", "story", "static-image", "3d-scene", "animation", "motion-graphics"],
+    "platforms": ["web", "instagram", "youtube", "tiktok", "linkedin"],
+    "audiences": ["desarrollo", "marketing", "educacion", "sector"],
+    "duration": {
+      "min_seconds": 10,
+      "max_seconds": 300
+    }
+  },
+  "states": ["draft", "in_review", "approved", "rejected", "withdrawn"],
+  "state_transitions": {
+    "draft": ["in_review", "withdrawn"],
+    "in_review": ["approved", "rejected", "withdrawn"],
+    "approved": ["withdrawn"],
+    "rejected": ["draft", "withdrawn"],
+    "withdrawn": ["draft"]
+  },
+  "items": [
+    {
+      "id": "reel-marea",
+      "title": "Reel de demo: Marea Bistro",
+      "type": "reel",
+      "categories": ["storytelling"],
+      "formats": ["short"],
+      "platforms": ["web"],
+      "duration_seconds": 30,
+      "audience": "desarrollo",
+      "origin": "site",
+      "state": "approved",
+      "published": false,
+      "demo": true,
+      "concept": false,
+      "in_production": false,
+      "showcaseApproved": false,
+      "socialApproved": false,
+      "assets": ["asset-reel-marea"],
+      "versions": ["version-reel-marea-1"],
+      "campaigns": []
+    },
+    {
+      "id": "carousel-marea",
+      "title": "Carrusel de demo: Marea Bistro",
+      "type": "carousel",
+      "categories": ["storytelling"],
+      "formats": ["carousel"],
+      "platforms": ["web"],
+      "duration_seconds": 45,
+      "audience": "desarrollo",
+      "origin": "site",
+      "state": "approved",
+      "published": false,
+      "demo": true,
+      "concept": false,
+      "in_production": false,
+      "showcaseApproved": false,
+      "socialApproved": false,
+      "assets": ["asset-carousel-marea"],
+      "versions": ["version-carousel-marea-1"],
+      "campaigns": []
+    },
+    {
+      "id": "post-geos",
+      "title": "Post de demo: el flujo de contenidos",
+      "type": "post",
+      "categories": ["realismo"],
+      "formats": ["post"],
+      "platforms": ["web"],
+      "duration_seconds": null,
+      "audience": "marketing",
+      "origin": "site",
+      "state": "approved",
+      "published": true,
+      "demo": false,
+      "concept": false,
+      "in_production": false,
+      "showcaseApproved": true,
+      "socialApproved": false,
+      "assets": ["asset-post-geos"],
+      "versions": ["version-post-geos-1"],
+      "campaigns": []
+    },
+    {
+      "id": "concept-asistente",
+      "title": "Concepto: Asistente para tareas repetitivas",
+      "type": "image",
+      "categories": ["2d"],
+      "formats": ["static-image"],
+      "platforms": ["web"],
+      "duration_seconds": null,
+      "audience": "desarrollo",
+      "origin": "site",
+      "state": "approved",
+      "published": false,
+      "demo": false,
+      "concept": true,
+      "in_production": false,
+      "showcaseApproved": false,
+      "socialApproved": false,
+      "assets": [],
+      "versions": [],
+      "campaigns": []
+    },
+    {
+      "id": "post-campa",
+      "title": "Post en producción: pieza de campaña",
+      "type": "post",
+      "categories": ["producto"],
+      "formats": ["post"],
+      "platforms": ["web", "linkedin"],
+      "duration_seconds": null,
+      "audience": "sector",
+      "origin": "site",
+      "state": "approved",
+      "published": false,
+      "demo": false,
+      "concept": false,
+      "in_production": true,
+      "showcaseApproved": false,
+      "socialApproved": true,
+      "assets": [],
+      "versions": [],
+      "campaigns": ["campana-geos-2026"]
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "campana-geos-2026",
+      "name": "Campaña de contenido 2026",
+      "description": "Campaña sintética de referencia para el manifiesto editorial."
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset-reel-marea",
+      "item": "reel-marea",
+      "path": "reel-sample.svg",
+      "type": "svg",
+      "rights": {
+        "license": "ejemplo ilustrativo (datos sintéticos)",
+        "attribution": "Ejemplo ilustrativo de la muestra reel"
+      },
+      "consent": {
+        "required": false,
+        "note": "sin personas en el ejemplo"
+      },
+      "accessibility": {
+        "alt": "Ilustración de ejemplo del reel de demo",
+        "captions": null,
+        "description": "Muestra visual ilustrativa del reel de demo."
+      }
+    },
+    {
+      "id": "asset-carousel-marea",
+      "item": "carousel-marea",
+      "path": "carousel-sample.svg",
+      "type": "svg",
+      "rights": {
+        "license": "ejemplo ilustrativo (datos sintéticos)",
+        "attribution": "Ejemplo ilustrativo de la muestra carrusel"
+      },
+      "consent": {
+        "required": false,
+        "note": "sin personas en el ejemplo"
+      },
+      "accessibility": {
+        "alt": "Ilustración de ejemplo del carrusel de demo",
+        "captions": null,
+        "description": "Muestra visual ilustrativa del carrusel de demo."
+      }
+    },
+    {
+      "id": "asset-post-geos",
+      "item": "post-geos",
+      "path": "post-sample.svg",
+      "type": "svg",
+      "rights": {
+        "license": "ejemplo ilustrativo (datos sintéticos)",
+        "attribution": "Ejemplo ilustrativo de la muestra post"
+      },
+      "consent": {
+        "required": false,
+        "note": "sin personas en el ejemplo"
+      },
+      "accessibility": {
+        "alt": "Ilustración de ejemplo del post de demo",
+        "captions": null,
+        "description": "Muestra visual ilustrativa del post de demo."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "version-reel-marea-1",
+      "item": "reel-marea",
+      "asset": "asset-reel-marea",
+      "version_number": 1,
+      "rights": {
+        "license": "ejemplo ilustrativo (datos sintéticos)",
+        "attribution": "Ejemplo ilustrativo de la muestra reel"
+      },
+      "consent": {
+        "required": false,
+        "note": "sin personas en el ejemplo"
+      },
+      "accessibility": {
+        "alt": "Ilustración de ejemplo del reel de demo",
+        "captions": null,
+        "description": "Muestra visual ilustrativa del reel de demo."
+      }
+    },
+    {
+      "id": "version-carousel-marea-1",
+      "item": "carousel-marea",
+      "asset": "asset-carousel-marea",
+      "version_number": 1,
+      "rights": {
+        "license": "ejemplo ilustrativo (datos sintéticos)",
+        "attribution": "Ejemplo ilustrativo de la muestra carrusel"
+      },
+      "consent": {
+        "required": false,
+        "note": "sin personas en el ejemplo"
+      },
+      "accessibility": {
+        "alt": "Ilustración de ejemplo del carrusel de demo",
+        "captions": null,
+        "description": "Muestra visual ilustrativa del carrusel de demo."
+      }
+    },
+    {
+      "id": "version-post-geos-1",
+      "item": "post-geos",
+      "asset": "asset-post-geos",
+      "version_number": 1,
+      "rights": {
+        "license": "ejemplo ilustrativo (datos sintéticos)",
+        "attribution": "Ejemplo ilustrativo de la muestra post"
+      },
+      "consent": {
+        "required": false,
+        "note": "sin personas en el ejemplo"
+      },
+      "accessibility": {
+        "alt": "Ilustración de ejemplo del post de demo",
+        "captions": null,
+        "description": "Muestra visual ilustrativa del post de demo."
+      }
+    }
+  ]
+}
