@@ -5,6 +5,7 @@
   "scripts": {
     "validate-catalog": "python scripts/validate_content_catalog.py",
     "test-catalog": "python scripts/test_issue59_catalog.py",
-    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/verify_web.py"
+    "test-editorial": "python scripts/test_issue63_editorial_control.py",
+    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/test_issue63_editorial_control.py && python scripts/verify_web.py"
   }
 }
