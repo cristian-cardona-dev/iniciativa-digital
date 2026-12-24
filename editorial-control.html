@@ -1,0 +1,35 @@
+<!doctype>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control editorial — GEOS Digital</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08111f;--surface:#111827;--ink:#f8fafc;--muted:#a8b3c7;--violet:#8b5cf6;--pink:#ec4899;--border:rgba(255,255,255,.12);--danger:#ff7a7a;--ok:#34d399}
+    *{box-sizing:border-box} body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+    main{max-width:1120px;margin:0 auto;padding:32px 20px 56px} .eyebrow{color:#c4b5fd;text-transform:uppercase;font-size:.75rem;letter-spacing:.12em}
+    h1{margin:.35rem 0 8px;font-size:clamp(2rem,5vw,4rem)} .lede{max-width:680px;color:var(--muted)}
+    .toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:24px 0}.field{display:grid;gap:6px}.field label{font-weight:700}
+    select,textarea,input[type="text"]{border:1px solid var(--border);border-radius:10px;background:#0d1728;color:var(--ink);padding:10px 12px} textarea{min-height:72px;width:min(100%,520px)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:16px}
+    .card h2{font-size:1.15rem;margin:.25rem 0}.meta{color:var(--muted);font-size:.88rem}.badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.badge{border:1px solid var(--border);border-radius:999px;padding:4px 9px;font-size:.78rem}.badge.approved{border-color:var(--ok);color:var(--ok)}.badge.rejected{border-color:var(--danger);color:var(--danger)}
+    .flags{display:grid;gap:8px;margin:12px 0}.flag{display:flex;gap:8px;align-items:center}.reason{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--border);border-radius:10px;background:var(--violet);color:white;padding:9px 12px;cursor:pointer}.btn.secondary{background:transparent}.btn.danger{background:#a11d35}
+    .hash{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}.statusline{margin-top:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<main id="editorial-control">
+  <div class="eyebrow">Control editorial — decisión ficticia</div>
+  <h1>Aprobación de piezas</h1>
+  <p class="lede">Dos autorizaciones independientes por versión exacta. Esta demo solo guarda decisiones locales; no publica ni llama APIs reales.</p>
+  <p class="meta"><code>showcaseApproved</code> · <code>socialApproved</code> · <code>hash</code> · <code>withdrawn</code></p>
+  <div class="toolbar">
+    <div class="field"><label for="state-select">Estado global</label><select id="state-select"><option>draft</option><option>in_review</option><option>approved</option><option>rejected</option><option>withdrawn</option></select></div>
+    <div class="field"><label for="reason">Razón visible</label><textarea id="reason" placeholder="Explica el bloqueo o la aprobación..."></textarea></div>
+  </div>
+  <section id="editorial-items" class="cards" aria-live="polite"></section>
+  <p class="statusline" id="editorial-status" role="status"></p>
+</main>
+<script src="scripts/editorial-control.js"></script>
+</body>
+</html>

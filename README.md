@@ -339,6 +339,42 @@ Verificación determinista: `python scripts/verify_web.py` imprime `OK`; `npm ru
 
 Trazabilidad: skills cargadas y usadas — `issueflow-verify` (comprobaciones deterministas), `issueflow-status` (contrato de estado), `superpowers-verification-before-completion` (evidencia antes de afirmar completitud). No hay subagentes (no disponibles para el executor); MCP usada para el navegador (emulación de viewport y mediciones DOM). `update-changelog` y `validate` se cargaron pero no aplicadas (el README no tiene tabla de changelog ni el flujo de planes del skill validate).
 
+## Catálogo editorial de contenido (Issue #59)
+
+El catálogo editorial de piezas vive en `content/catalog.manifest.json` y
+usa `content/catalog.schema.json` como contrato estructural. Los ejemplos se
+definen en `content/catalog.examples.json` y no representan permisos reales.
+
+La taxonomía separa:
+
+- origen: `site` / `external`;
+- estados: `draft`, `in_review`, `approved`, `rejected`, `withdrawn`;
+- publicación: `published`, `demo`, `concept`, `in_production`;
+- autorizaciones independientes: `showcaseApproved` y `socialApproved`.
+
+Assets y versiones contienen derechos, consentimiento y metadatos de
+accesibilidad (alt text, captions y descripción). La aprobación en una
+plataforma no implica aprobación en la otra. Cambios de contenido o asset
+requieren revisar y renovar aprobaciones según su hash/version.
+
+Validaciones:
+
+- `python scripts/validate_content_catalog.py`
+- `python scripts/test_issue59_catalog.py`
+- `npm run check`
+
+## Control editorial (Issue #63)
+
+La página `editorial-control.html` ofrece una demostración local del flujo
+editorial. Reutiliza `content/catalog.manifest.json` y permite revisar estados,
+autorizaciones independientes para showcase y redes, retirada de showcase e
+invalidación por hash/version. No realiza envíos reales, no conecta APIs ni
+publica contenido externo.
+
+Validaciones específicas: `python scripts/test_issue63_editorial_control.py`,
+`python scripts/verify_editorial_control.py` y
+`python scripts/verify_web.py`.
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2

@@ -131,10 +131,16 @@ Comprueba:
       endpoint externo ni envíos por red) y footer con lista de enlaces
       coherente con la navegación, ruta de contacto y sin redes inventadas.
 
+  27. Catalogo editorial del Issue #59: manifiesto JSON, schema y ejemplos
+      coherentes, IDs únicos, relaciones validas, assets locales existentes,
+      derechos/consentimiento/accesibilidad presentes y autorizaciones
+      showcase/social independientes sin atribuir permisos reales.
+
 Salida: OK o lista de fallos, codigo 1.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -1619,6 +1625,155 @@ def check_issue48_final_audit(failures: list[str]) -> None:
         if tag not in html:
             failures.append("falta la etiqueta img con dimensiones: " + tag[:70])
 
+def check_issue59_catalog(failures: list[str]) -> None:
+    """Aceptacion del Issue #59: fuente de verdad editorial y manifiesto validado."""
+    content = ROOT / "content"
+    manifest = content / "catalog.manifest.json"
+    schema = content / "catalog.schema.json"
+    examples = content / "catalog.examples.json"
+
+    for path in (manifest, schema, examples):
+        if not path.exists():
+            failures.append(f"falta {path.relative_to(ROOT).as_posix()} (Issue #59)")
+
+    if failures:
+        return
+
+    try:
+        catalog = json.loads(manifest.read_text(encoding="utf-8"))
+        json.loads(schema.read_text(encoding="utf-8"))
+        example_data = json.loads(examples.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        failures.append(f"catalogo/editorial JSON invalido (Issue #59): {exc}")
+        return
+
+    if catalog.get("metadata", {}).get("issue") != 59:
+        failures.append("catalog.manifest.json debe identificar metadata.issue=59")
+    if catalog.get("metadata", {}).get("synthetic") is not True:
+        failures.append("catalog.manifest.json debe marcar los datos como sintéticos")
+
+    states = {"draft", "in_review", "approved", "rejected", "withdrawn"}
+    if set(catalog.get("states", [])) != states:
+        failures.append("catalog.manifest.json debe declarar exactamente los cinco estados editoriales")
+
+    items = catalog.get("items", [])
+    assets = catalog.get("assets", [])
+    versions = catalog.get("versions", [])
+    campaigns = catalog.get("campaigns", [])
+
+    item_ids = {item.get("id") for item in items if isinstance(item, dict)}
+    asset_ids = {asset.get("id") for asset in assets if isinstance(asset, dict)}
+    version_ids = {version.get("id") for version in versions if isinstance(version, dict)}
+    campaign_ids = {campaign.get("id") for campaign in campaigns if isinstance(campaign, dict)}
+
+    if len(item_ids) != len(items):
+        failures.append("catalog.manifest.json contiene IDs de items duplicados")
+    if len(asset_ids) != len(assets):
+        failures.append("catalog.manifest.json contiene IDs de assets duplicados")
+    if len(version_ids) != len(versions):
+        failures.append("catalog.manifest.json contiene IDs de versions duplicados")
+
+    required_item_fields = (
+        "id", "title", "type", "categories", "formats", "platforms",
+        "audience", "origin", "state", "published", "demo", "concept",
+        "in_production", "showcaseApproved", "socialApproved",
+    )
+    for item in items:
+        item_id = item.get("id", "?")
+        missing = [field for field in required_item_fields if field not in item]
+        if missing:
+            failures.append(f"item {item_id} falta: {', '.join(missing)}")
+        for bool_field in ("published", "demo", "concept", "in_production", "showcaseApproved", "socialApproved"):
+            if not isinstance(item.get(bool_field), bool):
+                failures.append(f"item {item_id}.{bool_field} debe ser boolean")
+        if item.get("origin") not in ("site", "external"):
+            failures.append(f"item {item_id}.origin debe ser site/external")
+        if item.get("state") not in states:
+            failures.append(f"item {item_id}.state debe pertenecer a states")
+        for ref_key, ref_ids, ref_set in (
+            ("assets", item.get("assets", []), asset_ids),
+            ("versions", item.get("versions", []), version_ids),
+            ("campaigns", item.get("campaigns", []), campaign_ids),
+        ):
+            if not isinstance(ref_ids, list):
+                failures.append(f"item {item_id}.{ref_key} debe ser una lista")
+            else:
+                for ref_id in ref_ids:
+                    if ref_id not in ref_set:
+                        failures.append(f"item {item_id}.{ref_key} referencia inexistente: {ref_id}")
+
+    for asset in assets:
+        asset_id = asset.get("id", "?")
+        if asset.get("item") not in item_ids:
+            failures.append(f"asset {asset_id} referencia item inexistente")
+        for section in ("rights", "consent", "accessibility"):
+            if not isinstance(asset.get(section), dict):
+                failures.append(f"asset {asset_id} falta {section}")
+        if "path" not in asset and "url" not in asset:
+            failures.append(f"asset {asset_id} falta path/url")
+        if "path" in asset and not (ROOT / str(asset["path"])).exists():
+            failures.append(f"asset {asset_id} path inexistente: {asset['path']}")
+
+    for version in versions:
+        version_id = version.get("id", "?")
+        if version.get("item") not in item_ids:
+            failures.append(f"version {version_id} referencia item inexistente")
+        if version.get("asset") not in asset_ids:
+            failures.append(f"version {version_id} referencia asset inexistente")
+        if not isinstance(version.get("version_number"), int) or version["version_number"] < 1:
+            failures.append(f"version {version_id} tiene version_number invalido")
+
+    for key in ("published", "demo", "concept", "in_production"):
+        values = example_data.get(key)
+        if not isinstance(values, list):
+            failures.append(f"catalog.examples.json.{key} debe ser una lista")
+        else:
+            for item_id in values:
+                if item_id not in item_ids:
+                    failures.append(f"catalog.examples.json.{key} referencia item inexistente: {item_id}")
+
+
+def check_issue63_editorial_control(failures: list[str]) -> None:
+    """Aceptacion del Issue #63: control editorial, autorizaciones y retirada local."""
+    html_path = ROOT / "editorial-control.html"
+    js_path = ROOT / "scripts" / "editorial-control.js"
+    manifest = ROOT / "content" / "catalog.manifest.json"
+
+    if not html_path.exists():
+        failures.append("falta editorial-control.html (Issue #63)")
+    if not js_path.exists():
+        failures.append("falta scripts/editorial-control.js (Issue #63)")
+    if not manifest.exists():
+        failures.append("falta content/catalog.manifest.json (Issue #63)")
+
+    if html_path.exists():
+        html = html_path.read_text(encoding="utf-8")
+        for marker in (
+            'id="editorial-control"',
+            'id="editorial-items"',
+            'id="state-select"',
+            'id="reason"',
+            'showcaseApproved',
+            'socialApproved',
+            'withdraw',
+            'hash',
+        ):
+            if marker not in html:
+                failures.append(f"editorial-control.html falta marcador: {marker}")
+
+    if js_path.exists():
+        js = js_path.read_text(encoding="utf-8")
+        for marker in (
+            "catalog.manifest.json",
+            "showcaseApproved",
+            "socialApproved",
+            "withdrawn",
+            "hash",
+            "localStorage",
+        ):
+            if marker not in js:
+                failures.append(f"editorial-control.js falta marcador: {marker}")
+
 
 def main() -> int:
     failures: list[str] = []
@@ -1650,6 +1805,8 @@ def main() -> int:
     check_issue46_portfolio(failures)
     check_issue47_sections(failures)
     check_issue48_final_audit(failures)
+    check_issue59_catalog(failures)
+    check_issue63_editorial_control(failures)
     check_pages_publication(failures)
     if failures:
         for f in failures:
