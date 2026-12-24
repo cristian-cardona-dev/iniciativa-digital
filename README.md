@@ -392,6 +392,19 @@ Los archivos `editorial-control.html`, `editorial-control.js`, `scripts/`,
 `scripts/` y `content/` quedan fuera del despliegue de Pages. El modelo de
 gobernanza del control editorial está en docs/governance-target-model.md.
 
+## Biblioteca local de demos (Issue #62)
+
+La Issue #62 amplía el catálogo con formatos UGC, influencer, publicidad,
+educación, 3D, animación y motion graphics. Cada pieza conserva brief, prompt,
+estado de generación, QA, coste y job/asset de trazabilidad. Los datos son
+sintéticos y reutilizados; no se consumen créditos ni se atribuyen derechos,
+clientes o resultados reales.
+
+`npm run build-demo-library` genera una preview local en `_demo_library/`.
+Ese directorio no se publica y no se enlaza desde `index.html` hasta aprobación
+específica. `npm run test-demo-library` verifica categorías, formatos,
+trazabilidad, costes y assets.
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2
