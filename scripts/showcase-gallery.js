@@ -74,6 +74,23 @@
     const formats = (item.formats || []).join(', ') || 'Sin formato';
     body.textContent = `${item.brief || 'Sin brief editorial disponible.'} Categorías: ${categories}. Formato: ${formats}.`;
 
+    const embedHost = document.getElementById('showcase-detail-embed');
+    const fallback = document.getElementById('showcase-detail-fallback');
+    if (embedHost && fallback) {
+      if (window.IssueSocialEmbeds) {
+        window.IssueSocialEmbeds.renderEmbed(item.embed || null, embedHost, fallback);
+      } else {
+        embedHost.replaceChildren();
+        fallback.hidden = item.externalUrl ? false : true;
+        if (item.externalUrl) {
+          fallback.href = item.externalUrl;
+          fallback.target = '_blank';
+          fallback.rel = 'noopener noreferrer';
+          fallback.textContent = 'Abrir contenido original';
+        }
+      }
+    }
+
     if (typeof detail.showModal === 'function') detail.showModal();
   }
 
@@ -101,6 +118,14 @@
   const closeDetail = document.getElementById('showcase-detail-close');
   if (closeDetail) {
     closeDetail.addEventListener('click', () => {
+      const embedHost = document.getElementById('showcase-detail-embed');
+      const fallback = document.getElementById('showcase-detail-fallback');
+      if (embedHost) embedHost.replaceChildren();
+      if (fallback) {
+        fallback.hidden = true;
+        fallback.removeAttribute('href');
+        fallback.textContent = '';
+      }
       if (typeof detail.close === 'function') detail.close();
     });
   }
