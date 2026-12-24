@@ -589,6 +589,12 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
 @media(max-width:900px){.showcase-card{grid-column:span 6}.showcase-card:nth-child(3n+2){transform:none}}
 @media(max-width:560px){.showcase-grid{grid-template-columns:1fr}.showcase-card{grid-column:1/-1}.showcase-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Embeds sociales oficiales (Issue #61) */
+#showcase-detail-embed{margin-top:16px;min-height:0}
+#showcase-detail-embed iframe{width:100%;min-height:320px;border:0;background:var(--surface)}
+#showcase-detail-fallback{display:inline-flex;margin-top:12px;text-decoration:none}
+.showcase-embed-status{margin:12px 0 0;color:var(--muted);font-size:var(--text-sm)}
+
 /* Respeto de preferencias del sistema */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -641,6 +647,9 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
         <img id="showcase-detail-media" class="showcase-detail-media" src="logo.svg" alt="Vista previa neutral local" loading="lazy">
         <h3 id="showcase-detail-title"></h3>
         <p id="showcase-detail-body"></p>
+        <div id="showcase-detail-embed" data-social-embed aria-live="polite"></div>
+        <p id="showcase-detail-embed-status" class="showcase-embed-status" aria-live="polite"></p>
+        <a id="showcase-detail-fallback" class="showcase-open" hidden rel="noopener noreferrer">Abrir contenido original</a>
       </dialog>
     </section>
     <section class="band-deep" id="contenido"><div class="section-head"><div><div class="eyebrow">Contenido con criterio editorial</div><h2>Formas breves de explicar lo que hacemos.</h2><p>Los formatos que usamos para contar ideas de IA, automatización y crecimiento sin ruido: cada pieza se planifica, se produce con ayuda de IA y la revisa una persona antes de publicarse.</p></div></div><div class="needs">
@@ -749,10 +758,16 @@ if(contactForm){
 }
   </script>
   <script>
-    const showcaseLoader=document.createElement('script');
-    showcaseLoader.src='scripts/showcase-gallery.js';
-    showcaseLoader.defer=true;
-    document.body.appendChild(showcaseLoader);
+    const socialLoader=document.createElement('script');
+    socialLoader.src='scripts/social-embeds.js';
+    socialLoader.defer=true;
+    socialLoader.onload=()=>{
+      const showcaseLoader=document.createElement('script');
+      showcaseLoader.src='scripts/showcase-gallery.js';
+      showcaseLoader.defer=true;
+      document.body.appendChild(showcaseLoader);
+    };
+    document.body.appendChild(socialLoader);
   </script>
 </body>
 </html>

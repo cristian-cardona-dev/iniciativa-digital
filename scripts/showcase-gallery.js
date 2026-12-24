@@ -99,6 +99,30 @@
     const state = item.demo ? 'Demo sintética' : item.concept ? 'Concepto' : 'Pieza aprobada';
     body.textContent = `${item.brief || 'Sin brief editorial disponible.'} Estado: ${state}. Categorías: ${categories}. Formato: ${formats}.`;
 
+    const embedHost = document.getElementById('showcase-detail-embed');
+    const fallback = document.getElementById('showcase-detail-fallback');
+    if (embedHost && fallback) {
+      if (window.IssueSocialEmbeds) {
+        window.IssueSocialEmbeds.renderEmbed(item.embed || null, embedHost, fallback);
+      } else {
+        embedHost.replaceChildren();
+        fallback.hidden = true;
+        fallback.removeAttribute('href');
+        if (typeof item.externalUrl === 'string') {
+          try {
+            const external = new URL(item.externalUrl, window.location.origin);
+            if (external.protocol === 'https:' && external.hostname !== window.location.hostname) {
+              fallback.href = external.href;
+              fallback.target = '_blank';
+              fallback.rel = 'noopener noreferrer';
+              fallback.textContent = 'Abrir contenido original';
+              fallback.hidden = false;
+            }
+          } catch {}
+        }
+      }
+    }
+
     if (typeof detail.showModal === 'function') detail.showModal();
   }
 
@@ -130,6 +154,16 @@
   const closeDetail = document.getElementById('showcase-detail-close');
   if (closeDetail) {
     closeDetail.addEventListener('click', () => {
+      const embedHost = document.getElementById('showcase-detail-embed');
+      const fallback = document.getElementById('showcase-detail-fallback');
+      const embedStatus = document.getElementById('showcase-detail-embed-status');
+      if (embedHost) embedHost.replaceChildren();
+      if (fallback) {
+        fallback.hidden = true;
+        fallback.removeAttribute('href');
+        fallback.textContent = '';
+      }
+      if (embedStatus) embedStatus.textContent = '';
       if (typeof detail.close === 'function') detail.close();
     });
   }

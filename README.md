@@ -415,6 +415,16 @@ No ejecuta feeds ni integraciones sociales externas.
 Validaciones específicas: `npm run test-gallery`, navegador real y
 `npm run check`.
 
+## Embeds sociales oficiales (Issue #61)
+
+El detalle de galería admite URLs oficiales de YouTube, Instagram, TikTok y
+LinkedIn mediante allowlist de hosts. YouTube usa el dominio no cookie; los
+embeds se crean solo al abrir el detalle y con `loading=lazy`. Se conserva un
+fallback externo con `noopener noreferrer`. No hay scraping, API privada,
+tracking previo ni tokens expuestos.
+
+Validaciones específicas: `npm run test-embeds` y `npm run check`.
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2
