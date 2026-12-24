@@ -586,6 +586,7 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
 #showcase-detail-embed{margin-top:16px;min-height:0}
 #showcase-detail-embed iframe{width:100%;min-height:320px;border:0;background:var(--surface)}
 #showcase-detail-fallback{display:inline-flex;margin-top:12px;text-decoration:none}
+.showcase-embed-status{margin:12px 0 0;color:var(--muted);font-size:var(--text-sm)}
 
 /* Respeto de preferencias del sistema */
 @media (prefers-reduced-motion:reduce){
@@ -640,6 +641,7 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
         <h3 id="showcase-detail-title"></h3>
         <p id="showcase-detail-body"></p>
         <div id="showcase-detail-embed" data-social-embed aria-live="polite"></div>
+        <p id="showcase-detail-embed-status" class="showcase-embed-status" aria-live="polite"></p>
         <a id="showcase-detail-fallback" class="showcase-open" hidden rel="noopener noreferrer">Abrir contenido original</a>
       </dialog>
     </section>

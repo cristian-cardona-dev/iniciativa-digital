@@ -32,6 +32,7 @@ if SCRIPT.exists():
         "youtube-nocookie.com",
         "instagram.com",
         "tiktok.com",
+        "player/v1",
         "linkedin.com",
         "loading = 'lazy'",
         "sandbox",
@@ -39,6 +40,9 @@ if SCRIPT.exists():
         "noopener",
         "noreferrer",
         "provider",
+        "dataset.state",
+        "onload",
+        "onerror",
     ):
         if marker not in js:
             failures.append(f"social-embeds.js falta marcador: {marker}")
@@ -48,6 +52,13 @@ if SCRIPT.exists():
     mismatch_guard = "if (providerFromUrl(url) !== provider) {\n      clearEmbed(host, fallback);"
     if mismatch_guard not in js:
         failures.append("social-embeds.js debe rechazar mismatch de proveedor sin crear fallback")
+
+    for forbidden in ("/embed/v2/", "instagram.com/p/${encodeURIComponent(match[1])}/embed/"):
+        if forbidden in js:
+            failures.append(f"social-embeds.js usa integración no oficial/no vigente: {forbidden}")
+
+    if "new URL(url, window.location.origin)" not in js:
+        failures.append("social-embeds.js debe normalizar URLs antes de validar hosts")
 
 if MANIFEST.exists():
     try:

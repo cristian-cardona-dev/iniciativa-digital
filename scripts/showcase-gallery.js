@@ -106,12 +106,19 @@
         window.IssueSocialEmbeds.renderEmbed(item.embed || null, embedHost, fallback);
       } else {
         embedHost.replaceChildren();
-        fallback.hidden = item.externalUrl ? false : true;
-        if (item.externalUrl) {
-          fallback.href = item.externalUrl;
-          fallback.target = '_blank';
-          fallback.rel = 'noopener noreferrer';
-          fallback.textContent = 'Abrir contenido original';
+        fallback.hidden = true;
+        fallback.removeAttribute('href');
+        if (typeof item.externalUrl === 'string') {
+          try {
+            const external = new URL(item.externalUrl, window.location.origin);
+            if (external.protocol === 'https:' && external.hostname !== window.location.hostname) {
+              fallback.href = external.href;
+              fallback.target = '_blank';
+              fallback.rel = 'noopener noreferrer';
+              fallback.textContent = 'Abrir contenido original';
+              fallback.hidden = false;
+            }
+          } catch {}
         }
       }
     }
@@ -149,12 +156,14 @@
     closeDetail.addEventListener('click', () => {
       const embedHost = document.getElementById('showcase-detail-embed');
       const fallback = document.getElementById('showcase-detail-fallback');
+      const embedStatus = document.getElementById('showcase-detail-embed-status');
       if (embedHost) embedHost.replaceChildren();
       if (fallback) {
         fallback.hidden = true;
         fallback.removeAttribute('href');
         fallback.textContent = '';
       }
+      if (embedStatus) embedStatus.textContent = '';
       if (typeof detail.close === 'function') detail.close();
     });
   }
