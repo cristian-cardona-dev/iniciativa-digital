@@ -1593,6 +1593,38 @@ def check_issue47_sections(failures: list[str]) -> None:
             failures.append(f"no inventar redes sociales en el footer (Issue #47): {social}")
 
 
+def check_issue48_final_audit(failures: list[str]) -> None:
+    """Aceptacion del Issue #48: pulido final del rediseño.
+
+    - Topbar que cabe en el viewport en anchos muy estrechos (<=420px):
+      el tagline del logo y el ancho del logo se reducen.
+    - Logos con dimensiones (width/height) para evitar layout shift (CLS).
+    """
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    style = re.search(r"<style>(.*?)</style>", html, re.S)
+    css = style.group(1) if style else ""
+
+    # 1. Topbar compacto en <=420px: el topbar (logo, botón de menú y
+    #    selector de tema) debe caber en el viewport sin desbordarse.
+    if "@media(max-width:420px){" not in css:
+        failures.append("falta el bloque @media(max-width:420px) para el topbar")
+    if ".brand small{display:none}" not in css:
+        failures.append("en <=420px el tagline del logo debe ocultarse (.brand small{display:none})")
+    if ".brand-mark{width:96px}" not in css:
+        failures.append("en <=420px el .brand-mark debe reducirse a 96px (.brand-mark{width:96px})")
+
+    # 2. Logos con dimensiones reales (width/height) para evitar CLS.
+    expected = (
+        '<img class="brand-mark" src="logo.svg" alt="Logotipo GEOS Digital" width="280" height="48">',
+        '<img class="logo-compact" src="logo-compact.svg" alt="" width="32" height="32">',
+    )
+    for tag in expected:
+        if tag not in html:
+            failures.append("falta la etiqueta img con dimensiones: " + tag[:70])
+
 def check_issue59_catalog(failures: list[str]) -> None:
     """Aceptacion del Issue #59: fuente de verdad editorial y manifiesto validado."""
     content = ROOT / "content"
@@ -1716,6 +1748,14 @@ def check_issue63_editorial_control(failures: list[str]) -> None:
 
     if html_path.exists():
         html = html_path.read_text(encoding="utf-8")
+        # Issue #69: doctype y aviso DEMO LOCAL
+        if not html.startswith("<!doctype html>"):
+            failures.append("Check #69: editorial-control.html no comienza con '<!doctype html>'")
+        if "DEMO LOCAL — no autoriza publicación ni cambia el sitio público" not in html:
+            failures.append("Check #69: editorial-control.html no contiene el aviso DEMO LOCAL")
+        if "Owner ficticio" in html:
+            failures.append("Check #69: editorial-control.html contiene 'Owner ficticio' (prohibido)")
+        # Existing markers
         for marker in (
             'id="editorial-control"',
             'id="editorial-items"',
@@ -1731,6 +1771,26 @@ def check_issue63_editorial_control(failures: list[str]) -> None:
 
     if js_path.exists():
         js = js_path.read_text(encoding="utf-8")
+        # Issue #69: restricciones de js
+        if "innerHTML" in js:
+            failures.append("Check #69: editorial-control.js contiene 'innerHTML' (prohibido)")
+        if "Owner ficticio" in js:
+            failures.append("Check #69: editorial-control.js contiene 'Owner ficticio' (prohibido)")
+        if "textContent" not in js and "createElement" not in js:
+            failures.append("Check #69: editorial-control.js no contiene 'textContent' ni 'createElement' (requerido)")
+        # Tokens must be present
+        for token in ("showcaseApproved", "socialApproved", "withdrawn", "hash", "catalog.manifest.json"):
+            if token not in js:
+                failures.append(f"Check #69: editorial-control.js debe contener el token '{token}'")
+        # Must not contain FNV constants
+        if "2166136261" in js:
+            failures.append("Check #69: editorial-control.js contiene la constante FNV 2166136261 (prohibida)")
+        if "16777619" in js:
+            failures.append("Check #69: editorial-control.js contiene la constante FNV 16777619 (prohibida)")
+        if ".slice(0, 32)" in js:
+            failures.append("Check #69: editorial-control.js contiene '.slice(0, 32)' (prohibido)")
+
+        # Existing markers
         for marker in (
             "catalog.manifest.json",
             "showcaseApproved",
@@ -1741,6 +1801,120 @@ def check_issue63_editorial_control(failures: list[str]) -> None:
         ):
             if marker not in js:
                 failures.append(f"editorial-control.js falta marcador: {marker}")
+
+
+def check_issue69_governance(failures: list[str]) -> None:
+    """Checks #A, #D, #E, #F de la Issue #69."""
+    # Check A: index.html must not contain 'editorial-control.html' or 'Control editorial'
+    html_idx = ROOT / "index.html"
+    if html_idx.exists():
+        html = html_idx.read_text(encoding="utf-8")
+        if "editorial-control.html" in html:
+            failures.append("Check A: index.html contiene 'editorial-control.html' (debe ausentarse)")
+        if "Control editorial" in html:
+            failures.append("Check A: index.html contiene 'Control editorial' (debe ausentarse)")
+
+    # Check D: .github/workflows/pages.yml constraints
+    pages_wf = ROOT / ".github" / "workflows" / "pages.yml"
+    if pages_wf.exists():
+        pw = pages_wf.read_text(encoding="utf-8")
+        if "python3 scripts/build_pages.py" not in pw:
+            failures.append("Check D: .github/workflows/pages.yml no contiene 'python3 scripts/build_pages.py' (build step)")
+        if "path: _site" not in pw:
+            failures.append("Check D: .github/workflows/pages.yml no contiene 'path: _site' en upload step")
+        if "path: ." in pw:
+            failures.append("Check D: .github/workflows/pages.yml contiene 'path: .' (prohibido)")
+    else:
+        failures.append("Check D: falta .github/workflows/pages.yml")
+
+    # Check E: scripts/build_pages.py ALLOWLIST
+    build_py = ROOT / "scripts" / "build_pages.py"
+    if build_py.exists():
+        bp = build_py.read_text(encoding="utf-8")
+        # Extract ALLOWLIST items from the ALLOWLIST tuple specifically
+        allowlist_match = re.search(r"ALLOWLIST\s*=\s*\((.*?)\)", bp, re.DOTALL)
+        if not allowlist_match:
+            failures.append("Check E: no se pudo encontrar ALLOWLIST en scripts/build_pages.py")
+        else:
+            allowlist_items = re.findall(r'"([^"]*)"', allowlist_match.group(1))
+            # Forbidden paths must not be in ALLOWLIST
+            forbidden_exact = {
+                "editorial-control.html",
+                "editorial-control.js",
+                "README.md",
+                "package.json",
+            }
+            for item in allowlist_items:
+                if (
+                    item in forbidden_exact
+                    or item.endswith(".md")
+                    or item.startswith("captura-")
+                    or item.startswith(("scripts/", "content/", ".github/"))
+                ):
+                    failures.append(f"Check E: path prohibido '{item}' debe estar fuera de ALLOWLIST")
+            # Check that ALLOWLIST items exist
+            for item in allowlist_items:
+                if not (ROOT / item).is_file():
+                    failures.append(f"Check E: elemento ALLOWLIST '{item}' no existe en el repositorio")
+            # Verify by running the module: output dir files must equal ALLOWLIST set exactly
+            import subprocess
+            import tempfile
+            with tempfile.TemporaryDirectory() as tmpdir:
+                result = subprocess.run(
+                    [sys.executable, str(build_py), "--root", str(ROOT), "--out", tmpdir],
+                    capture_output=True, text=True, cwd=str(ROOT),
+                )
+                if result.returncode != 0:
+                    failures.append(f"Check E: build_pages.py fallo al ejecutarse: {result.stderr}")
+                else:
+                    output_files = {p.name for p in Path(tmpdir).glob("*") if p.is_file()}
+                    if output_files != set(allowlist_items):
+                        failures.append(
+                            f"Check E: set de archivos en output ({sorted(output_files)}) "
+                            f"no coincide con ALLOWLIST ({sorted(set(allowlist_items))})"
+                        )
+    else:
+        failures.append("Check E: falta scripts/build_pages.py")
+
+    # Check F: Catalog negative invariant
+    manifest_path = ROOT / "content" / "catalog.manifest.json"
+    if not manifest_path.exists():
+        failures.append("Check F: falta content/catalog.manifest.json")
+    else:
+        import copy
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        items = manifest.get("items", [])
+
+        def published_needs_effective_approval(item: dict) -> bool:
+            """True si el item está publicado pero no cumple el invariant:
+            state == 'approved' y al menos una de showcaseApproved/socialApproved."""
+            if item.get("published") is not True:
+                return False
+            if item.get("state") != "approved":
+                return True
+            if not item.get("showcaseApproved", False) and not item.get("socialApproved", False):
+                return True
+            return False
+
+        # La manifest real debe cumplir el invariant
+        for item in items:
+            if published_needs_effective_approval(item):
+                failures.append(
+                    f"Check F: item '{item.get('id', '?')}' publicada=True pero sin aprobaciones efectivas"
+                )
+
+        # Prueba negativa: deep-copy, fijar published=True sin aprobaciones
+        mutated = copy.deepcopy(manifest)
+        target = None
+        for item in mutated["items"]:
+            if not item.get("published"):
+                item["published"] = True
+                target = item
+                break
+        if target is None:
+            failures.append("Check F: no se pudo crear una mutación de prueba")
+        elif not published_needs_effective_approval(target):
+            failures.append("Check F: la función no detecta la mutación (published=True sin aprobaciones efectivas)")
 
 
 def main() -> int:
@@ -1772,8 +1946,10 @@ def main() -> int:
     check_issue45_card_system(failures)
     check_issue46_portfolio(failures)
     check_issue47_sections(failures)
+    check_issue48_final_audit(failures)
     check_issue59_catalog(failures)
     check_issue63_editorial_control(failures)
+    check_issue69_governance(failures)
     check_pages_publication(failures)
     if failures:
         for f in failures:

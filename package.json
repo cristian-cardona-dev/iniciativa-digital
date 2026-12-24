@@ -8,6 +8,7 @@
     "test-editorial": "python scripts/test_issue63_editorial_control.py",
     "test-demo-library": "python scripts/test_issue62_demo_library.py",
     "build-demo-library": "python scripts/build_demo_library.py --out _demo_library",
-    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/test_issue62_demo_library.py && python scripts/test_issue63_editorial_control.py && python scripts/verify_web.py"
+    "test-issue69": "python scripts/test_issue69_governance.py",
+    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/test_issue62_demo_library.py && python scripts/test_issue63_editorial_control.py && python scripts/verify_web.py && python scripts/test_issue69_governance.py"
   }
 }
