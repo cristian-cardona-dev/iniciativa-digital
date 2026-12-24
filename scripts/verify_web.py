@@ -1593,6 +1593,38 @@ def check_issue47_sections(failures: list[str]) -> None:
             failures.append(f"no inventar redes sociales en el footer (Issue #47): {social}")
 
 
+def check_issue48_final_audit(failures: list[str]) -> None:
+    """Aceptacion del Issue #48: pulido final del rediseño.
+
+    - Topbar que cabe en el viewport en anchos muy estrechos (<=420px):
+      el tagline del logo y el ancho del logo se reducen.
+    - Logos con dimensiones (width/height) para evitar layout shift (CLS).
+    """
+    if not INDEX.exists():
+        failures.append("falta index.html")
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    style = re.search(r"<style>(.*?)</style>", html, re.S)
+    css = style.group(1) if style else ""
+
+    # 1. Topbar compacto en <=420px: el topbar (logo, botón de menú y
+    #    selector de tema) debe caber en el viewport sin desbordarse.
+    if "@media(max-width:420px){" not in css:
+        failures.append("falta el bloque @media(max-width:420px) para el topbar")
+    if ".brand small{display:none}" not in css:
+        failures.append("en <=420px el tagline del logo debe ocultarse (.brand small{display:none})")
+    if ".brand-mark{width:96px}" not in css:
+        failures.append("en <=420px el .brand-mark debe reducirse a 96px (.brand-mark{width:96px})")
+
+    # 2. Logos con dimensiones reales (width/height) para evitar CLS.
+    expected = (
+        '<img class="brand-mark" src="logo.svg" alt="Logotipo GEOS Digital" width="280" height="48">',
+        '<img class="logo-compact" src="logo-compact.svg" alt="" width="32" height="32">',
+    )
+    for tag in expected:
+        if tag not in html:
+            failures.append("falta la etiqueta img con dimensiones: " + tag[:70])
+
 def check_issue59_catalog(failures: list[str]) -> None:
     """Aceptacion del Issue #59: fuente de verdad editorial y manifiesto validado."""
     content = ROOT / "content"
@@ -1914,6 +1946,7 @@ def main() -> int:
     check_issue45_card_system(failures)
     check_issue46_portfolio(failures)
     check_issue47_sections(failures)
+    check_issue48_final_audit(failures)
     check_issue59_catalog(failures)
     check_issue63_editorial_control(failures)
     check_issue69_governance(failures)
