@@ -92,6 +92,19 @@ if BUILDER.exists():
             if "PREVIEW LOCAL — NO PUBLICADO" not in built_html:
                 failures.append("preview local no declara estado no publicado")
 
+            for marker in (
+                'id="demo-search"',
+                'data-category-filter',
+                'data-format-filter',
+                'id="demo-empty"',
+                'id="demo-detail"',
+                'data-demo-open',
+                'showModal',
+                'aria-live="polite"',
+            ):
+                if marker not in built_html:
+                    failures.append(f"preview local falta interacción accesible: {marker}")
+
         if MANIFEST.exists():
             try:
                 catalog = json.loads(MANIFEST.read_text(encoding="utf-8"))
