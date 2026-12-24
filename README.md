@@ -361,6 +361,16 @@ Ese directorio no se publica y no se enlaza desde `index.html` hasta aprobación
 específica. `npm run test-demo-library` verifica categorías, formatos,
 trazabilidad, costes y assets.
 
+## Galería multimedia (Issue #60)
+
+La sección `#showcase-gallery` carga únicamente piezas con
+`showcaseApproved=true`. Presenta filtros por categoría/formato, detalle
+accesible en `<dialog>`, estados vacío/error y carga diferida de imágenes.
+No ejecuta feeds ni integraciones sociales externas.
+
+Validaciones específicas: `npm run test-gallery`, navegador real y
+`npm run check`.
+
 # Trigger CI for PR #17 merge
 # CI trigger
 # CI trigger v2

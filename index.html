@@ -31,6 +31,7 @@
 :root{
   /* Paleta de referencia */
   --bg:#0B0B1A;
+  --backdrop:rgba(11,11,26,.82);
   --surface:#1F1F2E;
   --ink:#F5F7FF;
   --muted:#B3BDD2;
@@ -557,6 +558,28 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
   .nav a.nav-cta{justify-content:center;margin-top:var(--space-1);background:var(--cta);color:var(--on-accent)}
 }
 
+/* Galería multimedia aprobada (Issue #60) */
+.showcase-gallery{background:var(--bg)}
+.showcase-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.showcase-filters button{min-height:44px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer}
+.showcase-filters button[aria-pressed="true"]{background:var(--violet);color:var(--ink);border-color:var(--violet)}
+.showcase-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.showcase-card{grid-column:span 4;background:var(--surface);border:var(--border);border-radius:var(--card-radius);overflow:hidden;box-shadow:var(--shadow-1)}
+.showcase-card:nth-child(3n+2){transform:translateY(24px)}
+.showcase-card-media{width:100%;aspect-ratio:var(--media-ratio);object-fit:cover;display:block;background:var(--bg)}
+.showcase-card-copy{padding:18px;display:flex;flex-direction:column;gap:10px}
+.showcase-card-copy h3{margin:0}
+.showcase-card-copy p{margin:0;color:var(--muted)}
+.showcase-state{color:var(--violet);font-size:var(--text-sm);font-weight:700}
+.showcase-open{align-self:flex-start;border:0;background:var(--cta);color:var(--on-accent);padding:10px 14px;cursor:pointer;border-radius:999px}
+.showcase-empty,.showcase-error{padding:18px;background:var(--surface);border:var(--border);border-radius:var(--card-radius)}
+.showcase-detail-media{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--bg)}
+.showcase-detail-close{float:right;margin:8px;border:0;background:var(--surface);color:var(--ink);padding:8px 10px;cursor:pointer}
+#showcase-detail{width:min(760px,calc(100% - 32px));border:var(--border);background:var(--surface);color:var(--ink);padding:18px;border-radius:var(--card-radius);box-shadow:var(--shadow-2)}
+#showcase-detail::backdrop{background:var(--backdrop)}
+@media(max-width:900px){.showcase-card{grid-column:span 6}.showcase-card:nth-child(3n+2){transform:none}}
+@media(max-width:560px){.showcase-grid{grid-template-columns:1fr}.showcase-card{grid-column:1/-1}.showcase-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* Respeto de preferencias del sistema */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -584,6 +607,26 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
 <article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="desktop-screenshot.webp" alt="Vista de la web de Marea Bistro: una demostración de un bistró mediterráneo ficticio con su página principal." width="1440" height="900" loading="lazy" decoding="async"></div><div class="project-copy"><span class="badge">Demo</span><h3>Marea Bistro</h3><p>Una web de demostración para un bistró ficticio. No es un cliente real ni un trabajo entregado: sirve para mostrar cómo podría verse una presencia web completa.</p><a class="project-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero" target="_blank" rel="noopener" aria-label="Visitar demo de Marea Bistro (sitio ficticio, se abre en una pestaña nueva)">Visitar demo ↗</a></div></article>
 <article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="assistant-concept.svg" alt="Mockup conceptual de un asistente: clasificar una solicitud, preparar una respuesta como borrador y la revisión humana antes del envío. CONCEPTO / PROTOTIPO NO PRODUCTIVO." width="800" height="460" loading="lazy" decoding="async"></div><div class="project-copy"><span class="badge">Concepto</span><h3>Asistente para tareas repetitivas</h3><p>Concepto en desarrollo dentro de la iniciativa: clasificar solicitudes y preparar respuestas con revisión humana. El mockup local muestra el paso de revisión humana antes del envío; no es un servicio desplegado ni un trabajo de cliente. Etiqueta: CONCEPTO / PROTOTIPO NO PRODUCTIVO.</p><a class="project-link" href="#sumate" aria-label="Explorar colaboración para el concepto de asistente">Explorar colaboración ↗</a></div></article>
 </div></section>
+    <section id="showcase-gallery" class="showcase-gallery band-deep">
+      <div class="section-head"><div><div class="eyebrow">Galería aprobada</div><h2>Piezas que pueden verse y comprenderse.</h2><p>La galería muestra únicamente piezas con aprobación de showcase. Las demás quedan fuera hasta una decisión editorial explícita.</p></div></div>
+      <div id="showcase-filters" class="showcase-filters" role="toolbar" aria-label="Filtros de la galería">
+        <button type="button" data-showcase-filter="all" aria-pressed="true">Todas</button>
+        <button type="button" data-showcase-filter="realismo">Realismo</button>
+        <button type="button" data-showcase-filter="storytelling">Storytelling</button>
+        <button type="button" data-showcase-filter="producto">Producto</button>
+        <button type="button" data-showcase-filter="educacion">Educación</button>
+        <button type="button" data-showcase-filter="post">Post</button>
+      </div>
+      <div id="showcase-grid" class="showcase-grid" aria-live="polite"></div>
+      <p id="showcase-empty" class="showcase-state" hidden>No hay piezas aprobadas para la vista seleccionada.</p>
+      <p id="showcase-error" class="showcase-state" hidden>No se pudo cargar la biblioteca. Puedes continuar leyendo el resto de la página.</p>
+      <dialog id="showcase-detail" aria-labelledby="showcase-detail-title">
+        <button id="showcase-detail-close" type="button" class="showcase-detail-close" aria-label="Cerrar detalle">Cerrar ×</button>
+        <img id="showcase-detail-media" class="showcase-detail-media" alt="" loading="lazy">
+        <h3 id="showcase-detail-title"></h3>
+        <p id="showcase-detail-body"></p>
+      </dialog>
+    </section>
     <section class="band-deep" id="contenido"><div class="section-head"><div><div class="eyebrow">Contenido con criterio editorial</div><h2>Formas breves de explicar lo que hacemos.</h2><p>Los formatos que usamos para contar ideas de IA, automatización y crecimiento sin ruido: cada pieza se planifica, se produce con ayuda de IA y la revisa una persona antes de publicarse.</p></div></div><div class="needs">
 <article class="need card"><span class="badge">01 / Reels</span><h3>Vídeos cortos educativos</h3><p>Qué es: una pieza vertical breve que explica una idea en menos de un minuto. Para qué: acercar un tema sin exigir una lectura larga.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un vídeo ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-1-toggle" aria-expanded="false" aria-controls="formato-1-detalles" aria-label="Ver más detalles del formato 01 / Reels">Ver más</button><div class="card-details" id="formato-1-detalles" hidden><p><i>«Tres frases para explicar qué hace la automatización en una pyme, sin humo.»</i></p><div class="sample"><img src="reel-sample.svg" alt="Muestra ilustrativa de un Reel: una pieza vertical con tres frases que explican qué hace la automatización en una pyme, sin humo." width="720" height="1280" loading="lazy"></div></div></article>
 <article class="need card"><span class="badge">02 / Carruseles</span><h3>Carruseles paso a paso</h3><p>Qué es: una secuencia de imágenes que desarrolla una idea en orden. Para qué: guardar y compartir explicaciones secuenciales, como un mini-tutorial.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un carrusel ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-2-toggle" aria-expanded="false" aria-controls="formato-2-detalles" aria-label="Ver más detalles del formato 02 / Carruseles">Ver más</button><div class="card-details" id="formato-2-detalles" hidden><p><i>«1/5 El problema · 2/5 La idea · 3/5 El prototipo · 4/5 Lo que aprendimos · 5/5 Siguiente paso»</i></p><div class="sample"><img src="carousel-sample.svg" alt="Muestra ilustrativa de un carrusel breve: cinco pasos que desarrollan el problema, la idea, el prototipo y lo que se aprende." width="1080" height="540" loading="lazy"></div></div></article>
@@ -689,6 +732,12 @@ if(contactForm){
   });
   editBtn.addEventListener('click',()=>{success.hidden=true;status.hidden=true;fields[0].el.focus();});
 }
+  </script>
+  <script>
+    const showcaseLoader=document.createElement('script');
+    showcaseLoader.src='scripts/showcase-gallery.js';
+    showcaseLoader.defer=true;
+    document.body.appendChild(showcaseLoader);
   </script>
 </body>
 </html>

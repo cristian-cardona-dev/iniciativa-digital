@@ -1,0 +1,129 @@
+(() => {
+  'use strict';
+
+  const grid = document.getElementById('showcase-grid');
+  const filters = document.getElementById('showcase-filters');
+  const empty = document.getElementById('showcase-empty');
+  const error = document.getElementById('showcase-error');
+  const detail = document.getElementById('showcase-detail');
+
+  if (!grid || !filters || !empty || !error || !detail) return;
+
+  let approvedItems = [];
+
+  function escapeText(value) {
+    const node = document.createElement('span');
+    node.textContent = String(value ?? '');
+    return node.innerHTML;
+  }
+
+  function getAsset(item, assets) {
+    const assetId = Array.isArray(item.assets) ? item.assets[0] : null;
+    return assetId ? assets.find((asset) => asset.id === assetId) : null;
+  }
+
+  function renderCard(item, asset) {
+    const card = document.createElement('article');
+    card.className = 'showcase-card';
+    card.dataset.category = (item.categories || []).join(' ');
+    card.dataset.format = (item.formats || []).join(' ');
+
+    const media = document.createElement('img');
+    media.className = 'showcase-card-media';
+    media.loading = 'lazy';
+    media.decoding = 'async';
+    media.src = asset?.path || 'logo.svg';
+    media.alt = asset?.accessibility?.alt || `${item.title || 'Pieza'} — demo sintética`;
+
+    const copy = document.createElement('div');
+    copy.className = 'showcase-card-copy';
+
+    const state = document.createElement('span');
+    state.className = 'showcase-state';
+    state.textContent = item.demo ? 'Demo sintética' : item.concept ? 'Concepto' : 'Pieza aprobada';
+
+    const title = document.createElement('h3');
+    title.textContent = item.title || 'Pieza sin título';
+
+    const brief = document.createElement('p');
+    brief.textContent = item.brief || 'Sin brief editorial disponible.';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'showcase-open';
+    button.textContent = 'Abrir detalle';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => openDetail(item, asset));
+
+    copy.append(state, title, brief, button);
+    card.append(media, copy);
+    return card;
+  }
+
+  function openDetail(item, asset) {
+    const title = document.getElementById('showcase-detail-title');
+    const media = document.getElementById('showcase-detail-media');
+    const body = document.getElementById('showcase-detail-body');
+    if (!title || !media || !body) return;
+
+    title.textContent = item.title || 'Pieza aprobada';
+    media.src = asset?.path || 'logo.svg';
+    media.alt = asset?.accessibility?.alt || `${item.title || 'Pieza'} — demo sintética`;
+
+    const categories = (item.categories || []).join(', ') || 'Sin categoría';
+    const formats = (item.formats || []).join(', ') || 'Sin formato';
+    body.textContent = `${item.brief || 'Sin brief editorial disponible.'} Categorías: ${categories}. Formato: ${formats}.`;
+
+    if (typeof detail.showModal === 'function') detail.showModal();
+  }
+
+  function applyFilter(filter) {
+    let visible = 0;
+    grid.querySelectorAll('.showcase-card').forEach((card) => {
+      const matches = filter === 'all'
+        || card.dataset.category.split(' ').includes(filter)
+        || card.dataset.format.split(' ').includes(filter);
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    empty.hidden = visible !== 0;
+  }
+
+  filters.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-showcase-filter]');
+    if (!button) return;
+    filters.querySelectorAll('[data-showcase-filter]').forEach((candidate) => {
+      candidate.setAttribute('aria-pressed', String(candidate === button));
+    });
+    applyFilter(button.dataset.showcaseFilter || 'all');
+  });
+
+  const closeDetail = document.getElementById('showcase-detail-close');
+  if (closeDetail) {
+    closeDetail.addEventListener('click', () => {
+      if (typeof detail.close === 'function') detail.close();
+    });
+  }
+
+  fetch('./content/catalog.manifest.json', { cache: 'no-store' })
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then((catalog) => {
+      const assets = Array.isArray(catalog.assets) ? catalog.assets : [];
+      approvedItems = (Array.isArray(catalog.items) ? catalog.items : [])
+        .filter((item) => item && item.showcaseApproved === true);
+
+      grid.replaceChildren();
+      approvedItems.forEach((item) => grid.append(renderCard(item, getAsset(item, assets))));
+      applyFilter('all');
+      error.hidden = true;
+      empty.hidden = approvedItems.length !== 0;
+    })
+    .catch(() => {
+      grid.replaceChildren();
+      empty.hidden = true;
+      error.hidden = false;
+    });
+})();
