@@ -572,7 +572,9 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
 .showcase-card-copy p{margin:0;color:var(--muted)}
 .showcase-state{color:var(--violet);font-size:var(--text-sm);font-weight:700}
 .showcase-open{align-self:flex-start;border:0;background:var(--cta);color:var(--on-accent);padding:10px 14px;cursor:pointer;border-radius:999px}
-.showcase-empty,.showcase-error{padding:18px;background:var(--surface);border:var(--border);border-radius:var(--card-radius)}
+.showcase-loading,.showcase-empty,.showcase-error{padding:18px;background:var(--surface);border:var(--border);border-radius:var(--card-radius)}
+.showcase-loading{color:var(--muted)}
+.showcase-result-count{margin:0 0 12px;color:var(--muted)}
 .showcase-detail-media{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--bg)}
 .showcase-detail-close{float:right;margin:8px;border:0;background:var(--surface);color:var(--ink);padding:8px 10px;cursor:pointer}
 #showcase-detail{width:min(760px,calc(100% - 32px));border:var(--border);background:var(--surface);color:var(--ink);padding:18px;border-radius:var(--card-radius);box-shadow:var(--shadow-2)}
@@ -621,8 +623,15 @@ section{padding:var(--section-pad) 0;border-top:var(--border)}
         <button type="button" data-showcase-filter="producto">Producto</button>
         <button type="button" data-showcase-filter="educacion">Educación</button>
         <button type="button" data-showcase-filter="post">Post</button>
+        <button type="button" data-showcase-filter="UGC">UGC</button>
+        <button type="button" data-showcase-filter="influencer">Influencer</button>
+        <button type="button" data-showcase-filter="3d">3D</button>
+        <button type="button" data-showcase-filter="animacion">Animación</button>
+        <button type="button" data-showcase-filter="motion-graphics">Motion graphics</button>
       </div>
-      <div id="showcase-grid" class="showcase-grid" aria-live="polite"></div>
+      <p id="showcase-loading" class="showcase-loading" role="status">Cargando piezas aprobadas…</p>
+      <p id="showcase-result-count" class="showcase-result-count" aria-live="polite"></p>
+      <div id="showcase-grid" class="showcase-grid" aria-live="polite" aria-busy="true"></div>
       <p id="showcase-empty" class="showcase-state" hidden>No hay piezas aprobadas para la vista seleccionada.</p>
       <p id="showcase-error" class="showcase-state" hidden>No se pudo cargar la biblioteca. Puedes continuar leyendo el resto de la página.</p>
       <dialog id="showcase-detail" aria-labelledby="showcase-detail-title">
