@@ -3,23 +3,36 @@
 
   const grid = document.getElementById('showcase-grid');
   const filters = document.getElementById('showcase-filters');
+  const loading = document.getElementById('showcase-loading');
+  const count = document.getElementById('showcase-result-count');
   const empty = document.getElementById('showcase-empty');
   const error = document.getElementById('showcase-error');
   const detail = document.getElementById('showcase-detail');
 
-  if (!grid || !filters || !empty || !error || !detail) return;
+  if (!grid || !filters || !loading || !count || !empty || !error || !detail) return;
 
   let approvedItems = [];
-
-  function escapeText(value) {
-    const node = document.createElement('span');
-    node.textContent = String(value ?? '');
-    return node.innerHTML;
-  }
+  let lastOpener = null;
 
   function getAsset(item, assets) {
     const assetId = Array.isArray(item.assets) ? item.assets[0] : null;
     return assetId ? assets.find((asset) => asset.id === assetId) : null;
+  }
+
+  function formatRatio(formats) {
+    const format = Array.isArray(formats) ? formats[0] : '';
+    if (format === 'short' || format === 'story') return '9 / 16';
+    if (format === 'carousel') return '16 / 9';
+    if (format === 'post' || format === 'static-image') return '1 / 1';
+    if (format === '3d-scene') return '16 / 10';
+    return '16 / 9';
+  }
+
+  function assetFallback(media, label) {
+    media.addEventListener('error', () => {
+      media.src = 'logo.svg';
+      media.alt = `Vista no disponible — asset local no encontrado: ${label}`;
+    });
   }
 
   function renderCard(item, asset) {
@@ -34,6 +47,8 @@
     media.decoding = 'async';
     media.src = asset?.path || 'logo.svg';
     media.alt = asset?.accessibility?.alt || `${item.title || 'Pieza'} — demo sintética`;
+    media.style.aspectRatio = formatRatio(item.formats);
+    assetFallback(media, item.title || 'Pieza aprobada');
 
     const copy = document.createElement('div');
     copy.className = 'showcase-card-copy';
@@ -41,6 +56,10 @@
     const state = document.createElement('span');
     state.className = 'showcase-state';
     state.textContent = item.demo ? 'Demo sintética' : item.concept ? 'Concepto' : 'Pieza aprobada';
+
+    const format = document.createElement('span');
+    format.className = 'showcase-state';
+    format.textContent = (item.formats || []).join(' · ') || 'Formato no definido';
 
     const title = document.createElement('h3');
     title.textContent = item.title || 'Pieza sin título';
@@ -53,9 +72,12 @@
     button.className = 'showcase-open';
     button.textContent = 'Abrir detalle';
     button.setAttribute('aria-haspopup', 'dialog');
-    button.addEventListener('click', () => openDetail(item, asset));
+    button.addEventListener('click', (event) => {
+      lastOpener = event.currentTarget;
+      openDetail(item, asset);
+    });
 
-    copy.append(state, title, brief, button);
+    copy.append(state, format, title, brief, button);
     card.append(media, copy);
     return card;
   }
@@ -69,10 +91,13 @@
     title.textContent = item.title || 'Pieza aprobada';
     media.src = asset?.path || 'logo.svg';
     media.alt = asset?.accessibility?.alt || `${item.title || 'Pieza'} — demo sintética`;
+    media.style.aspectRatio = formatRatio(item.formats);
+    assetFallback(media, item.title || 'Pieza aprobada');
 
     const categories = (item.categories || []).join(', ') || 'Sin categoría';
     const formats = (item.formats || []).join(', ') || 'Sin formato';
-    body.textContent = `${item.brief || 'Sin brief editorial disponible.'} Categorías: ${categories}. Formato: ${formats}.`;
+    const state = item.demo ? 'Demo sintética' : item.concept ? 'Concepto' : 'Pieza aprobada';
+    body.textContent = `${item.brief || 'Sin brief editorial disponible.'} Estado: ${state}. Categorías: ${categories}. Formato: ${formats}.`;
 
     if (typeof detail.showModal === 'function') detail.showModal();
   }
@@ -86,6 +111,10 @@
       card.hidden = !matches;
       if (matches) visible += 1;
     });
+
+    count.textContent = visible === 1
+      ? '1 pieza aprobada visible'
+      : `${visible} piezas aprobadas visibles`;
     empty.hidden = visible !== 0;
   }
 
@@ -105,6 +134,16 @@
     });
   }
 
+  detail.addEventListener('close', () => {
+    if (lastOpener && typeof lastOpener.focus === 'function') lastOpener.focus();
+  });
+
+  loading.hidden = false;
+  count.textContent = '';
+  empty.hidden = true;
+  error.hidden = true;
+  grid.setAttribute('aria-busy', 'true');
+
   fetch('./content/catalog.manifest.json', { cache: 'no-store' })
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -117,12 +156,16 @@
 
       grid.replaceChildren();
       approvedItems.forEach((item) => grid.append(renderCard(item, getAsset(item, assets))));
+      loading.hidden = true;
+      grid.setAttribute('aria-busy', 'false');
       applyFilter('all');
       error.hidden = true;
-      empty.hidden = approvedItems.length !== 0;
     })
     .catch(() => {
       grid.replaceChildren();
+      loading.hidden = true;
+      grid.setAttribute('aria-busy', 'false');
+      count.textContent = '';
       empty.hidden = true;
       error.hidden = false;
     });

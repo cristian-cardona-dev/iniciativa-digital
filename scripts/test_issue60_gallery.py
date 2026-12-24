@@ -25,6 +25,8 @@ if INDEX.exists():
         'id="showcase-gallery"',
         'id="showcase-filters"',
         'id="showcase-grid"',
+        'id="showcase-loading"',
+        'id="showcase-result-count"',
         'id="showcase-detail"',
         'aria-live="polite"',
         'data-showcase-filter',
@@ -36,7 +38,18 @@ if INDEX.exists():
 
 if SCRIPT.exists():
     js = SCRIPT.read_text(encoding="utf-8")
-    for marker in ("showcaseApproved", "showcase-grid", "showcase-detail", "showcase-empty", "showcase-error"):
+    for marker in (
+        "showcaseApproved",
+        "showcase-grid",
+        "showcase-detail",
+        "showcase-empty",
+        "showcase-error",
+        "showcase-loading",
+        "showcase-result-count",
+        "showModal",
+        "media.addEventListener('error'",
+        "detail.addEventListener('close'",
+    ):
         if marker not in js:
             failures.append(f"showcase-gallery.js falta marcador: {marker}")
 
