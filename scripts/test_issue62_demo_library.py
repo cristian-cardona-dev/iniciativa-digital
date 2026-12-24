@@ -98,9 +98,12 @@ if BUILDER.exists():
                 'data-format-filter',
                 'id="demo-empty"',
                 'id="demo-detail"',
+                'id="demo-detail-prompt"',
+                'id="demo-detail-trace"',
                 'data-demo-open',
                 'showModal',
                 'aria-live="polite"',
+                'rel="icon"',
             ):
                 if marker not in built_html:
                     failures.append(f"preview local falta interacción accesible: {marker}")
