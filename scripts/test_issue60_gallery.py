@@ -28,6 +28,8 @@ if INDEX.exists():
         'id="showcase-loading"',
         'id="showcase-result-count"',
         'id="showcase-detail"',
+        'id="showcase-detail-media"',
+        'src="logo.svg"',
         'aria-live="polite"',
         'data-showcase-filter',
     ):
