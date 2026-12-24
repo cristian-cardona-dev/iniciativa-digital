@@ -21,6 +21,8 @@ if INDEX.exists():
     for marker in (
         'id="showcase-detail-embed"',
         'id="showcase-detail-fallback"',
+        'id="showcase-detail-media"',
+        'src="logo.svg"',
         'data-social-embed',
     ):
         if marker not in html:
