@@ -1,0 +1,18 @@
+# GEOS Digital
+
+> GEOS Digital es una agencia de gestión de contenido e IA y automatización en Torrevieja y online. Crea vídeos y reels, imágenes y carruseles, webs y automatizaciones para negocios locales, con revisión del cliente antes de publicar.
+
+## Servicios
+- Vídeo: reels y vídeos cortos para redes sociales. Ejemplo: https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/
+- Imágenes: posts y carruseles listos para publicar.
+- Automatizaciones: respuestas y procesos repetitivos con borrador pendiente de aprobación del cliente.
+- Web: webs claras para captar clientes. Demo ficticia de ejemplo: Marea Bistro, https://cristian-cardona-dev.github.io/marea-bistro-demo/ (no es un cliente real).
+
+## Proceso
+Idea, producción, revisión del cliente y publicación.
+
+## Contacto y redes
+- Web: https://cristian-cardona-dev.github.io/iniciativa-digital/
+- Instagram: https://www.instagram.com/geos.digital/
+- TikTok: https://www.tiktok.com/@geosdigital
+- Facebook: https://www.facebook.com/1458244724041417

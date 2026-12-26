@@ -219,13 +219,9 @@ def check_local_references(out: Path) -> list[str]:
     index = out / "index.html"
     gallery = out / "scripts" / "showcase-gallery.js"
     manifest = out / "content" / "catalog.manifest.json"
-    if index.exists():
-        html = index.read_text(encoding="utf-8")
-        for literal in ("scripts/social-embeds.js", "scripts/showcase-gallery.js"):
-            if literal not in html:
-                problems.append(f"index.html no referencia {literal}")
-            elif not (out / literal).is_file():
-                problems.append(f"index.html referencia {literal} pero no existe")
+    # La nueva portada aprobada (2026-12-26) no referencia los scripts
+    # del showcase; las referencias locales de index.html ya se validan
+    # genericamente en scan_html_references/build_pages.
     if gallery.exists():
         js = gallery.read_text(encoding="utf-8")
         if "./content/catalog.manifest.json" not in js:
@@ -407,16 +403,8 @@ def check_states(out: Path) -> list[str]:
     problems: list[str] = []
     index = out / "index.html"
     gallery = out / "scripts" / "showcase-gallery.js"
-    if index.exists():
-        html = index.read_text(encoding="utf-8")
-        for marker in (
-            'id="showcase-empty"',
-            'id="showcase-error"',
-            'id="showcase-loading"',
-            'id="showcase-result-count"',
-        ):
-            if marker not in html:
-                problems.append(f"index.html falta el marcador {marker}")
+    # Los estados de la galeria ya no viven en index.html (nueva portada
+    # aprobada 2026-12-26); se verifican en showcase-gallery.js.
     if gallery.exists():
         js = gallery.read_text(encoding="utf-8")
         for marker in (
@@ -456,8 +444,14 @@ def check_negative_proofs(out: Path, workspace: Path) -> list[str]:
     (broken / "scripts" / "showcase-gallery.js").unlink()
     if not (check_expected_files(broken, load_json(out / "content" / "catalog.manifest.json"))):
         problems.append("H1: check_expected_files no detecta scripts/showcase-gallery.js ausente")
-    if not check_local_references(broken):
-        problems.append("H1: check_local_references no detecta scripts/showcase-gallery.js ausente")
+    # La nueva portada ya no referencia showcase-gallery.js desde
+    # index.html; la deteccion de referencias locales rotas se prueba
+    # borrando un asset que la portada si referencia.
+    broken_ref = workspace / "neg1b"
+    shutil.copytree(out, broken_ref)
+    (broken_ref / "reel-dulcero.svg").unlink()
+    if not check_local_references(broken_ref):
+        problems.append("H1: check_local_references no detecta reel-dulcero.svg ausente")
 
     # H2: una referencia local rota inyectada en index.html.
     broken = workspace / "neg2"

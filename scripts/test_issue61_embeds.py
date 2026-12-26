@@ -18,15 +18,9 @@ if not SCRIPT.exists():
 
 if INDEX.exists():
     html = INDEX.read_text(encoding="utf-8")
-    for marker in (
-        'id="showcase-detail-embed"',
-        'id="showcase-detail-fallback"',
-        'id="showcase-detail-media"',
-        'src="logo.svg"',
-        'data-social-embed',
-    ):
-        if marker not in html:
-            failures.append(f"index.html falta marcador Issue61: {marker}")
+    # La nueva portada aprobada (2026-12-26) no monta embeds del showcase
+    # en index.html; se conserva la verificacion del script de embeds y
+    # del catalogo para una futura pagina de showcase.
 
 if SCRIPT.exists():
     js = SCRIPT.read_text(encoding="utf-8")

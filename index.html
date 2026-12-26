@@ -1,773 +1,1030 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Geos Digital: servicios de IA, automatización y contenido, proyectos y contacto. Iniciativa abierta para resolver necesidades reales en comunidad.">
-  <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://cristian-cardona-dev.github.io/iniciativa-digital/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0B0B1A">
-  <meta property="og:title" content="Geos Digital — Soluciones en comunidad">
-  <meta property="og:description" content="Sistemas, sitios web e IA para necesidades reales, con revisión humana.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://cristian-cardona-dev.github.io/iniciativa-digital/og-image.svg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Geos Digital — Soluciones en comunidad: logotipo GEOS Digital y la propuesta de valor de la web.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://cristian-cardona-dev.github.io/iniciativa-digital/og-image.svg">
-  <meta name="robots" content="index,follow">
-  <title>Geos Digital — Soluciones en comunidad</title>
-  <style>
-/* ==========================================================================
-   GEOS Digital — design tokens, typography and reusable components
-   Single source of truth for the visual foundation (Issue #7, Epic #6).
-   Paleta, tipografia, espaciado, radios, layout, bordes, sombras,
-   gradientes y estilos de foco se definen como custom properties.
-   ========================================================================== */
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="favicon.svg" />
+    <title>GEOS Digital · Agencia de gestión de contenido, IA y automatización en Torrevieja y online</title>
+    <meta name="description" content="GEOS Digital es una agencia de gestión de contenido e IA y automatización en Torrevieja y online: vídeos y reels, imágenes y carruseles, webs y automatizaciones para negocios locales, con revisión del cliente antes de publicar." />
+    <meta name="author" content="GEOS Digital" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://cristian-cardona-dev.github.io/iniciativa-digital/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GEOS Digital" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="GEOS Digital · Agencia de gestión de contenido, IA y automatización" />
+    <meta property="og:description" content="Vídeos, imágenes, webs y automatizaciones para negocios de Torrevieja y online. Gestionamos tu contenido de principio a fin, con tu revisión antes de publicar." />
+    <meta property="og:url" content="https://cristian-cardona-dev.github.io/iniciativa-digital/" />
+    <meta property="og:image" content="https://cristian-cardona-dev.github.io/iniciativa-digital/reel-dulcero.svg" />
+    <meta property="og:image:alt" content="Escena del reel del dulcero de GEOS Digital: un joven entra en una pastelería y el dulcero mayor le atiende tras el mostrador" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GEOS Digital · Agencia de gestión de contenido, IA y automatización" />
+    <meta name="twitter:description" content="Vídeos, imágenes, webs y automatizaciones para negocios de Torrevieja y online, con revisión del cliente antes de publicar." />
+    <meta name="twitter:image" content="https://cristian-cardona-dev.github.io/iniciativa-digital/reel-dulcero.svg" />
+    <meta name="twitter:image:alt" content="Escena del reel del dulcero de GEOS Digital en Instagram" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital",
+          "name": "GEOS Digital",
+          "alternateName": "GEOS Digital · IA y automatización",
+          "description": "GEOS Digital es una agencia de gestión de contenido e IA y automatización que trabaja en Torrevieja y online. Crea vídeos y reels, imágenes y carruseles, webs y automatizaciones para negocios locales, gestionando el contenido de principio a fin: idea, producción, revisión del cliente y publicación.",
+          "url": "https://cristian-cardona-dev.github.io/iniciativa-digital/",
+          "areaServed": [
+            { "@type": "City", "name": "Torrevieja" },
+            { "@type": "AdministrativeArea", "name": "Online" }
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Torrevieja",
+            "addressRegion": "Alicante",
+            "addressCountry": "ES"
+          },
+          "knowsAbout": ["Gestión de contenido", "Vídeos y reels para redes sociales", "Imágenes y carruseles", "Diseño web para negocios locales", "Automatizaciones con IA", "Respuestas automáticas a mensajes"],
+          "sameAs": [
+            "https://www.instagram.com/geos.digital/",
+            "https://www.tiktok.com/@geosdigital",
+            "https://www.facebook.com/1458244724041417"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Servicios de GEOS Digital",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Vídeo y reels",
+                  "description": "Reels y vídeos cortos para redes sociales: grabamos, editamos y publicamos.",
+                  "provider": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital" }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Imágenes y carruseles",
+                  "description": "Posts, carruseles e imágenes de producto listos para publicar en redes sociales.",
+                  "provider": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital" }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Automatizaciones",
+                  "description": "Respuestas y procesos repetitivos automatizados con IA, siempre con revisión del cliente antes de enviar o publicar.",
+                  "provider": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital" }
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Webs",
+                  "description": "Webs claras, rápidas y fáciles de mantener para captar clientes.",
+                  "provider": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital" }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#website",
+          "url": "https://cristian-cardona-dev.github.io/iniciativa-digital/",
+          "name": "GEOS Digital",
+          "inLanguage": "es",
+          "publisher": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#webpage",
+          "url": "https://cristian-cardona-dev.github.io/iniciativa-digital/",
+          "name": "GEOS Digital · Agencia de gestión de contenido, IA y automatización en Torrevieja y online",
+          "description": "Vídeos, imágenes, webs y automatizaciones para negocios de Torrevieja y online, con revisión del cliente antes de publicar.",
+          "inLanguage": "es",
+          "isPartOf": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#website" },
+          "about": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital" }
+        },
+        {
+          "@type": "ItemList",
+          "name": "Servicios de GEOS Digital",
+          "itemListOrder": "https://schema.org/ItemListOrderAscending",
+          "numberOfItems": 4,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Vídeo y reels", "description": "Reels y vídeos cortos: grabamos, editamos y publicamos." },
+            { "@type": "ListItem", "position": 2, "name": "Imágenes y carruseles", "description": "Posts y carruseles: diseños listos para publicar." },
+            { "@type": "ListItem", "position": 3, "name": "Automatizaciones", "description": "Respuestas y procesos repetitivos, hechos con la revisión del cliente." },
+            { "@type": "ListItem", "position": 4, "name": "Webs", "description": "Webs para captar clientes: claras, rápidas y fáciles de mantener." }
+          ]
+        },
+        {
+          "@type": "VideoObject",
+          "name": "Reel del dulcero · GEOS Digital en Instagram",
+          "description": "Reel de GEOS Digital en Instagram: un joven entra en una pastelería y el dulcero mayor le atiende tras el mostrador. Ejemplo del servicio de vídeo y reels para negocios locales.",
+          "thumbnailUrl": "https://cristian-cardona-dev.github.io/iniciativa-digital/reel-dulcero.svg",
+          "contentUrl": "https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/",
+          "embedUrl": "https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/",
+          "inLanguage": "es",
+          "publisher": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es GEOS Digital?",
+              "acceptedAnswer": { "@type": "Answer", "text": "GEOS Digital es una agencia de gestión de contenido e IA y automatización. Ayuda a negocios locales a verse cada semana en redes sociales y en su web sin tener que estar encima del contenido." }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué servicios ofrece GEOS Digital?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Ofrece cuatro servicios: vídeo y reels, imágenes y carruseles para redes sociales, automatizaciones de respuestas y procesos repetitivos, y webs claras para captar clientes." }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Dónde trabaja GEOS Digital?",
+              "acceptedAnswer": { "@type": "Answer", "text": "GEOS Digital trabaja en Torrevieja (Alicante) y online, por lo que puede atender a negocios de otras zonas a distancia." }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo es el proceso de trabajo con GEOS Digital?",
+              "acceptedAnswer": { "@type": "Answer", "text": "El proceso tiene cuatro pasos: idea, producción, revisión del cliente y publicación. Nada se publica ni se envía sin el visto bueno del cliente." }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo puedo contactar con GEOS Digital?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Puedes escribir a GEOS Digital por Instagram en @geos.digital, por TikTok en @geosdigital o por su página de Facebook." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --cream: #f6f1e7;
+        --cream-deep: #efe6d6;
+        --ink: #1d1a24;
+        --ink-soft: #57515f;
+        --violet: #5b2a86;
+        --violet-deep: #3d1a5e;
+        --violet-soft: #e7ddf2;
+        --amber: #c98a3d;
+        --card: #fffdf8;
+        --line: #ddd2bd;
+        --shadow: 0 18px 44px -18px rgba(61, 26, 94, 0.22), 0 4px 14px -6px rgba(29, 26, 36, 0.10);
+        --shadow-hover: 0 30px 60px -20px rgba(61, 26, 94, 0.32), 0 8px 22px -8px rgba(29, 26, 36, 0.14);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      a { color: inherit; }
+      img { display: block; max-width: 100%; }
+      .wrap { width: min(1240px, 100% - 3rem); margin-inline: auto; }
 
-:root{
-  /* Paleta de referencia */
-  --bg:#0B0B1A;
-  --backdrop:rgba(11,11,26,.82);
-  --surface:#1F1F2E;
-  --ink:#F5F7FF;
-  --muted:#B3BDD2;
-  --line:rgba(245,247,255,.14);
-  --violet:#7D2AFF;
-  --magenta:#D930FF;
-  --cta:#FF2E8A;
-  --tech:#00E5FF;
-  /* Texto sobre los acentos (CTA/primario): oscuro sobre --cta (AA >= 4.5). */
-  --on-accent:#0B0B1A;
-  --violet-soft:rgba(125,42,255,.18);
-  --magenta-soft:rgba(217,48,255,.18);
-  --cta-soft:rgba(255,46,138,.18);
-  --tech-soft:rgba(0,229,255,.18);
-  --tint-1:rgba(125,42,255,.22);
-  --tint-2:rgba(217,48,255,.20);
-  --tint-3:rgba(255,46,138,.18);
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(246, 241, 231, 0.86);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in {
+        display: flex; align-items: center; gap: 1.5rem;
+        padding: 0.8rem 0;
+      }
+      .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; margin-right: auto; min-height: 44px; }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 50%; flex: none;
+        background: var(--violet); color: #fff;
+        display: grid; place-items: center;
+        font-family: "Newsreader", Georgia, serif; font-weight: 700; font-size: 1.45rem;
+        transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .brand:hover .brand-mark { transform: rotate(-10deg) scale(1.06); }
+      .brand-name { font-weight: 800; font-size: 1.18rem; letter-spacing: -0.01em; line-height: 1.1; }
+      .brand-sub { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.25; }
+      nav.main { display: flex; gap: 1.9rem; }
+      nav.main a {
+        text-decoration: none; font-weight: 500; font-size: 1rem;
+        padding: 0.55rem 0.1rem; position: relative;
+      }
+      nav.main a::after {
+        content: ""; position: absolute; left: 0; right: 100%; bottom: 0.25rem;
+        height: 2px; background: var(--violet); border-radius: 2px;
+        transition: right 0.3s ease;
+      }
+      nav.main a:hover::after { right: 0; }
+      .socials { display: flex; gap: 0.35rem; align-items: center; }
+      .socials a {
+        width: 40px; height: 40px; border-radius: 50%;
+        display: grid; place-items: center; text-decoration: none;
+        color: var(--ink);
+        transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+      }
+      .socials a:hover { background: var(--violet); color: #fff; transform: translateY(-2px); }
+      .socials svg { width: 19px; height: 19px; fill: currentColor; }
+      .btn-dark {
+        background: var(--ink); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 0.98rem;
+        padding: 0.78rem 1.45rem; border-radius: 999px; white-space: nowrap;
+        transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .btn-dark:hover { background: var(--violet); transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(91, 42, 134, 0.55); }
 
-  /* Hero (Issue #44): bloque de azul profundo con texto blanco y acento
-     violeta. Son tokens fijos: el hero conserva este aspecto también en
-     el tema claro, porque es una pieza de marca y no una superficie
-     temática. --hero-muted mantiene el gris sobre azul (AA >= 4.5). */
-  --hero-bg:#0F172A;
-  --hero-ink:#FFFFFF;
-  --hero-muted:#B3BDD2;
-  --hero-accent:#7C3AED;
-  --hero-line:rgba(255,255,255,.16);
-  --hero-panel:rgba(255,255,255,.06);
-  --hero-glow:rgba(124,58,237,.45);
+      /* ---------- Hero ---------- */
+      .hero { position: relative; padding: 4.2rem 0 3.4rem; }
+      .hero-layers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+      .layer { position: absolute; will-change: transform; }
+      .layer-blob-a {
+        width: 520px; height: 520px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, rgba(91, 42, 134, 0.20), rgba(91, 42, 134, 0) 68%);
+        top: -190px; right: -90px;
+      }
+      .layer-blob-b {
+        width: 420px; height: 420px; border-radius: 50%;
+        background: radial-gradient(circle at 40% 40%, rgba(201, 138, 61, 0.26), rgba(201, 138, 61, 0) 68%);
+        bottom: -210px; left: -130px;
+      }
+      .layer-ring {
+        width: 150px; height: 150px; border-radius: 50%;
+        border: 2px solid rgba(91, 42, 134, 0.28);
+        top: 46px; left: 44%;
+      }
+      .layer-ring::after {
+        content: ""; position: absolute; inset: 16px; border-radius: 50%;
+        border: 1.5px dashed rgba(201, 138, 61, 0.55);
+      }
+      .layer-dot {
+        width: 14px; height: 14px; border-radius: 50%; background: var(--amber);
+        top: 34px; left: 41%;
+      }
+      .layer-dot.small { width: 9px; height: 9px; background: var(--violet); top: auto; bottom: 90px; left: 52%; }
+      .hero-grid {
+        position: relative;
+        display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+        gap: 3.2rem; align-items: center;
+      }
+      .kicker {
+        color: var(--violet); font-weight: 700; letter-spacing: 0.32em;
+        font-size: 0.82rem; text-transform: uppercase; margin: 0.4rem 0 1.3rem;
+      }
+      h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 600; letter-spacing: -0.015em;
+        font-size: clamp(2.7rem, 5.6vw, 4.6rem);
+        line-height: 1.06; margin: 0 0 1.5rem;
+      }
+      h1 .accent {
+        color: var(--violet); position: relative; white-space: nowrap;
+      }
+      h1 .accent::after {
+        content: ""; position: absolute; left: 0.02em; bottom: 0.02em;
+        height: 0.09em; width: 62%;
+        background: var(--amber); border-radius: 99px;
+        transform-origin: left;
+      }
+      .lede { font-size: clamp(1.12rem, 1.6vw, 1.32rem); line-height: 1.5; color: #37323f; margin: 0 0 1.9rem; max-width: 34em; }
+      .process { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.7rem; margin: 0 0 2.2rem; padding: 0; list-style: none; }
+      .process .step {
+        border: 1.5px solid #d8cbb0; background: rgba(255, 253, 248, 0.65);
+        border-radius: 999px; padding: 0.42rem 1rem; font-weight: 700; font-size: 0.95rem;
+        transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      }
+      .process .step:hover { border-color: var(--violet); background: var(--violet-soft); transform: translateY(-2px); }
+      .process .arrow { color: var(--violet); font-weight: 800; }
+      .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; }
+      .btn-violet {
+        background: var(--violet); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 1.05rem;
+        padding: 1.05rem 2rem; border-radius: 999px;
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        box-shadow: 0 16px 32px -14px rgba(91, 42, 134, 0.6);
+        transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .btn-violet .chev { transition: transform 0.25s ease; }
+      .btn-violet:hover { background: var(--violet-deep); transform: translateY(-3px); box-shadow: 0 22px 40px -16px rgba(91, 42, 134, 0.65); }
+      .btn-violet:hover .chev { transform: translateX(4px); }
+      .link-under {
+        font-weight: 700; font-size: 1.05rem; text-decoration: none;
+        border-bottom: 2px solid var(--ink); padding: 0.5rem 0.05rem;
+        transition: color 0.25s ease, border-color 0.25s ease;
+      }
+      .link-under:hover { color: var(--violet); border-color: var(--violet); }
 
-  /* Roles semánticos (Issue #42): asignación de roles sobre la paleta.
-     fondo: --bg, superficie: --surface, texto: --ink/--muted,
-     borde: --line, primario: --cta, secundario: --tech,
-     acento: --violet, estado: --violet-soft/--tint-*. */
-  /* Tipografia (la fuente solicitada es Bodoni BD BT, comercial y no incluida en el repo; sin dependencias externas) */
-  --font-heading:'Bodoni BD BT','Segoe UI',Arial,sans-serif;
-  --font-body:'Bodoni BD BT','Segoe UI',Arial,sans-serif;
+      /* Checklist */
+      .checklist {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 22px; box-shadow: var(--shadow);
+        padding: 1.9rem 2rem 1.7rem;
+        will-change: transform;
+      }
+      .checklist h2 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.18; margin: 0 0 1.35rem;
+      }
+      .checklist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+      .checklist label {
+        display: flex; align-items: center; gap: 0.85rem;
+        padding: 0.62rem 0.7rem; margin-inline: -0.7rem; border-radius: 12px;
+        font-size: 1.04rem; cursor: pointer; min-height: 48px;
+        transition: background 0.2s ease;
+      }
+      .checklist label:hover { background: #f4ecdb; }
+      .checklist input[type="checkbox"] {
+        appearance: none; -webkit-appearance: none; flex: none;
+        width: 26px; height: 26px; border-radius: 7px; margin: 0;
+        border: 2px solid var(--violet); background: transparent; cursor: pointer;
+        display: grid; place-items: center;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      .checklist input[type="checkbox"]::before {
+        content: ""; width: 13px; height: 13px;
+        background: #fff;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        transform: scale(0); transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .checklist input[type="checkbox"]:checked { background: var(--violet); }
+      .checklist input[type="checkbox"]:checked::before { transform: scale(1); }
+      .checklist input[type="checkbox"]:active { transform: scale(0.88); }
+      .checklist input[type="checkbox"]:focus-visible { outline: 3px solid rgba(91, 42, 134, 0.45); outline-offset: 2px; }
+      .checklist .divider { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0 1.05rem; }
+      .check-msg { color: var(--ink-soft); font-size: 1rem; line-height: 1.5; margin: 0; min-height: 3em; }
+      .check-msg strong { color: var(--violet); }
 
-  /* Escala tipografica (Issue #43): tamanos y line-heights por rol.
-     Los titulos usan escalas fluidas (clamp) para desktop/tablet;
-     los textos usan los tokens --text-xs..--text-lg. */
-  --heading-1:clamp(2.5rem,6vw,4.5rem);
-  --heading-2:clamp(1.8rem,3.5vw,2.6rem);
-  --heading-3:1.35rem;
-  --heading-4:1.1rem;
-  --line-height-heading:1.15;
-  --line-height-body:1.5;
-  --text-xs:0.75rem;
-  --text-sm:0.875rem;
-  --text-md:1.1rem;
-  --text-lg:1.25rem;
+      /* ---------- Cards ---------- */
+      .cards-section { position: relative; padding: 1.6rem 0 4.6rem; }
+      .section-head { margin-bottom: 1.8rem; }
+      .section-head h2 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.14; margin: 0 0 0.5rem;
+      }
+      .section-head h2 .accent { color: var(--violet); font-style: italic; }
+      .section-head p { color: var(--ink-soft); font-size: 1.08rem; line-height: 1.5; margin: 0; max-width: 42em; }
+      .cards {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem; align-items: stretch;
+      }
+      .card-wrap { height: 100%; }
+      .card-wrap .reveal { height: 100%; }
+      .reveal { transform: translateY(36px) scale(0.985); transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+      .reveal.in { transform: translateY(0) scale(1); }
+      .card {
+        height: 100%; display: flex; flex-direction: column;
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+        transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+        transition: box-shadow 0.35s ease;
+        will-change: transform;
+      }
+      .card:hover { --lift: -8px; box-shadow: var(--shadow-hover); }
+      .card-media { position: relative; aspect-ratio: 4 / 3.1; overflow: hidden; background: var(--cream-deep); }
+      .card-media img {
+        width: 100%; height: 100%; object-fit: cover;
+        transform: scale(1.16) translateY(var(--iy, 0px));
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      .card:hover .card-media img { transform: scale(1.24) translateY(var(--iy, 0px)); }
+      /* Miniatura vertical del reel: encuadrar las caras en el recorte apaisado */
+      .card-media img.focus-faces { object-position: 50% 30%; }
+      .card-media a.media-link { position: absolute; inset: 0; display: block; }
+      .play {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        width: 74px; height: 74px; border-radius: 50%;
+        background: rgba(255, 253, 248, 0.92);
+        display: grid; place-items: center;
+        box-shadow: 0 14px 30px -10px rgba(29, 26, 36, 0.45);
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+        pointer-events: none;
+      }
+      .play svg { width: 26px; height: 26px; fill: var(--violet); margin-left: 4px; transition: fill 0.3s ease; }
+      .card:hover .play { transform: translate(-50%, -50%) scale(1.12); background: var(--violet); }
+      .card:hover .play svg { fill: #fff; }
+      .tag {
+        position: absolute; left: 1rem; bottom: 0.85rem; z-index: 2;
+        background: var(--violet); color: #fff;
+        font-weight: 800; font-size: 0.78rem; letter-spacing: 0.06em;
+        padding: 0.42rem 0.95rem; border-radius: 999px; text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .chip {
+        position: absolute; top: 0.9rem; z-index: 2;
+        font-weight: 700; font-size: 0.85rem;
+        padding: 0.4rem 0.95rem; border-radius: 999px;
+      }
+      .chip.name { left: 0.9rem; background: rgba(255, 253, 248, 0.92); color: var(--ink); }
+      .chip.demo { right: 0.9rem; background: rgba(29, 26, 36, 0.88); color: #fff; letter-spacing: 0.08em; font-size: 0.78rem; }
+      .chat-media {
+        background: linear-gradient(150deg, #4a2270, var(--violet-deep));
+        display: flex; flex-direction: column; justify-content: center;
+        gap: 0.8rem; padding: 1.5rem 1.4rem 3.3rem;
+      }
+      .bubble {
+        max-width: 88%; padding: 0.8rem 1.05rem; border-radius: 16px;
+        font-size: 0.99rem; line-height: 1.4;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .bubble.in { background: #fff; color: var(--ink); border-bottom-left-radius: 5px; align-self: flex-start; }
+      .bubble.out { background: var(--violet-soft); color: var(--ink); border-bottom-right-radius: 5px; align-self: flex-end; }
+      .card:hover .bubble.in { transform: translateX(5px); }
+      .card:hover .bubble.out { transform: translateX(-5px); }
+      .chat-note { color: #d9c8ee; font-size: 0.86rem; font-weight: 600; margin: 0.1rem 0 0; }
+      .card-body { padding: 1.4rem 1.45rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
+      .card-body h3 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 0.45rem; line-height: 1.2; }
+      .card-body p { color: var(--ink-soft); font-size: 1.02rem; line-height: 1.45; margin: 0; }
+      .card-body .card-link {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        margin-top: auto; padding-top: 0.95rem; font-weight: 700; color: var(--violet);
+        text-decoration: none; padding-bottom: 0.35rem; min-height: 36px; align-self: flex-start;
+      }
+      .card-body .card-link .chev { transition: transform 0.25s ease; }
+      .card-body .card-link:hover .chev { transform: translateX(4px); }
 
-  /* Espaciado */
-  --space-1:8px;
-  --space-2:16px;
-  --space-3:24px;
-  --space-4:40px;
-  --space-5:64px;
+      /* ---------- Marquee ---------- */
+      .marquee {
+        border-block: 1px solid var(--line);
+        background: var(--cream-deep);
+        overflow: hidden; padding: 1.05rem 0;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      }
+      .marquee-track {
+        display: flex; gap: 0; width: max-content;
+        animation: marquee 30s linear infinite;
+      }
+      .marquee:hover .marquee-track { animation-play-state: paused; }
+      .marquee-track span {
+        font-family: "Newsreader", Georgia, serif; font-size: 1.45rem; font-weight: 600;
+        padding: 0 1.1rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 2.2rem;
+      }
+      .marquee-track span::after { content: "✦"; color: var(--amber); font-size: 0.95rem; }
+      .marquee-track span:nth-child(even) { color: var(--violet); font-style: italic; }
+      @keyframes marquee { to { transform: translateX(-50%); } }
 
-  /* Radios */
-  --radius-sm:8px;
-  --radius-md:14px;
-  --radius-lg:22px;
-  --radius-xl:32px;
+      /* ---------- Síguenos ---------- */
+      .follow { padding: 4.4rem 0 4.8rem; position: relative; }
+      .follow-grid {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        gap: 3.5rem; align-items: start;
+      }
+      .follow h2 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.12; margin: 0 0 1.1rem;
+      }
+      .follow h2 .accent { color: var(--violet); font-style: italic; }
+      .follow .follow-lede { color: var(--ink-soft); font-size: 1.12rem; line-height: 1.55; margin: 0; max-width: 26em; }
+      .follow-list { border-top: 1px solid var(--line); }
+      .follow-row {
+        display: flex; align-items: center; gap: 1.15rem;
+        padding: 1.35rem 0.6rem; text-decoration: none;
+        border-bottom: 1px solid var(--line);
+        transition: background 0.25s ease, padding-left 0.3s ease;
+      }
+      .follow-row:hover { background: rgba(255, 253, 248, 0.7); padding-left: 1.2rem; }
+      .follow-icon {
+        width: 52px; height: 52px; border-radius: 50%; flex: none;
+        background: var(--violet-soft); color: var(--violet);
+        display: grid; place-items: center;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .follow-row:hover .follow-icon { background: var(--violet); color: #fff; transform: rotate(-8deg) scale(1.07); }
+      .follow-icon svg { width: 24px; height: 24px; fill: currentColor; }
+      .follow-name { font-weight: 800; font-size: 1.22rem; line-height: 1.2; }
+      .follow-handle { color: var(--ink-soft); font-size: 0.98rem; }
+      .follow-arrow {
+        margin-left: auto; font-size: 1.5rem; color: var(--violet); flex: none;
+        transition: transform 0.3s ease;
+      }
+      .follow-row:hover .follow-arrow { transform: translate(4px, -4px); }
 
-  /* Layout */
-  --container:1180px;
+      /* ---------- Qué es GEOS Digital ---------- */
+      .about { padding: 4.4rem 0 1.2rem; }
+      .about-grid {
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 3.5rem; align-items: start;
+      }
+      .about h2, .faq h2 {
+        font-family: "Newsreader", Georgia, serif; font-weight: 600;
+        font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.12; margin: 0 0 1.1rem;
+      }
+      .about h2 .accent, .faq h2 .accent { color: var(--violet); font-style: italic; }
+      .about p { color: #37323f; font-size: 1.12rem; line-height: 1.6; margin: 0 0 1rem; max-width: 34em; }
+      .about p strong { color: var(--ink); }
+      .service-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .service-list li {
+        display: flex; gap: 0.9rem; align-items: baseline;
+        padding: 1.05rem 0.4rem; border-bottom: 1px solid var(--line);
+        font-size: 1.05rem; line-height: 1.45; color: var(--ink-soft);
+      }
+      .service-list li::before { content: "✦"; color: var(--amber); flex: none; font-size: 0.95rem; }
+      .service-list strong { color: var(--ink); }
 
-  /* Bordes y sombras */
-  --border:1px solid var(--line);
-  --shadow-1:0 8px 24px rgba(0,0,0,.35);
-  --shadow-2:0 24px 60px rgba(0,0,0,.45);
+      /* ---------- Preguntas frecuentes ---------- */
+      .faq { padding: 3.2rem 0 4.6rem; }
+      .faq-list { border-top: 1px solid var(--line); max-width: 860px; }
+      .faq details { border-bottom: 1px solid var(--line); }
+      .faq summary {
+        cursor: pointer; list-style: none;
+        display: flex; align-items: center; gap: 1rem;
+        padding: 1.25rem 0.4rem; min-height: 56px;
+        font-weight: 700; font-size: 1.14rem; line-height: 1.3;
+        transition: color 0.25s ease;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary:hover { color: var(--violet); }
+      .faq summary:focus-visible { outline: 3px solid rgba(91, 42, 134, 0.45); outline-offset: 2px; border-radius: 8px; }
+      .faq summary .faq-plus {
+        margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%;
+        background: var(--violet-soft); color: var(--violet);
+        display: grid; place-items: center; font-size: 1.25rem; font-weight: 600; line-height: 1;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease;
+      }
+      .faq details[open] summary .faq-plus { transform: rotate(45deg); background: var(--violet); color: #fff; }
+      .faq details p {
+        margin: 0; padding: 0 3.4rem 1.4rem 0.4rem;
+        color: var(--ink-soft); font-size: 1.06rem; line-height: 1.6; max-width: 44em;
+      }
+      .faq details p a { color: var(--violet); font-weight: 700; }
 
-  /* Gradientes */
-  --grad-brand:linear-gradient(135deg,#7D2AFF,#D930FF);
-  --grad-tech:linear-gradient(135deg,#00E5FF,#7D2AFF);
-  --grad-cta:linear-gradient(135deg,#FF2E8A,#D930FF);
+      /* ---------- Footer ---------- */
+      footer { background: var(--ink); color: #efe9dc; padding: 3rem 0 calc(2.4rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .footer-in { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem 2.5rem; }
+      .footer-brand { display: flex; align-items: center; gap: 0.7rem; margin-right: auto; }
+      .footer-brand .brand-mark { background: var(--violet); }
+      .footer-brand .brand-sub { color: #b9b2c4; }
+      footer nav { display: flex; gap: 1.7rem; flex-wrap: wrap; }
+      footer nav a { text-decoration: none; font-weight: 500; padding: 0.55rem 0.1rem; transition: color 0.25s ease; }
+      footer nav a:hover { color: #d9c8ee; }
+      footer .socials a { color: #efe9dc; border: 1px solid rgba(239, 233, 220, 0.35); }
+      footer .socials a:hover { background: var(--violet); border-color: var(--violet); color: #fff; }
+      .footer-note { width: 100%; color: #9d95ab; font-size: 0.9rem; margin: 0.4rem 0 0; }
 
-  /* Enfoque */
-  --focus-ring:2px solid var(--tech);
-  --focus-offset:2px;
+      /* ---------- Entrance ---------- */
+      .rise { opacity: 0; transform: translateY(26px); animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .rise.d1 { animation-delay: 0.08s; } .rise.d2 { animation-delay: 0.18s; }
+      .rise.d3 { animation-delay: 0.3s; } .rise.d4 { animation-delay: 0.42s; }
+      .rise.d5 { animation-delay: 0.54s; }
+      @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+      h1 .accent::after { animation: underline 0.9s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      @keyframes underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-  /* Componentes */
-  --btn-min-height:48px;
-  --btn-radius:999px;
-  --nav-height:76px;
-  /* Tarjetas (Issue #45): patron unico de superficie, padding, radio,
-     borde y sombra para todas las tarjetas del sitio. */
-  --card-radius:var(--radius-lg);
-  --card-padding:20px;
-  /* Portfolio (Issue #46): proporción constante del media de tarjeta (8/5,
-     la misma que la captura 1440x900 de la demo) y columna mínima de la
-     cuadrícula adaptable de proyectos. */
-  --media-ratio:8/5;
-  --project-col-min:320px;
-  /* Secciones (Issue #47): ritmo vertical único de todas las secciones y
-     separación entre cabecera y contenido. */
-  --section-pad:clamp(44px,5vw,64px);
-  --section-gap:24px;
-  /* Formulario de contacto (Issue #47): estado de error con AA >= 4.5
-     sobre superficie en ambos temas (oscuro sobre --surface, tinta oscura
-     sobre --surface claro). El éxito reutiliza el acento violeta. */
-  --danger:#FF6B6B;
-  --danger-soft:rgba(255,107,107,.16);
-}
-
-/* Variante clara del mismo sistema (se activa con el selector .light del tema) */
-body.light{
-  --bg:#f4f7fb;
-  --surface:#ffffff;
-  --ink:#18223a;
-  --muted:#5B677F;
-  --line:#dde4ef;
-  --tech:#007A99;
-  --violet-soft:rgba(125,42,255,.14);
-  --magenta-soft:rgba(217,48,255,.14);
-  --cta-soft:rgba(255,46,138,.14);
-  --tech-soft:rgba(0,229,255,.14);
-  --tint-1:rgba(125,42,255,.12);
-  --tint-2:rgba(217,48,255,.14);
-  --tint-3:rgba(255,46,138,.14);
-  /* Error del formulario (Issue #47): rojo oscuro con AA >= 4.5 sobre
-     superficie blanca (6.2:1) en el tema claro. */
-  --danger:#C1121F;
-  --danger-soft:rgba(193,18,31,.10);
-  --shadow-1:0 8px 24px rgba(24,34,58,.10);
-  --shadow-2:0 24px 60px rgba(24,34,58,.16);
-}
-
-/* ==========================================================================
-   Base
-   ========================================================================== */
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-body);background:radial-gradient(600px 320px at 15% -5%,var(--violet-soft),transparent 70%),radial-gradient(700px 360px at 90% 0%,var(--tech-soft),transparent 70%),radial-gradient(800px 400px at 50% 110%,var(--magenta-soft),transparent 70%),var(--bg);color:var(--ink);line-height:var(--line-height-body)}
-h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);line-height:var(--line-height-heading);margin:0}
-h1{font-size:var(--heading-1);letter-spacing:-.04em}
-h2{font-size:var(--heading-2);letter-spacing:-.03em}
-h3{font-size:var(--heading-3);letter-spacing:-.02em}
-h4{font-size:var(--heading-4)}
-p{margin:0}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-ul{margin:0;padding:0}
-
-:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-
-/* Enlace de salto para navegación por teclado */
-.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-.skip-link:focus-visible{position:static;width:auto;height:auto;padding:10px 14px;background:var(--cta);color:var(--on-accent);font-weight:800}
-
-/* ==========================================================================
-   Utilidades de layout
-   ========================================================================== */
-.shell{width:min(var(--container),calc(100% - 2*var(--space-4)));margin:0 auto}
-
-/* ==========================================================================
-   Topbar, marca, navegación y tema
-   ========================================================================== */
-/* Orden de la barra (Issue #44): logo, navegación, CTA de contacto y tema. */
-.topbar{position:relative;z-index:30;min-height:var(--nav-height);display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-bottom:var(--border)}
-.brand{display:flex;align-items:center;gap:var(--space-2);margin-right:auto}
-.brand-mark{width:168px;height:auto;display:block}
-.brand small{display:block;color:var(--muted);font-size:var(--text-xs);font-weight:600}
-.nav{display:flex;align-items:center;gap:var(--space-4);font-size:var(--text-sm);color:var(--muted)}
-/* Estados unificados del menú (Issue #44): hover, focus y active. */
-.nav a{padding:6px 4px;border-radius:var(--radius-sm);transition:color .2s ease,transform .2s ease}
-.nav a:hover{color:var(--ink)}
-.nav a:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.nav a:not(.nav-cta):active{color:var(--ink);transform:translateY(1px)}
-/* El CTA de contacto es el elemento dominante de la barra y conserva
-   siempre el texto sobre acento (--on-accent) en todos sus estados. */
-.nav a.nav-cta{padding:10px 15px;border-radius:999px;background:var(--cta);color:var(--on-accent);font-weight:800;transition:filter .2s ease,transform .2s ease,color .2s ease}
-.nav a.nav-cta:hover{color:var(--on-accent);filter:brightness(1.12)}
-.nav a.nav-cta:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.nav a.nav-cta:active{color:var(--on-accent);filter:brightness(.94);transform:translateY(1px)}
-/* Botón del menú móvil (Issue #44): abre y cierra la navegación. */
-.nav-toggle{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border:var(--border);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .2s ease,color .2s ease,transform .2s ease}
-.nav-toggle:hover{border-color:var(--violet);color:var(--ink)}
-.nav-toggle:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.nav-toggle:active{transform:translateY(1px)}
-.nav-toggle-bars{display:grid;gap:4px;width:18px}
-.nav-toggle-bars span{display:block;height:2px;border-radius:999px;background:currentColor}
-.theme{border:var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 12px;cursor:pointer;transition:border-color .2s ease,color .2s ease,transform .2s ease}
-.theme:hover{border-color:var(--violet);color:var(--ink)}
-.theme:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.theme:active{transform:translateY(1px)}
-.logo-compact{width:20px;height:20px;display:block}
-
-/* ==========================================================================
-   Botones (patrón reutilizable)
-   ========================================================================== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--btn-min-height);padding:0 18px;border:1px solid transparent;border-radius:var(--btn-radius);font-weight:800;font-size:var(--text-sm);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease,filter .2s ease,transform .2s ease}
-.btn.primary{background:var(--cta);color:var(--on-accent)}
-.btn.primary:hover{background:var(--magenta)}
-.btn.soft{background:var(--violet-soft);color:var(--ink)}
-.btn.soft:hover{background:var(--violet)}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--violet);color:var(--ink)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn:active{transform:translateY(1px)}
-.btn:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-
-/* Patrón CTA (llamada a la acción) */
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--btn-min-height);padding:0 22px;border:1px solid transparent;border-radius:var(--btn-radius);font-weight:800;font-size:var(--text-sm);background:var(--grad-cta);color:var(--on-accent);cursor:pointer;transition:filter .2s ease,transform .2s ease}
-.cta:hover{filter:brightness(1.12)}
-.cta:active{filter:brightness(.94);transform:translateY(1px)}
-.cta:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-
-/* ==========================================================================
-   Navegación de secciones
-   ========================================================================== */
-.eyebrow{color:var(--muted);font-size:var(--text-xs);font-weight:800;text-transform:uppercase;letter-spacing:.12em}
-
-/* ==========================================================================
-   Hero (Issue #44): primera impresión clara y premium sobre azul profundo,
-   con jerarquía de acciones (primaria dominante, secundaria discreta) y
-   composición visual de web + móvil que acompaña al mensaje.
-   ========================================================================== */
-.hero{position:relative;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--space-4);align-items:center;padding:clamp(30px,4vw,56px);background:var(--hero-bg);color:var(--hero-ink);border:1px solid var(--hero-line);border-radius:var(--radius-xl);box-shadow:var(--shadow-2);overflow:hidden;isolation:isolate}
-.hero-copy{min-width:0}
-.hero .eyebrow{color:var(--hero-muted)}
-.hero .eyebrow::before{content:"";display:inline-block;width:26px;height:2px;margin-right:10px;vertical-align:middle;border-radius:999px;background:var(--hero-accent)}
-.hero h1{color:var(--hero-ink);text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--hero-accent)}
-.lead{max-width:520px;color:var(--muted);font-size:var(--text-md);line-height:var(--line-height-body)}
-.hero .lead,.hero .micro{color:var(--hero-muted)}
-.actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}
-.hero .btn.primary{padding:0 26px;box-shadow:0 14px 34px var(--hero-glow)}
-.hero .btn.ghost{border-color:var(--hero-line);color:var(--hero-ink)}
-.hero .btn.ghost:hover{background:var(--hero-ink);border-color:var(--hero-ink);color:var(--hero-bg)}
-.micro{font-size:var(--text-xs);color:var(--muted);margin-top:12px}
-
-/* Composición visual tecnológica (Issue #44): el mockup web (demo) se
-   atenúa como panel de cristal y un mockup móvil superpuesto completa la
-   escena. El móvil es decorativo y no compite con el mensaje. */
-.hero-visual{position:relative}
-.hero .demo.glass{background:var(--hero-panel);border-color:var(--hero-line);box-shadow:none}
-.hero-phone{position:absolute;left:-26px;bottom:-30px;width:136px;padding:9px;border-radius:24px;background:var(--hero-bg);border:1px solid var(--hero-line);box-shadow:var(--shadow-2);transform:rotate(-6deg);z-index:2}
-.hero-phone-notch{width:46px;height:5px;margin:2px auto 8px;border-radius:999px;background:var(--hero-line)}
-.hero-phone-screen{display:grid;gap:7px;padding:10px;border-radius:16px;background:var(--hero-panel)}
-.hero-phone-bar{height:7px;border-radius:999px;background:var(--hero-line)}
-.hero-phone-bar.short{width:55%}
-.hero-phone-bubble{height:26px;border-radius:10px;background:var(--hero-glow)}
-.hero-phone-bubble.self{width:70%;justify-self:end;background:var(--hero-panel);border:1px solid var(--hero-line)}
-
-/* ==========================================================================
-   Tarjetas (patrón .card, .glass) y badges — Issue #45
-   Un único patrón visual: superficie neutra (--surface), borde (--border),
-   radio (--card-radius), sombra (--shadow-1) y padding (--card-padding).
-   Ninguna tarjeta usa un color saturado de fondo; el acento es violeta.
-   ========================================================================== */
-.card,.demo,.need,.path,.project,.agreement,.step{
-  background:var(--surface);
-  border:var(--border);
-  border-radius:var(--card-radius);
-  box-shadow:var(--shadow-1);
-}
-/* Estados unificados de la tarjeta (Issue #45): hover, foco interior y
-   transición común, con el acento violeta del sistema. */
-.card,.step{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-.card:hover,.step:hover{border-color:var(--violet);box-shadow:var(--shadow-2);transform:translateY(-2px)}
-.card:focus-within{border-color:var(--violet)}
-/* Badges (Issue #45): violeta es el acento principal de las tarjetas;
-   .badge--tech reserva el turquesa para usos puntuales. */
-.badge{display:inline-flex;align-items:center;gap:var(--space-1);padding:4px 10px;border-radius:999px;background:var(--violet-soft);color:var(--ink);font-size:var(--text-xs);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
-.badge--tech{background:var(--tech-soft);color:var(--ink)}
-
-/* Primitiva de onda restringida (wave). */
-.wave{height:90px;width:100%;opacity:.5;background:linear-gradient(90deg,transparent,var(--violet-soft),transparent);filter:blur(18px)}
-
-/* ==========================================================================
-   Demo (asistente IA)
-   ========================================================================== */
-.demo-window{min-height:380px;border-radius:var(--radius-lg);background:var(--surface);padding:var(--card-padding)}
-.demo-head{display:flex;justify-content:space-between;align-items:center;border-bottom:var(--border);padding-bottom:13px}
-.demo-brand{font-weight:800;font-size:var(--text-sm)}
-.demo-state{color:var(--muted);font-size:var(--text-xs)}
-.demo-label{color:var(--muted);font-size:var(--text-xs);margin:18px 0 8px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:var(--border);border-radius:999px;background:var(--surface);padding:8px 10px;color:var(--muted);font-size:var(--text-sm);cursor:pointer;transition:border-color .2s ease,color .2s ease,background-color .2s ease,transform .2s ease}
-.chip:hover{border-color:var(--violet);color:var(--ink)}
-.chip:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-color:var(--violet);color:var(--ink)}
-.chip:active{transform:translateY(1px)}
-.chip.active{background:var(--violet-soft);border-color:transparent;color:var(--ink)}
-.chat{display:grid;gap:10px;margin-top:16px}
-.bubble{max-width:82%;padding:12px 14px;border-radius:14px;font-size:var(--text-sm)}
-.bubble.user{margin-left:auto;background:var(--surface);color:var(--ink)}
-.bubble.assistant{background:var(--violet-soft);color:var(--ink)}
-.bubble strong{display:block;font-size:var(--text-xs);margin-bottom:5px}
-.suggestion{margin-top:8px;padding:9px;border-radius:9px;background:var(--surface);font-size:var(--text-sm);border:var(--border)}
-.review{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding:10px;border-radius:12px;background:var(--surface);font-size:var(--text-sm);border:var(--border)}
-.review button{border:0;border-radius:999px;background:var(--cta);color:var(--on-accent);padding:8px 12px;cursor:pointer;font-weight:800;font-size:var(--text-sm);transition:filter .2s ease,transform .2s ease}
-.review button:hover{filter:brightness(1.12)}
-.review button:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.review button:active{filter:brightness(.94);transform:translateY(1px)}
-
-/* ==========================================================================
-   Rutas (patrón de CTA)
-   ========================================================================== */
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);padding:18px 0 38px;border-top:none}
-.path{padding:var(--card-padding);display:flex;justify-content:space-between;align-items:center}
-.path b{display:block;margin-top:5px}
-.path small{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-/* Iconografía unificada (Issue #45): flecha de 38px sobre el círculo
-   violeta del sistema, igual que los badges y los chips de número. */
-.path-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--violet-soft);color:var(--ink)}
-
-/* ==========================================================================
-   Secciones (Issue #47)
-   Ritmo vertical único con tokens: fondo claro (tema) alternando con
-   azul profundo (--hero-bg, tokens fijos como en el hero) según un patrón
-   definido: light → deep → light → deep... desde #soluciones hasta el
-   cierre. Las bandas profundas usan la tipografía del hero (--hero-ink
-   titulares, --hero-muted cuerpo) para mantener AA en ambos temas; las
-   tarjetas conservan su superficie --surface dentro de la banda.
-   ========================================================================== */
-section{padding:var(--section-pad) 0;border-top:var(--border)}
-.band-deep{background:var(--hero-bg);border-top-color:var(--hero-line)}
-.band-deep .section-head h2,.band-deep .about h2,.band-deep h2{color:var(--hero-ink)}
-.band-deep .section-head p,.band-deep .eyebrow,.band-deep .micro,.band-deep .about p,.band-deep .lead{color:var(--hero-muted)}
-.band-deep .card{color:var(--ink)}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:var(--section-gap)}
-.section-head h2{margin:8px 0 0;text-wrap:balance}
-.section-head p{color:var(--muted);margin:6px 0}
-/* Ritmo vertical: el párrafo de cierre y el acuerdo heredan el mismo
-   gap que la cabecera de sección, y los enlaces dentro de texto llevan
-   subrayado (diferenciación sin depender solo del color). */
-.needs+.micro,.steps+.micro,.pillars+.micro{margin-top:var(--section-gap)}
-.micro a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
-
-/* ==========================================================================
-   Tarjetas de necesidad (patrón .card, Issue #45)
-   ========================================================================== */
-.needs{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4)}
-.need{min-height:190px;padding:var(--card-padding);display:flex;flex-direction:column;gap:var(--space-1)}
-.need h3{margin:0}
-.need p{color:var(--muted);line-height:var(--line-height-body);margin:0}
-.need .badge{align-self:flex-start}
-.need .nextstep{margin-top:auto;padding-top:var(--space-1);font-weight:800;font-size:var(--text-sm);color:var(--ink);text-decoration:none;transition:color .2s ease,transform .2s ease}
-.need .nextstep:hover{text-decoration:underline}
-.need .nextstep:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.need .nextstep:active{transform:translateY(1px)}
-/* Acordeón de tarjetas (Issue #41): el resumen permanece visible y el
-   resto de la información se despliega con el control "Ver más". */
-.card-details{margin-top:var(--space-3);display:grid;gap:var(--space-3)}
-.card-details[hidden]{display:none}
-/* El control "Ver más" reutiliza el patrón .btn.ghost (Issue #45): hereda
-   sus estados hover/focus/active normalizados y solo añade el pulsado. */
-.expand-toggle{transition:border-color .2s ease,color .2s ease,background-color .2s ease,transform .2s ease}
-.expand-toggle:active{transform:translateY(1px)}
-/* Muestras visuales de los formatos del Issue #30 (Reel, carrusel, post, historia). */
-.sample{margin-top:var(--space-3)}
-.sample img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:var(--border)}
-
-/* ==========================================================================
-   Pilares de solución (Issue #8, patrón unificado #45): cuatro
-   capacidades sobre el patrón .card con el mismo padding, radio, borde
-   y sombra que el resto de tarjetas.
-   ========================================================================== */
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3)}
-.pillar{min-height:190px;padding:var(--card-padding);display:flex;flex-direction:column;gap:var(--space-1)}
-.pillar .badge{align-self:flex-start}
-.pillar h3{margin:0}
-.pillar p{color:var(--muted);line-height:var(--line-height-body);margin:0}
-/* Ilustraciones de los pilares del Issue #31 (assets locales, sin dependencias externas). */
-.pillar-art{margin-top:auto;padding-top:var(--space-2)}
-.pillar-art img{display:block;width:100%;height:auto;border-radius:var(--radius-md);border:var(--border)}
-
-/* ==========================================================================
-   Proyectos (Issue #46): portfolio con cuadrícula uniforme y adaptable,
-   media de proporción constante, tratamiento de imagen unificado y
-   jerarquía clara (categoría → nombre → descripción → acción).
-   ========================================================================== */
-/* Cuadrícula uniforme y adaptable: las columnas se calculan desde el ancho
-   disponible (auto-fit + columna mínima --project-col-min), mantienen
-   igualdad de altura (stretch) y colapsan a una sola columna en móvil. */
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--project-col-min)),1fr));gap:var(--space-4);align-items:stretch}
-.project{overflow:hidden;display:flex;flex-direction:column}
-/* Media unificado (Issue #46): sangrado completo con proporción constante
-   --media-ratio (8/5), recorte central con object-fit:cover —nunca
-   deforma— y fondo neutro que sostiene el hueco (y el texto alternativo)
-   si la imagen no carga. El borde inferior separa media y copia igual que
-   en el resto de piezas del sistema. */
-.project-art{position:relative;overflow:hidden;aspect-ratio:var(--media-ratio);background:var(--bg);border-bottom:var(--border)}
-.project-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;color:var(--muted);font-size:var(--text-xs)}
-/* Respuesta sutil y accesible: zoom leve del media al hacer hover o al
-   enfocar la tarjeta por teclado, solo cuando el sistema no pide
-   movimiento reducido (el bloque global prefers-reduced-motion anula
-   transiciones). */
-@media (prefers-reduced-motion:no-preference){
-  .project-art img{transition:transform .3s ease}
-  .project:hover .project-art img,.project:focus-within .project-art img{transform:scale(1.04)}
-}
-/* Copia: flex:1 mantiene la acción anclada al fondo para que categoría,
-   nombre y descripción conserven la misma jerarquía en tarjetas de distinto
-   largo dentro de una misma fila. */
-.project-copy{padding:var(--card-padding);display:flex;flex-direction:column;gap:var(--space-1);flex:1}
-.project-copy h3{margin:0;text-wrap:balance}
-.project-copy p{color:var(--muted);line-height:var(--line-height-body)}
-/* Enlaces de tarjeta (Issue #45): mismo patrón que .nextstep — texto en
-   tinta, subrayado en hover, anillo de foco y active. */
-.project-link{display:inline-block;margin-top:auto;padding-top:var(--space-1);font-weight:800;font-size:var(--text-sm);color:var(--ink);transition:color .2s ease,transform .2s ease}
-.project-link:hover{text-decoration:underline}
-.project-link:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.project-link:active{transform:translateY(1px)}
-.project-copy .badge{align-self:flex-start}
-
-/* ==========================================================================
-   Nosotros
-   ========================================================================== */
-/* Nosotros (Issue #47): misma cabecera que .section-head (eyebrow → h2 →
-   párrafo con el mismo ritmo de márgenes) y el panel de roles comparte el
-   patrón de tarjeta del resto de secciones informativas. */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);align-items:stretch}
-.about-text{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--card-padding)}
-.about-text h3{margin:0}
-.about p{color:var(--muted);line-height:var(--line-height-body)}
-.roles{display:flex;flex-wrap:wrap;align-content:center;gap:var(--space-1);padding:var(--card-padding);background:var(--surface);border:var(--border);border-radius:var(--card-radius);box-shadow:var(--shadow-1)}
-.role{padding:8px 14px;border-radius:999px;background:var(--violet-soft);color:var(--ink);font-size:var(--text-sm);font-weight:700}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2)}
-.step{padding:var(--card-padding)}
-/* Iconografía unificada (Issue #45): el número es un chip violeta con el
-   mismo radio y tipografía que los badges de las tarjetas. */
-.step span{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;background:var(--violet-soft);color:var(--ink);font-size:var(--text-xs);font-weight:800;letter-spacing:.06em}
-.step b{display:block;margin:10px 0 5px}
-.step p{color:var(--muted);font-size:var(--text-sm)}
-/* Acuerdo (Issue #45): superficie neutra como el resto de tarjetas y
-   acento violeta en el borde, en lugar de fondo saturado. */
-.agreement{margin-top:var(--section-gap);padding:var(--card-padding);border-left:3px solid var(--violet);color:var(--muted);font-size:var(--text-sm)}
-.agreement b{color:var(--ink)}
-
-/* ==========================================================================
-   Contacto y footer (Issue #47)
-   ========================================================================== */
-/* Panel de cierre: dos columnas (mensaje + formulario) sobre la misma
-   superficie neutra del sistema, con el mismo radio, borde y sombra. */
-.end{margin:40px 0 20px;padding:clamp(24px,3vw,36px);border:var(--border);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow-1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--space-4);align-items:start}
-.end h2{margin:6px 0 0;text-wrap:balance}
-.end .micro{margin-top:var(--space-2);color:var(--muted)}
-.contact-copy .btn.cta{margin-top:var(--space-3)}
-
-/* Formulario de contacto: etiquetas visibles, ayuda descrita por
-   aria-describedby y error por campo con el token --danger (AA). */
-.contact-form{display:grid;gap:var(--space-2)}
-.contact-form h3{margin:0}
-.hint{font-size:var(--text-xs);color:var(--muted);line-height:var(--line-height-body);margin:0}
-.field{display:grid;gap:6px}
-.field label{font-size:var(--text-sm);font-weight:800;color:var(--ink)}
-.field abbr{text-decoration:none;color:var(--muted)}
-.contact-form input,.contact-form textarea{width:100%;padding:12px 14px;border:var(--border);border-radius:var(--radius-md);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--text-sm);line-height:var(--line-height-body);transition:border-color .2s ease,background-color .2s ease}
-.contact-form input:hover,.contact-form textarea:hover{border-color:var(--violet)}
-.contact-form input:focus-visible,.contact-form textarea:focus-visible{border-color:var(--violet);outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.contact-form textarea{min-height:120px;resize:vertical}
-.field [aria-invalid="true"]{border-color:var(--danger);background:var(--danger-soft)}
-.field-error{font-size:var(--text-xs);font-weight:800;color:var(--danger);line-height:var(--line-height-body);margin:0}
-.field-error[hidden]{display:none}
-.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-top:var(--space-1)}
-.form-note{font-size:var(--text-xs);color:var(--muted);max-width:38ch}
-.form-status{padding:12px 14px;border:var(--border);border-radius:var(--radius-md);background:var(--violet-soft);color:var(--ink);font-size:var(--text-sm);margin:0}
-.form-status[hidden]{display:none}
-.form-status.is-error{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
-.form-success{display:grid;gap:var(--space-2);padding:var(--card-padding);border:var(--border);border-radius:var(--card-radius);background:var(--violet-soft)}
-.form-success[hidden]{display:none}
-.form-success p{font-size:var(--text-sm);color:var(--ink);line-height:var(--line-height-body)}
-.form-success-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-
-/* Footer unificado (Issue #47): misma jerarquía que la navegación,
-   tokens del sistema y cierre de contacto visible. */
-.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-4) 0 var(--space-3);border-top:var(--border);color:var(--muted);font-size:var(--text-xs)}
-.footer-brand{display:flex;align-items:center;gap:var(--space-2);min-width:0}
-.footer .brand-mark{width:148px;height:auto;display:block}
-.footer-tag{color:var(--muted);font-size:var(--text-xs)}
-.footer-links{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none}
-.footer-links a{font-weight:800;color:var(--ink)}
-.footer-links a:hover{text-decoration:underline}
-.footer-links a:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.footer-links a:active{transform:translateY(1px)}
-.footer-contact{display:grid;gap:4px;text-align:end}
-.footer-contact a{font-weight:800;color:var(--ink);text-decoration:underline}
-.footer-contact a:hover{color:var(--violet)}
-.footer-contact a:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
-.footer-copy{color:var(--muted)}
-
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr}
-  .hero-phone{display:none}
-  .demo{max-width:680px}
-  .paths{grid-template-columns:1fr}
-  .needs,.projects,.about{grid-template-columns:1fr}
-  .end{grid-template-columns:1fr}
-  .footer{flex-direction:column;align-items:flex-start}
-  .footer-contact{text-align:start}
-  .pillars{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-}
-@media(max-width:600px){
-  .shell{width:min(100% - 28px,1180px)}
-  .topbar{height:68px}
-  .hero{padding:26px 20px}
-  .demo-window{min-height:390px}
-  .bubble{max-width:96%}
-  .section-head{align-items:start}
-  .steps{grid-template-columns:1fr}
-  .pillars{grid-template-columns:1fr}
-  .brand-mark{width:120px}
-  .footer .brand-mark{width:120px}
-  .footer{flex-direction:column}
-  .footer-contact{text-align:start}
-}
-/* Issue #48: en anchos muy estrechos el topbar (logo, botón de menú y
-   selector de tema) debe caber en el viewport: el tagline del logo y el
-   ancho del logo se reducen para no desbordar a ≤360px. */
-@media(max-width:420px){
-  .brand small{display:none}
-  .brand-mark{width:96px}
-}
-/* Menú móvil (Issue #44): por debajo de 1240px la navegación se pliega
-   tras un botón accesible (aria-expanded/aria-controls) y se despliega
-   como panel con enlaces de 48px para dedo y teclado. */
-@media(max-width:1240px){
-  .nav-toggle{display:inline-flex}
-  .nav{position:absolute;top:100%;left:0;right:0;z-index:30;display:none;flex-direction:column;align-items:stretch;gap:2px;padding:var(--space-2);background:var(--surface);border:var(--border);border-radius:0 0 var(--radius-md) var(--radius-md);box-shadow:var(--shadow-2)}
-  .nav.open{display:flex}
-  .nav a{display:flex;align-items:center;min-height:48px;padding:10px 14px;color:var(--ink)}
-  .nav a:not(.nav-cta):hover{background:var(--violet-soft)}
-  .nav a:not(.nav-cta):active{background:var(--tint-1);transform:translateY(1px)}
-  .nav a.nav-cta{justify-content:center;margin-top:var(--space-1);background:var(--cta);color:var(--on-accent)}
-}
-
-/* Galería multimedia aprobada (Issue #60) */
-.showcase-gallery{background:var(--bg)}
-.showcase-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
-.showcase-filters button{min-height:44px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer}
-.showcase-filters button[aria-pressed="true"]{background:var(--violet);color:var(--ink);border-color:var(--violet)}
-.showcase-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-.showcase-card{grid-column:span 4;background:var(--surface);border:var(--border);border-radius:var(--card-radius);overflow:hidden;box-shadow:var(--shadow-1)}
-.showcase-card:nth-child(3n+2){transform:translateY(24px)}
-.showcase-card-media{width:100%;aspect-ratio:var(--media-ratio);object-fit:cover;display:block;background:var(--bg)}
-.showcase-card-copy{padding:18px;display:flex;flex-direction:column;gap:10px}
-.showcase-card-copy h3{margin:0}
-.showcase-card-copy p{margin:0;color:var(--muted)}
-.showcase-state{color:var(--violet);font-size:var(--text-sm);font-weight:700}
-.showcase-open{align-self:flex-start;border:0;background:var(--cta);color:var(--on-accent);padding:10px 14px;cursor:pointer;border-radius:999px}
-.showcase-loading,.showcase-empty,.showcase-error{padding:18px;background:var(--surface);border:var(--border);border-radius:var(--card-radius)}
-.showcase-loading{color:var(--muted)}
-.showcase-result-count{margin:0 0 12px;color:var(--muted)}
-.showcase-detail-media{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--bg)}
-.showcase-detail-close{float:right;margin:8px;border:0;background:var(--surface);color:var(--ink);padding:8px 10px;cursor:pointer}
-#showcase-detail{width:min(760px,calc(100% - 32px));border:var(--border);background:var(--surface);color:var(--ink);padding:18px;border-radius:var(--card-radius);box-shadow:var(--shadow-2)}
-#showcase-detail::backdrop{background:var(--backdrop)}
-@media(max-width:900px){.showcase-card{grid-column:span 6}.showcase-card:nth-child(3n+2){transform:none}}
-@media(max-width:560px){.showcase-grid{grid-template-columns:1fr}.showcase-card{grid-column:1/-1}.showcase-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* Embeds sociales oficiales (Issue #61) */
-#showcase-detail-embed{margin-top:16px;min-height:0}
-#showcase-detail-embed iframe{width:100%;min-height:320px;border:0;background:var(--surface)}
-#showcase-detail-fallback{display:inline-flex;margin-top:12px;text-decoration:none}
-.showcase-embed-status{margin:12px 0 0;color:var(--muted);font-size:var(--text-sm)}
-
-/* Respeto de preferencias del sistema */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none;transition:none}
-}
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
-  <div class="shell">
-    <header class="topbar"><a class="brand" href="#"><img class="brand-mark" src="logo.svg" alt="Logotipo GEOS Digital" width="280" height="48"><span><small>Soluciones en comunidad</small></span></a><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación"><span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><nav class="nav" id="nav-menu"><a href="#servicios">Servicios</a><a href="#soluciones">Soluciones</a><a href="#proyectos">Proyectos</a><a href="#contenido">Contenido</a><a href="#nosotros">Nosotros</a><a href="#sumate">Súmate</a><a class="nav-cta" href="#contacto">Contacto</a></nav><button class="theme" id="theme" type="button" aria-label="Cambiar tema"><img class="logo-compact" src="logo-compact.svg" alt="" width="32" height="32"></button></header>
-    <main id="main-content" tabindex="-1"><section class="hero"><div class="hero-copy"><div class="eyebrow">Personas + tecnología + colaboración</div><h1>Soluciones útiles,<br><em>hechas en comunidad.</em></h1><p class="lead">Unimos a personas con distintas habilidades para crear sistemas, sitios web e inteligencia artificial que resuelvan necesidades reales.</p><div class="actions"><a class="btn primary" href="#soluciones">Explorar soluciones ↓</a><a class="btn ghost" href="#nosotros">Conocer la iniciativa</a></div><p class="micro">No necesitas saber de tecnología para aportar una buena idea.</p></div>
-      <div class="hero-visual"><aside class="demo glass" aria-label="Ejemplo conceptual de inteligencia artificial"><div class="demo-window"><div class="demo-head"><div class="demo-brand">✦ Así podría ayudar la IA</div><div class="badge badge--tech demo-state">Ejemplo guiado</div></div><p class="demo-label">Elige una necesidad</p><div class="chips"><button class="chip active" data-case="reserve">Responder reservas</button><button class="chip" data-case="requests">Ordenar solicitudes</button><button class="chip" data-case="catalog">Encontrar información</button></div><div class="chat"><div class="bubble user" id="q">¿Tienen una mesa para cuatro el sábado a las ocho?</div><div class="bubble assistant"><strong>ASISTENTE IA · BORRADOR</strong><span id="answer">Detecto una solicitud de reserva. Falta confirmar la fecha exacta y el nombre de contacto.</span><div class="suggestion" id="suggestion">¡Claro! ¿Te refieres a este sábado? ¿A nombre de quién la reservamos?</div></div></div><div class="review"><span><b>La persona revisa</b> antes de enviar.</span><button type="button">Editar borrador</button></div></div></aside><div class="hero-phone" aria-hidden="true"><div class="hero-phone-notch"></div><div class="hero-phone-screen"><span class="hero-phone-bar"></span><span class="hero-phone-bar short"></span><span class="hero-phone-bubble"></span><span class="hero-phone-bubble self"></span><span class="hero-phone-bar short"></span></div></div></div>
-    </section>
-    <div class="wave" aria-hidden="true"></div>
-    <section class="paths"><a class="path client card" href="#contacto"><span><small>Tengo una necesidad</small><b>Quiero explorar una solución</b></span><span class="path-arrow">↗</span></a><a class="path join card" href="#sumate"><span><small>Quiero aportar</small><b>Quiero colaborar</b></span><span class="path-arrow">↗</span></a></section>
-    <section id="soluciones"><div class="section-head"><div><div class="eyebrow">Nuestros pilares</div><h2>Cuatro formas de crear valor.</h2><p>Del problema al resultado medible, con revisión humana en cada paso.</p></div></div><div class="pillars"><article class="pillar card"><span class="badge">01 / IA</span><h3>Soluciones con IA</h3><p>Diseñamos asistentes y sistemas que aplican IA a una tarea concreta, con revisión humana y límites definidos.</p><div class="pillar-art"><img src="pillar-assistant.svg" alt="Ilustración del pilar Soluciones con IA: un asistente acotado prepara una respuesta en borrador y una persona la revisa antes de enviar." width="480" height="260" loading="lazy"></div></article><article class="pillar card"><span class="badge">02 / Procesos</span><h3>Automatización de procesos</h3><p>Mapeamos los pasos repetitivos de un flujo y construimos automatizaciones que reducen el trabajo manual, con supervisión de una persona.</p><div class="pillar-art"><img src="pillar-automation.svg" alt="Ilustración del pilar Automatización de procesos: pasos concretos de un flujo con supervisión de una persona." width="480" height="260" loading="lazy"></div></article><article class="pillar card"><span class="badge">03 / Contenido</span><h3>Contenido de alto impacto</h3><p>Producimos vídeo, imágenes y piezas de web con ayuda de IA, revisadas por personas antes de publicarse.</p><div class="pillar-art"><img src="pillar-content.svg" alt="Ilustración del pilar Contenido de alto impacto: una composición de piezas visuales y formatos." width="480" height="260" loading="lazy"></div></article><article class="pillar card"><span class="badge">04 / Crecimiento</span><h3>Crecimiento medible</h3><p>Definimos indicadores desde el inicio para medir el uso y el impacto de lo que construimos y decidir con datos.</p><div class="pillar-art"><img src="pillar-growth.svg" alt="Ilustración del pilar Crecimiento medible: un panel conceptual de indicadores, sin datos reales ni cifras presentadas como reales." width="480" height="260" loading="lazy"></div><p class="micro">Panel conceptual: ilustrativo, sin datos reales ni cifras presentadas como reales.</p></article></div></section>
-    <section class="band-deep" id="servicios"><div class="section-head"><div><div class="eyebrow">Por necesidad, no por tecnología</div><h2>Servicios para empezar con algo concreto.</h2><p>Cada servicio parte de un problema claro y termina en algo pequeño y revisable. El estado de cada capacidad se indica en su tarjeta: lo que hoy es prototipo o se construye por proyecto se dice como tal.</p></div></div><div class="needs">
-<article class="need card"><span class="badge">01 / IA</span><h3>Asistentes para consultas repetitivas</h3><p><b>Problema:</b> responder lo mismo una y otra vez consume tiempo y retrasa las respuestas a clientes o equipos.</p><span class="badge">Estado: prototipo guiado</span><a class="nextstep" href="#contacto">Contar una necesidad ↗</a><button class="btn ghost expand-toggle" type="button" id="servicio-1-toggle" aria-expanded="false" aria-controls="servicio-1-detalles" aria-label="Ver más detalles del servicio 01 / IA">Ver más</button><div class="card-details" id="servicio-1-detalles" hidden><p><b>Enfoque:</b> un asistente acotado a una tarea y a fuentes autorizadas; cada respuesta es un borrador que una persona revisa antes de enviar, como en el ejemplo de esta página.</p><p><b>Entregable:</b> un prototipo revisable del asistente y los criterios acordados: qué puede responder, qué información necesita y qué deriva a una persona.</p></div></article>
-<article class="need card"><span class="badge">02 / Procesos</span><h3>Automatización de pasos repetitivos</h3><p><b>Problema:</b> copiar datos entre herramientas, ordenar solicitudes o perseguir tareas pendientes consume horas cada semana.</p><span class="badge">Estado: se construye por proyecto</span><a class="nextstep" href="#contacto">Describir el proceso ↗</a><button class="btn ghost expand-toggle" type="button" id="servicio-2-toggle" aria-expanded="false" aria-controls="servicio-2-detalles" aria-label="Ver más detalles del servicio 02 / Procesos">Ver más</button><div class="card-details" id="servicio-2-detalles" hidden><p><b>Enfoque:</b> mapear el flujo actual y automatizar solo pasos acotados y verificables, con supervisión de una persona y registro de cada paso ejecutado.</p><p><b>Entregable:</b> una automatización pequeña funcionando sobre un flujo real, explicada paso a paso para poder revisarla y ajustarla.</p></div></article>
-<article class="need card"><span class="badge">03 / Contenido</span><h3>Vídeo, imágenes y web</h3><p><b>Problema:</b> publicar de forma constante con recursos limitados deja las redes y la web sin actualizar.</p><span class="badge">Estado: disponible para piezas concretas</span><a class="nextstep" href="#contacto">Pedir una pieza ↗</a><button class="btn ghost expand-toggle" type="button" id="servicio-3-toggle" aria-expanded="false" aria-controls="servicio-3-detalles" aria-label="Ver más detalles del servicio 03 / Contenido">Ver más</button><div class="card-details" id="servicio-3-detalles" hidden><p><b>Enfoque:</b> producción asistida por IA —piezas verticales subtituladas, packs de imágenes, carruseles o una landing responsive— revisada por personas antes de publicarse.</p><p><b>Entregable:</b> las piezas acordadas en los formatos pedidos —por ejemplo, un vídeo vertical subtitulado, un pack de imágenes o una landing— y, si aplica, una página responsive con contacto por correo.</p></div></article>
-<article class="need card"><span class="badge">04 / Crecimiento</span><h3>Medir para decidir</h3><p><b>Problema:</b> invertir tiempo o dinero sin saber qué funcionó ni qué repetir.</p><span class="badge">Estado: método de medición</span><a class="nextstep" href="#contacto">Definir qué medir ↗</a><button class="btn ghost expand-toggle" type="button" id="servicio-4-toggle" aria-expanded="false" aria-controls="servicio-4-detalles" aria-label="Ver más detalles del servicio 04 / Crecimiento">Ver más</button><div class="card-details" id="servicio-4-detalles" hidden><p><b>Enfoque:</b> definir con quien encarga el trabajo qué indicadores importan desde el inicio, medir el uso y el impacto de lo construido y revisar los resultados juntos. Es un método de trabajo, no una promesa de resultados.</p><p><b>Entregable:</b> la definición de indicadores y una lectura documentada de los resultados del prototipo con los próximos pasos acordados.</p></div></article>
-</div><p class="micro"><b>SocialOps</b> es la capacidad de operaciones de contenido de GEOS Digital —planificación, producción asistida, revisión editorial y publicación controlada—. Está en desarrollo dentro de la iniciativa: en <a href="#proyectos">Proyectos</a> se distingue qué es demo, prototipo o capacidad en curso, y no se afirma que una integración concreta esté en producción si no hay evidencia visible.</p></section>
-    <section id="proyectos"><div class="section-head"><div><div class="eyebrow">Prueba y explora</div><h2>Proyectos y conceptos.</h2><p>Cada proyecto indica su estado —demo, prototipo, concepto o trabajo entregado— para distinguir una muestra de un caso real. Cuando se incluya trabajo real de clientes, solo se publicará con permiso y datos aprobados.</p></div></div><div class="projects">
-<article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="desktop-screenshot.webp" alt="Vista de la web de Marea Bistro: una demostración de un bistró mediterráneo ficticio con su página principal." width="1440" height="900" loading="lazy" decoding="async"></div><div class="project-copy"><span class="badge">Demo</span><h3>Marea Bistro</h3><p>Una web de demostración para un bistró ficticio. No es un cliente real ni un trabajo entregado: sirve para mostrar cómo podría verse una presencia web completa.</p><a class="project-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/#hero" target="_blank" rel="noopener" aria-label="Visitar demo de Marea Bistro (sitio ficticio, se abre en una pestaña nueva)">Visitar demo ↗</a></div></article>
-<article class="project card"><div class="project-art" aria-hidden="true"><img class="project-art-img" src="assistant-concept.svg" alt="Mockup conceptual de un asistente: clasificar una solicitud, preparar una respuesta como borrador y la revisión humana antes del envío. CONCEPTO / PROTOTIPO NO PRODUCTIVO." width="800" height="460" loading="lazy" decoding="async"></div><div class="project-copy"><span class="badge">Concepto</span><h3>Asistente para tareas repetitivas</h3><p>Concepto en desarrollo dentro de la iniciativa: clasificar solicitudes y preparar respuestas con revisión humana. El mockup local muestra el paso de revisión humana antes del envío; no es un servicio desplegado ni un trabajo de cliente. Etiqueta: CONCEPTO / PROTOTIPO NO PRODUCTIVO.</p><a class="project-link" href="#sumate" aria-label="Explorar colaboración para el concepto de asistente">Explorar colaboración ↗</a></div></article>
-</div></section>
-    <section id="showcase-gallery" class="showcase-gallery band-deep">
-      <div class="section-head"><div><div class="eyebrow">Galería aprobada</div><h2>Piezas que pueden verse y comprenderse.</h2><p>La galería muestra únicamente piezas con aprobación de showcase. Las demás quedan fuera hasta una decisión editorial explícita.</p></div></div>
-      <div id="showcase-filters" class="showcase-filters" role="toolbar" aria-label="Filtros de la galería">
-        <button type="button" data-showcase-filter="all" aria-pressed="true">Todas</button>
-        <button type="button" data-showcase-filter="realismo">Realismo</button>
-        <button type="button" data-showcase-filter="storytelling">Storytelling</button>
-        <button type="button" data-showcase-filter="producto">Producto</button>
-        <button type="button" data-showcase-filter="educacion">Educación</button>
-        <button type="button" data-showcase-filter="post">Post</button>
-        <button type="button" data-showcase-filter="UGC">UGC</button>
-        <button type="button" data-showcase-filter="influencer">Influencer</button>
-        <button type="button" data-showcase-filter="3d">3D</button>
-        <button type="button" data-showcase-filter="animacion">Animación</button>
-        <button type="button" data-showcase-filter="motion-graphics">Motion graphics</button>
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1020px) {
+        nav.main { display: none; }
+        .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 820px) {
+        .hero { padding: 2.6rem 0 2.6rem; }
+        .hero-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+        .follow-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+        .about-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+        .about { padding-top: 3.2rem; }
+        .faq details p { padding-right: 0.4rem; }
+        .brand-sub { display: none; }
+        .layer-ring { left: auto; right: 4%; top: 20px; width: 100px; height: 100px; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: calc(100% - 2.2rem); }
+        .header-in { gap: 0.55rem; }
+        .header .brand-name { display: none; }
+        .brand-mark { width: 38px; height: 38px; font-size: 1.3rem; }
+        .socials { gap: 0.15rem; }
+        .socials a { width: 38px; height: 38px; }
+        .btn-dark { padding: 0.68rem 1.05rem; font-size: 0.9rem; }
+        .layer-dot { display: none; }
+        h1 .accent { white-space: normal; }
+        .cards { grid-template-columns: 1fr; gap: 1.3rem; }
+        .checklist { padding: 1.5rem 1.35rem 1.35rem; }
+        .btn-violet { width: 100%; justify-content: center; }
+        .hero-ctas { gap: 1rem; }
+        .marquee-track span { font-size: 1.2rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .rise, .reveal { opacity: 1; transform: none; }
+        .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+        .card-media img { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap header-in">
+        <a class="brand" href="#" aria-label="GEOS Digital, inicio">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>
+            <span class="brand-name">GEOS Digital</span><br />
+            <span class="brand-sub">Agencia de contenido · Torrevieja · online</span>
+          </span>
+        </a>
+        <nav class="main" aria-label="Principal">
+          <a href="#ejemplos">Contenido</a>
+          <a href="#automatizaciones">Automatizaciones</a>
+          <a href="#web">Web</a>
+          <a href="#preguntas-frecuentes">Preguntas</a>
+        </nav>
+        <div class="socials" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/geos.digital/" target="_blank" rel="noopener" aria-label="Instagram de GEOS Digital, @geos.digital">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2M12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@geosdigital" target="_blank" rel="noopener" aria-label="TikTok de GEOS Digital, @geosdigital">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3-.05.6-.03.88.04V9.4a6.34 6.34 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/1458244724041417" target="_blank" rel="noopener" aria-label="Facebook de GEOS Digital">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>
+          </a>
+        </div>
+        <a class="btn-dark" href="https://www.instagram.com/geos.digital/" target="_blank" rel="noopener">Pedir contenido</a>
       </div>
-      <p id="showcase-loading" class="showcase-loading" role="status">Cargando piezas aprobadas…</p>
-      <p id="showcase-result-count" class="showcase-result-count" aria-live="polite"></p>
-      <div id="showcase-grid" class="showcase-grid" aria-live="polite" aria-busy="true"></div>
-      <p id="showcase-empty" class="showcase-state" hidden>No hay piezas aprobadas para la vista seleccionada.</p>
-      <p id="showcase-error" class="showcase-state" hidden>No se pudo cargar la biblioteca. Puedes continuar leyendo el resto de la página.</p>
-      <dialog id="showcase-detail" aria-labelledby="showcase-detail-title">
-        <button id="showcase-detail-close" type="button" class="showcase-detail-close" aria-label="Cerrar detalle">Cerrar ×</button>
-        <img id="showcase-detail-media" class="showcase-detail-media" src="logo.svg" alt="Vista previa neutral local" loading="lazy">
-        <h3 id="showcase-detail-title"></h3>
-        <p id="showcase-detail-body"></p>
-        <div id="showcase-detail-embed" data-social-embed aria-live="polite"></div>
-        <p id="showcase-detail-embed-status" class="showcase-embed-status" aria-live="polite"></p>
-        <a id="showcase-detail-fallback" class="showcase-open" hidden rel="noopener noreferrer">Abrir contenido original</a>
-      </dialog>
-    </section>
-    <section class="band-deep" id="contenido"><div class="section-head"><div><div class="eyebrow">Contenido con criterio editorial</div><h2>Formas breves de explicar lo que hacemos.</h2><p>Los formatos que usamos para contar ideas de IA, automatización y crecimiento sin ruido: cada pieza se planifica, se produce con ayuda de IA y la revisa una persona antes de publicarse.</p></div></div><div class="needs">
-<article class="need card"><span class="badge">01 / Reels</span><h3>Vídeos cortos educativos</h3><p>Qué es: una pieza vertical breve que explica una idea en menos de un minuto. Para qué: acercar un tema sin exigir una lectura larga.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un vídeo ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-1-toggle" aria-expanded="false" aria-controls="formato-1-detalles" aria-label="Ver más detalles del formato 01 / Reels">Ver más</button><div class="card-details" id="formato-1-detalles" hidden><p><i>«Tres frases para explicar qué hace la automatización en una pyme, sin humo.»</i></p><div class="sample"><img src="reel-sample.svg" alt="Muestra ilustrativa de un Reel: una pieza vertical con tres frases que explican qué hace la automatización en una pyme, sin humo." width="720" height="1280" loading="lazy"></div></div></article>
-<article class="need card"><span class="badge">02 / Carruseles</span><h3>Carruseles paso a paso</h3><p>Qué es: una secuencia de imágenes que desarrolla una idea en orden. Para qué: guardar y compartir explicaciones secuenciales, como un mini-tutorial.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un carrusel ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-2-toggle" aria-expanded="false" aria-controls="formato-2-detalles" aria-label="Ver más detalles del formato 02 / Carruseles">Ver más</button><div class="card-details" id="formato-2-detalles" hidden><p><i>«1/5 El problema · 2/5 La idea · 3/5 El prototipo · 4/5 Lo que aprendimos · 5/5 Siguiente paso»</i></p><div class="sample"><img src="carousel-sample.svg" alt="Muestra ilustrativa de un carrusel breve: cinco pasos que desarrollan el problema, la idea, el prototipo y lo que se aprende." width="1080" height="540" loading="lazy"></div></div></article>
-<article class="need card"><span class="badge">03 / Posts</span><h3>Posts breves y directos</h3><p>Qué es: una publicación corta de texto e imagen para anunciar o explicar algo concreto. Para qué: mantener presencia con mensajes claros y útiles.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Pedir un post ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-3-toggle" aria-expanded="false" aria-controls="formato-3-detalles" aria-label="Ver más detalles del formato 03 / Posts">Ver más</button><div class="card-details" id="formato-3-detalles" hidden><p><i>«Hoy: cómo elegimos la primera tarea para automatizar en un equipo pequeño.»</i></p><div class="sample"><img src="post-sample.svg" alt="Muestra ilustrativa de un post: una publicación corta que explica cómo elegimos la primera tarea para automatizar en un equipo pequeño." width="1080" height="1080" loading="lazy"></div></div></article>
-<article class="need card"><span class="badge">04 / Historias</span><h3>Historias para conversar</h3><p>Qué es: un formato breve y directo para abrir una conversación. Para qué: preguntar, recoger ideas y responder a la comunidad sin saturarla.</p><span class="badge">Ejemplo ilustrativo</span><a class="nextstep" href="#contacto">Empezar una conversación ↗</a><button class="btn ghost expand-toggle" type="button" id="formato-4-toggle" aria-expanded="false" aria-controls="formato-4-detalles" aria-label="Ver más detalles del formato 04 / Historias">Ver más</button><div class="card-details" id="formato-4-detalles" hidden><p><i>«¿Qué tarea repetitiva te quita más tiempo esta semana? Cuéntanos.»</i></p><div class="sample"><img src="story-sample.svg" alt="Muestra ilustrativa de una historia: una pregunta sobre la tarea repetitiva que más tiempo quita esta semana." width="720" height="1280" loading="lazy"></div></div></article>
-</div><div class="steps"><div class="step"><span>01</span><b>Planificar</b><p>Tema, audiencia y formato con criterio editorial.</p></div><div class="step"><span>02</span><b>Producir con IA</b><p>Borradores de texto, imagen o vídeo asistidos por IA.</p></div><div class="step"><span>03</span><b>Revisar y aprobar</b><p>Una persona revisa y aprueba antes de publicar.</p></div><div class="step"><span>04</span><b>Publicar y revisar</b><p>Publicación controlada y revisión de lo publicado para ajustar el siguiente paso.</p></div></div><p class="micro"><b>SocialOps</b> es la capacidad de GEOS Digital para operar este flujo de contenido de forma sistemática. La producción de piezas concretas (servicio 03) está disponible; el sistema operativo para escalar este flujo es una capacidad interna en desarrollo: los ejemplos de esta sección son ilustrativos y no describen resultados reales de campañas. Hashtags de referencia como metadatos opcionales de descubrimiento (no garantizan alcance): #GEOSDigital #SocialOps #IA #Automatización #ContenidoDigital #MarketingIA #Crecimiento.</p></section><section id="nosotros"><div class="section-head"><div><div class="eyebrow">Nosotros</div><h2>Una iniciativa abierta a más voces.</h2></div></div><div class="about"><div class="card about-text"><h3>Distintas miradas sobre el mismo problema</h3><p>Conectamos a quienes conocen un problema con quienes pueden ayudar a resolverlo desde tecnología, diseño, sector, investigación o comunicación.</p></div><div class="roles card"><span class="role">Desarrollo</span><span class="role">Diseño</span><span class="role">Conocimiento de sector</span><span class="role">Investigación</span><span class="role">Pruebas</span><span class="role">Comunicación</span></div></div></section>
-    <section class="band-deep" id="sumate"><div class="section-head"><div><div class="eyebrow">Cómo empezar juntos</div><h2>De una necesidad a algo que se pueda probar.</h2></div></div><div class="steps"><div class="step"><span>01</span><b>Compartir el reto</b><p>Cuéntanos a quién afecta y qué cuesta resolver hoy.</p></div><div class="step"><span>02</span><b>Sumar perspectivas</b><p>Incluir perfiles y conocimiento que ayuden a entenderlo.</p></div><div class="step"><span>03</span><b>Probar una idea</b><p>Diseñar un prototipo pequeño y revisable.</p></div><div class="step"><span>04</span><b>Aprender y mejorar</b><p>Probar con personas y decidir próximos pasos.</p></div></div><div class="agreement card"><b>Acuerdos claros desde el inicio:</b> alcance, tiempos, datos, propiedad y condiciones se definen antes de construir.</div></section>
-    <section class="end" id="contacto">
-      <div class="contact-copy">
-        <div class="eyebrow">El próximo proyecto puede empezar aquí</div>
-        <h2>¿Vienes con una idea o con ganas de ayudar?</h2>
-        <p class="micro">Escríbenos contándonos qué necesitas, para quién sería y qué plazo imaginas. Intentamos leer cada mensaje y responder por correo; si tu asunto es urgente, dilo en el asunto.</p>
-        <a class="btn cta" href="mailto:digital.support.geos@gmail.com?subject=Quiero%20participar">Abrir conversación ↗</a>
-      </div>
-      <form class="contact-form" id="contact-form" novalidate aria-labelledby="contact-form-title">
-        <h3 id="contact-form-title">Prepara tu mensaje</h3>
-        <p class="hint">Los campos con <abbr title="obligatorio">*</abbr> son obligatorios. Nada se envía hasta que tú abras tu aplicación de correo.</p>
-        <div class="field">
-          <label for="cf-name">Nombre <abbr title="obligatorio">*</abbr></label>
-          <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-hint cf-name-error">
-          <p class="hint" id="cf-name-hint">Cómo te presentas en el mensaje.</p>
-          <p class="field-error" id="cf-name-error" hidden></p>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+        <div class="hero-layers" aria-hidden="true">
+          <div class="layer layer-blob-a" data-depth="26"></div>
+          <div class="layer layer-blob-b" data-depth="-18"></div>
+          <div class="layer layer-ring" data-depth="42"></div>
+          <div class="layer layer-dot" data-depth="58"></div>
+          <div class="layer layer-dot small" data-depth="-46"></div>
         </div>
-        <div class="field">
-          <label for="cf-email">Correo <abbr title="obligatorio">*</abbr></label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cf-email-hint cf-email-error">
-          <p class="hint" id="cf-email-hint">A esta dirección se enviará la respuesta.</p>
-          <p class="field-error" id="cf-email-error" hidden></p>
-        </div>
-        <div class="field">
-          <label for="cf-for">¿Para quién sería?</label>
-          <input id="cf-for" name="for" type="text" aria-describedby="cf-for-hint">
-          <p class="hint" id="cf-for-hint">Proyecto, equipo o comunidad que lo usaría (opcional).</p>
-        </div>
-        <div class="field">
-          <label for="cf-msg">¿Qué necesitas? <abbr title="obligatorio">*</abbr></label>
-          <textarea id="cf-msg" name="message" rows="5" required aria-describedby="cf-msg-hint cf-msg-error"></textarea>
-          <p class="hint" id="cf-msg-hint">Cuéntanos el problema, para quién sería y qué plazo imaginas.</p>
-          <p class="field-error" id="cf-msg-error" hidden></p>
-        </div>
-        <div class="form-foot">
-          <button class="btn cta" type="submit">Preparar mensaje</button>
-          <p class="form-note">Validación en tu navegador: ningún dato sale de esta página ni se envía a terceros.</p>
-        </div>
-        <p class="form-status" id="cf-status" role="status" hidden></p>
-        <div class="form-success" id="cf-success" hidden>
-          <p><b>Mensaje listo.</b> Nada se ha enviado todavía: al continuar se abrirá tu aplicación de correo con el asunto y el cuerpo ya preparados para que revises y envíes.</p>
-          <div class="form-success-actions">
-            <a class="btn ghost" id="cf-open" href="mailto:digital.support.geos@gmail.com?subject=Consulta%20desde%20la%20web">Abrir mi correo y enviar ↗</a>
-            <button class="btn ghost" type="button" id="cf-edit">Editar mensaje</button>
+        <div class="wrap hero-grid">
+          <div data-parallax="0.035">
+            <p class="kicker rise">Agencia de gestión de contenido</p>
+            <h1 class="rise d1" id="titulo-principal">Vídeos, imágenes, webs<br /><span class="accent">y automatizaciones.</span></h1>
+            <p class="lede rise d2">Gestionamos tu contenido de principio a fin —idea, producción, revisión y publicación— para que tu negocio se vea cada semana sin que tengas que estar encima.</p>
+            <ol class="process rise d3" aria-label="Nuestro proceso de trabajo en cuatro pasos">
+              <li class="step">Idea</li><li class="arrow" aria-hidden="true">›</li>
+              <li class="step">Producción</li><li class="arrow" aria-hidden="true">›</li>
+              <li class="step">Tu revisión</li><li class="arrow" aria-hidden="true">›</li>
+              <li class="step">Publicación</li>
+            </ol>
+            <div class="hero-ctas rise d4">
+              <a class="btn-violet" href="https://www.instagram.com/geos.digital/" target="_blank" rel="noopener">Quiero contenido para mi negocio <span class="chev" aria-hidden="true">›</span></a>
+              <a class="link-under" href="#ejemplos">Ver ejemplos</a>
+            </div>
+          </div>
+
+          <div class="checklist rise d3" data-parallax="-0.02">
+            <h2>¿Qué necesita tu negocio esta semana?</h2>
+            <ul>
+              <li><label><input type="checkbox" value="reel" checked /> Un reel que se vea profesional</label></li>
+              <li><label><input type="checkbox" value="posts" /> Posts y carruseles para el mes</label></li>
+              <li><label><input type="checkbox" value="mensajes" /> Responder mensajes sin perder horas</label></li>
+              <li><label><input type="checkbox" value="web" /> Una web clara que capte clientes</label></li>
+            </ul>
+            <hr class="divider" />
+            <p class="check-msg" id="checkMsg" aria-live="polite">Perfecto: empezamos por <strong>un reel profesional</strong>. Tú apruebas; nosotros publicamos.</p>
           </div>
         </div>
-      </form>
-    </section>
-  </main><footer class="footer">
-    <div class="footer-brand"><img class="brand-mark" src="logo.svg" alt="Logotipo GEOS Digital" width="280" height="48"><p class="footer-tag">Soluciones útiles, hechas en comunidad.</p></div>
-    <ul class="footer-links">
-      <li><a href="#soluciones">Soluciones</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#contenido">Contenido</a></li>
-      <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="privacidad.html">Aviso de privacidad</a></li>
-    </ul>
-    <div class="footer-contact">
-      <span>Contacto: <a href="mailto:digital.support.geos@gmail.com?subject=Consulta%20desde%20la%20web">digital.support.geos@gmail.com</a></span>
-      <span class="footer-copy">© 2026 GEOS Digital · Iniciativa abierta</span>
-    </div>
-  </footer></div>
-  <script>
-    const cases={reserve:{q:'¿Tienen una mesa para cuatro el sábado?',a:'Detecto una solicitud de reserva. Falta confirmar fecha y nombre.',s:'¿A nombre de quién la reservamos?'},requests:{q:'¿Cuándo llega mi pedido?',a:'La consulta requiere consultar una fuente autorizada.',s:'¿Confirmas el correo asociado al pedido?'},catalog:{q:'¿Qué servicio organiza citas?',a:'Conviene conocer el flujo de trabajo antes de recomendar una herramienta.',s:'¿Cuántas personas usarían el sistema?'}};
-    const root=document.documentElement,q=document.querySelector('#q'),a=document.querySelector('#answer'),s=document.querySelector('#suggestion');document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');const c=cases[b.dataset.case];q.textContent=c.q;a.textContent=c.a;s.textContent=c.s}));document.querySelector('#theme').addEventListener('click',()=>document.body.classList.toggle('light'));const toggles=document.querySelectorAll('.expand-toggle');toggles.forEach(b=>{b.addEventListener('click',()=>{const el=document.getElementById(b.getAttribute('aria-controls'));if(!el)return;el.hidden=!el.hidden;const open=!el.hidden;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Ver menos':'Ver más';});});const navToggle=document.getElementById('nav-toggle'),navMenu=document.getElementById('nav-menu');function setNav(open){navMenu.classList.toggle('open',open);navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Cerrar menú de navegación':'Abrir menú de navegación');}navToggle.addEventListener('click',()=>setNav(!navMenu.classList.contains('open')));navMenu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>setNav(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.contains('open')){setNav(false);navToggle.focus();}});window.matchMedia('(min-width:1241px)').addEventListener('change',e=>{if(e.matches)setNav(false);});
-/* Formulario de contacto (Issue #47): validacion en el navegador, sin
-   endpoint externo ni envio a terceros. Cada campo muestra su error con
-   aria-invalid y aria-describedby, y el exito prepara un mailto local. */
-const contactForm=document.getElementById('contact-form');
-if(contactForm){
-  const status=document.getElementById('cf-status'),success=document.getElementById('cf-success'),openLink=document.getElementById('cf-open'),editBtn=document.getElementById('cf-edit');
-  const fields=[
-    {el:document.getElementById('cf-name'),err:document.getElementById('cf-name-error'),test:v=>v.trim().length>=2?null:'Escribe tu nombre para saber cómo dirigirnos a ti.'},
-    {el:document.getElementById('cf-email'),err:document.getElementById('cf-email-error'),test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?null:'Revisa el correo: necesitamos una dirección válida para responderte.'},
-    {el:document.getElementById('cf-msg'),err:document.getElementById('cf-msg-error'),test:v=>v.trim().length>=20?null:'Cuéntanos un poco más: al menos 20 caracteres describen la necesidad.'}
-  ];
-  function validateField(f,silent){
-    const bad=f.test(f.el.value||'');
-    if(bad){f.el.setAttribute('aria-invalid','true');f.err.textContent=bad;f.err.hidden=false;}
-    else{f.el.removeAttribute('aria-invalid');f.err.textContent='';f.err.hidden=true;}
-    if(bad&&!silent)f.el.focus();
-    return !bad;
-  }
-  fields.forEach(f=>{f.el.addEventListener('blur',()=>validateField(f,true));f.el.addEventListener('input',()=>{if(f.el.getAttribute('aria-invalid')==='true')validateField(f,true);});});
-  contactForm.addEventListener('submit',e=>{
-    e.preventDefault();
-    let firstBad=null;
-    fields.forEach(f=>{if(!validateField(f,true)&&!firstBad)firstBad=f.el;});
-    if(firstBad){status.hidden=false;status.classList.add('is-error');status.textContent='Revisa los campos marcados: faltan datos para preparar el mensaje.';firstBad.focus();return;}
-    status.classList.remove('is-error');status.hidden=false;status.textContent='Campos validados en tu navegador. Ningún dato ha salido de esta página.';
-    const body='Nombre: '+fields[0].el.value.trim()+'\nCorreo: '+fields[1].el.value.trim()+'\nPara quién sería: '+(document.getElementById('cf-for').value.trim()||'(sin indicar)')+'\n\nQué necesitas:\n'+fields[2].el.value.trim();
-    openLink.href='mailto:digital.support.geos@gmail.com?subject='+encodeURIComponent('Consulta desde la web: '+(fields[0].el.value.trim()||'nuevo mensaje'))+'&body='+encodeURIComponent(body);
-    success.hidden=false;
-    openLink.focus();
-  });
-  editBtn.addEventListener('click',()=>{success.hidden=true;status.hidden=true;fields[0].el.focus();});
-}
-  </script>
-  <script>
-    const socialLoader=document.createElement('script');
-    socialLoader.src='scripts/social-embeds.js';
-    socialLoader.defer=true;
-    socialLoader.onload=()=>{
-      const showcaseLoader=document.createElement('script');
-      showcaseLoader.src='scripts/showcase-gallery.js';
-      showcaseLoader.defer=true;
-      document.body.appendChild(showcaseLoader);
-    };
-    document.body.appendChild(socialLoader);
-  </script>
-</body>
+      </section>
+
+      <section class="cards-section" id="ejemplos" aria-labelledby="titulo-servicios">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 id="titulo-servicios">Servicios y <span class="accent">ejemplos reales.</span></h2>
+            <p>Cuatro servicios para negocios locales: vídeo y reels, imágenes y carruseles, automatizaciones y webs. Estos son ejemplos de nuestro propio trabajo.</p>
+          </div>
+          <div class="cards">
+            <div class="card-wrap">
+              <div class="reveal" style="transition-delay:0s">
+                <article class="card" data-tilt>
+                  <div class="card-media">
+                    <img class="focus-faces" src="reel-dulcero.svg" sizes="(max-width: 560px) 92vw, (max-width: 1020px) 45vw, 300px" width="1152" height="2096" alt="Escena del reel del dulcero de GEOS Digital en Instagram: un joven entra en una pastelería y el dulcero mayor le atiende tras el mostrador" loading="lazy" decoding="async" />
+                    <a class="media-link" href="https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/" target="_blank" rel="noopener" aria-label="Ver el reel del dulcero en Instagram"></a>
+                    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.15 1.15 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg></span>
+                    <span class="tag">Vídeo</span>
+                  </div>
+                  <div class="card-body">
+                    <h3>Reels y vídeos cortos</h3>
+                    <p>Reels y vídeos cortos para redes sociales: grabamos, editamos y publicamos.</p>
+                    <a class="card-link" href="https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/" target="_blank" rel="noopener">Ver el reel <span class="chev" aria-hidden="true">›</span></a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="card-wrap">
+              <div class="reveal" style="transition-delay:0.12s">
+                <article class="card" data-tilt>
+                  <div class="card-media">
+                    <img src="marea-paella.svg" width="700" height="564" alt="Paella de marisco de Marea Bistro, ejemplo de imagen de producto para posts y carruseles en redes sociales" loading="lazy" decoding="async" />
+                    <span class="tag">Imágenes</span>
+                  </div>
+                  <div class="card-body">
+                    <h3>Posts y carruseles</h3>
+                    <p>Posts, carruseles e imágenes de producto listos para publicar.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="card-wrap" id="automatizaciones">
+              <div class="reveal" style="transition-delay:0.24s">
+                <article class="card" data-tilt>
+                  <div class="card-media chat-media">
+                    <div class="bubble in">¿Tenéis hueco mañana?</div>
+                    <div class="bubble out">Sí, a las 10:30 o 12:00.<br />¿Cuál te viene mejor?</div>
+                    <p class="chat-note">Borrador listo · pendiente de tu OK</p>
+                    <span class="tag">Automatizaciones</span>
+                  </div>
+                  <div class="card-body">
+                    <h3>Respuestas y procesos</h3>
+                    <p>Respuestas a mensajes y procesos repetitivos, siempre con tu revisión.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="card-wrap" id="web">
+              <div class="reveal" style="transition-delay:0.36s">
+                <article class="card" data-tilt>
+                  <div class="card-media">
+                    <img src="marea-bistro-demo.svg" width="2560" height="1280" alt="Terraza de Marea Bistro frente al mar al atardecer, imagen principal de la web demo creada por GEOS Digital" loading="lazy" decoding="async" />
+                    <a class="media-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/" target="_blank" rel="noopener" aria-label="Abrir la web demo de Marea Bistro"></a>
+                    <span class="chip name">Marea Bistro</span>
+                    <span class="chip demo">DEMO</span>
+                    <span class="tag">Web</span>
+                  </div>
+                  <div class="card-body">
+                    <h3>Webs para captar clientes</h3>
+                    <p>Webs claras, rápidas y fáciles de mantener. Marea Bistro es una demo ficticia creada por GEOS Digital, no un cliente real.</p>
+                    <a class="card-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/" target="_blank" rel="noopener">Ver la demo <span class="chev" aria-hidden="true">›</span></a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>Reels</span><span>Carruseles</span><span>Posts</span><span>Historias</span><span>Webs</span><span>Respuestas automáticas</span>
+        </div>
+      </div>
+
+      <section class="about" id="que-es-geos-digital" aria-labelledby="titulo-que-es">
+        <div class="wrap about-grid">
+          <div class="reveal">
+            <h2 id="titulo-que-es">Qué es <span class="accent">GEOS Digital.</span></h2>
+            <p><strong>GEOS Digital es una agencia de gestión de contenido e IA y automatización</strong> que trabaja en <strong>Torrevieja (Alicante) y online</strong>. Ayudamos a negocios locales a verse cada semana en redes sociales y en su web, sin que tengan que estar encima del contenido.</p>
+            <p>Gestionamos el contenido de principio a fin en cuatro pasos —<strong>idea, producción, revisión del cliente y publicación</strong>— y nada se publica ni se envía sin tu visto bueno.</p>
+          </div>
+          <ul class="service-list reveal" style="transition-delay:0.15s" aria-label="Servicios de GEOS Digital">
+            <li><span><strong>Vídeo y reels:</strong> vídeos cortos para redes sociales, grabados, editados y publicados.</span></li>
+            <li><span><strong>Imágenes y carruseles:</strong> posts e imágenes de producto listos para publicar.</span></li>
+            <li><span><strong>Automatizaciones:</strong> respuestas a mensajes y procesos repetitivos con IA, siempre con tu revisión.</span></li>
+            <li><span><strong>Webs:</strong> páginas claras, rápidas y fáciles de mantener para captar clientes.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="faq" id="preguntas-frecuentes" aria-labelledby="titulo-faq">
+        <div class="wrap">
+          <h2 id="titulo-faq" class="reveal">Preguntas <span class="accent">frecuentes.</span></h2>
+          <div class="faq-list reveal" style="transition-delay:0.12s">
+            <details>
+              <summary>¿Qué es GEOS Digital?<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>GEOS Digital es una agencia de gestión de contenido e IA y automatización. Ayuda a negocios locales a verse cada semana en redes sociales y en su web sin tener que estar encima del contenido.</p>
+            </details>
+            <details>
+              <summary>¿Qué servicios ofrece GEOS Digital?<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Ofrece cuatro servicios: vídeo y reels, imágenes y carruseles para redes sociales, automatizaciones de respuestas y procesos repetitivos, y webs claras para captar clientes.</p>
+            </details>
+            <details>
+              <summary>¿Dónde trabaja GEOS Digital?<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>GEOS Digital trabaja en Torrevieja (Alicante) y online, por lo que puede atender a negocios de otras zonas a distancia.</p>
+            </details>
+            <details>
+              <summary>¿Cómo es el proceso de trabajo con GEOS Digital?<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>El proceso tiene cuatro pasos: idea, producción, revisión del cliente y publicación. Nada se publica ni se envía sin el visto bueno del cliente.</p>
+            </details>
+            <details>
+              <summary>¿Cómo puedo contactar con GEOS Digital?<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Puedes escribir a GEOS Digital por Instagram en <a href="https://www.instagram.com/geos.digital/" target="_blank" rel="noopener">@geos.digital</a>, por TikTok en <a href="https://www.tiktok.com/@geosdigital" target="_blank" rel="noopener">@geosdigital</a> o por su <a href="https://www.facebook.com/1458244724041417" target="_blank" rel="noopener">página de Facebook</a>.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="follow" id="siguenos" aria-labelledby="titulo-siguenos">
+        <div class="wrap follow-grid">
+          <div class="reveal">
+            <h2 id="titulo-siguenos">Síguenos y mira<br />cómo <span class="accent">trabajamos.</span></h2>
+            <p class="follow-lede">Publicamos ejemplos reales de contenido para negocios locales. Si te gusta lo que ves, escríbenos por cualquiera de estas vías.</p>
+          </div>
+          <div class="follow-list reveal" style="transition-delay:0.15s">
+            <a class="follow-row" href="https://www.instagram.com/geos.digital/" target="_blank" rel="noopener">
+              <span class="follow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2M12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></span>
+              <span>
+                <span class="follow-name">Instagram</span><br />
+                <span class="follow-handle">@geos.digital</span>
+              </span>
+              <span class="follow-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="follow-row" href="https://www.tiktok.com/@geosdigital" target="_blank" rel="noopener">
+              <span class="follow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3-.05.6-.03.88.04V9.4a6.34 6.34 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
+              <span>
+                <span class="follow-name">TikTok</span><br />
+                <span class="follow-handle">@geosdigital</span>
+              </span>
+              <span class="follow-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="follow-row" href="https://www.facebook.com/1458244724041417" target="_blank" rel="noopener">
+              <span class="follow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg></span>
+              <span>
+                <span class="follow-name">Facebook</span><br />
+                <span class="follow-handle">GEOS Digital initiative</span>
+              </span>
+              <span class="follow-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>
+            <span class="brand-name">GEOS Digital</span><br />
+            <span class="brand-sub">Agencia de contenido · Torrevieja · online</span>
+          </span>
+        </div>
+        <nav aria-label="Pie de página">
+          <a href="#ejemplos">Contenido</a>
+          <a href="#automatizaciones">Automatizaciones</a>
+          <a href="#web">Web</a>
+          <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+          <a href="#siguenos">Síguenos</a>
+        </nav>
+        <div class="socials" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/geos.digital/" target="_blank" rel="noopener" aria-label="Instagram de GEOS Digital, @geos.digital">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2M12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@geosdigital" target="_blank" rel="noopener" aria-label="TikTok de GEOS Digital, @geosdigital">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3-.05.6-.03.88.04V9.4a6.34 6.34 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/1458244724041417" target="_blank" rel="noopener" aria-label="Facebook de GEOS Digital">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>
+          </a>
+        </div>
+        <p class="footer-note">Vídeos, imágenes, webs y automatizaciones para que tu negocio se vea cada semana.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ----- Checklist interactiva ----- */
+        var boxes = Array.prototype.slice.call(document.querySelectorAll(".checklist input[type=checkbox]"));
+        var msg = document.getElementById("checkMsg");
+        var phrases = {
+          reel: "un reel profesional",
+          posts: "posts y carruseles para el mes",
+          mensajes: "respuestas a mensajes sin perder horas",
+          web: "una web clara que capte clientes"
+        };
+        function updateChecklist() {
+          var chosen = boxes.filter(function (b) { return b.checked; }).map(function (b) { return phrases[b.value]; });
+          if (chosen.length === 0) {
+            msg.innerHTML = "Marca una y te proponemos el primer paso, sin compromiso.";
+          } else if (chosen.length === 1) {
+            msg.innerHTML = "Perfecto: empezamos por <strong>" + chosen[0] + "</strong>. Tú apruebas; nosotros publicamos.";
+          } else {
+            var list = chosen.slice(0, -1).join(", ") + " y " + chosen[chosen.length - 1];
+            msg.innerHTML = "Has marcado <strong>" + chosen.length + " cosas</strong>: " + list + ". Te proponemos un plan semanal con todo junto.";
+          }
+        }
+        boxes.forEach(function (b) { b.addEventListener("change", updateChecklist); });
+        updateChecklist();
+
+        /* ----- Marquesina: duplicar contenido para bucle continuo ----- */
+        var track = document.getElementById("marqueeTrack");
+        if (track && !reduced) {
+          track.innerHTML += track.innerHTML;
+          track.innerHTML += track.innerHTML;
+        }
+
+        /* ----- Aparición escalonada al hacer scroll ----- */
+        var reveals = document.querySelectorAll(".reveal");
+        if (reduced || !("IntersectionObserver" in window)) {
+          reveals.forEach(function (el) { el.classList.add("in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+          reveals.forEach(function (el) { io.observe(el); });
+        }
+
+        if (reduced) return;
+
+        /* Al terminar la entrada, retirar la animación para que el parallax
+           pueda mover el elemento (la checklist la lleva puesta). */
+        document.querySelectorAll(".rise").forEach(function (el) {
+          el.addEventListener("animationend", function () {
+            el.classList.remove("rise", "d1", "d2", "d3", "d4", "d5");
+          });
+        });
+
+        /* ----- Parallax: scroll + ratón, con suavizado ----- */
+        var parallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+        var layers = Array.prototype.slice.call(document.querySelectorAll(".layer[data-depth]"));
+        var mediaImgs = Array.prototype.slice.call(document.querySelectorAll(".card-media img"));
+        var hero = document.querySelector(".hero");
+        var mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+        var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+        if (finePointer && hero) {
+          hero.addEventListener("pointermove", function (e) {
+            var r = hero.getBoundingClientRect();
+            mouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+            mouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          });
+          hero.addEventListener("pointerleave", function () { mouseX = 0; mouseY = 0; });
+        }
+
+        function frame() {
+          curX += (mouseX - curX) * 0.06;
+          curY += (mouseY - curY) * 0.06;
+          var vh = window.innerHeight;
+
+          parallaxEls.forEach(function (el) {
+            var speed = parseFloat(el.getAttribute("data-parallax")) || 0;
+            var r = el.getBoundingClientRect();
+            var offset = (r.top + r.height / 2 - vh / 2) * speed;
+            offset = Math.max(-46, Math.min(46, offset));
+            el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+          });
+
+          var scrollY = window.scrollY || 0;
+          layers.forEach(function (el) {
+            var depth = parseFloat(el.getAttribute("data-depth")) || 0;
+            var x = curX * depth * 0.55;
+            var y = curY * depth * 0.4 + scrollY * depth * 0.006;
+            el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+          });
+
+          mediaImgs.forEach(function (img) {
+            var r = img.parentElement.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > vh) return;
+            var progress = (r.top + r.height / 2 - vh / 2) / vh;
+            var shift = Math.max(-16, Math.min(16, progress * -26));
+            img.style.setProperty("--iy", shift.toFixed(1) + "px");
+          });
+
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+
+        /* ----- Inclinación suave de tarjetas ----- */
+        if (finePointer) {
+          document.querySelectorAll("[data-tilt]").forEach(function (card) {
+            card.addEventListener("pointermove", function (e) {
+              var r = card.getBoundingClientRect();
+              var px = (e.clientX - r.left) / r.width - 0.5;
+              var py = (e.clientY - r.top) / r.height - 0.5;
+              card.style.setProperty("--ry", (px * 5).toFixed(2) + "deg");
+              card.style.setProperty("--rx", (py * -5).toFixed(2) + "deg");
+            });
+            card.addEventListener("pointerleave", function () {
+              card.style.setProperty("--ry", "0deg");
+              card.style.setProperty("--rx", "0deg");
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>
