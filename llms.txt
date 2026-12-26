@@ -6,7 +6,12 @@
 - Vídeo: reels y vídeos cortos para redes sociales. Ejemplo: https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/
 - Imágenes: posts y carruseles listos para publicar.
 - Automatizaciones: respuestas y procesos repetitivos con borrador pendiente de aprobación del cliente.
-- Web: webs claras para captar clientes. Demo ficticia de ejemplo: Marea Bistro, https://cristian-cardona-dev.github.io/marea-bistro-demo/ (no es un cliente real).
+- Web: webs claras para captar clientes.
+
+## Demos para negocios locales
+Webs de demostración ficticias creadas por GEOS Digital (no son clientes reales):
+- Marea Bistro, demo de restaurante: https://cristian-cardona-dev.github.io/marea-bistro-demo/
+- Sal & Navaja — Barber Club, demo de barbería en Torrevieja: https://cristian-cardona-dev.github.io/barberia-demo/
 
 ## Proceso
 Idea, producción, revisión del cliente y publicación.
