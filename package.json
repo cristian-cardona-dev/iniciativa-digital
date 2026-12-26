@@ -11,6 +11,7 @@
     "test-embeds": "python scripts/test_issue61_embeds.py",
     "build-demo-library": "python scripts/build_demo_library.py --out _demo_library",
     "test-issue69": "python scripts/test_issue69_governance.py",
-    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/test_issue62_demo_library.py && python scripts/test_issue60_gallery.py && python scripts/test_issue61_embeds.py && python scripts/test_issue63_editorial_control.py && python scripts/verify_web.py && python scripts/test_issue69_governance.py"
+    "test-pages-artifact": "python scripts/test_issue74_pages_artifact.py",
+    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/test_issue62_demo_library.py && python scripts/test_issue60_gallery.py && python scripts/test_issue61_embeds.py && python scripts/test_issue63_editorial_control.py && python scripts/verify_web.py && python scripts/test_issue69_governance.py && python scripts/test_issue74_pages_artifact.py"
   }
 }
