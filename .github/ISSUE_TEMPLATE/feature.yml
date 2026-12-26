@@ -1,0 +1,23 @@
+name: "✨ Feature"
+description: "Mejora del sitio con criterio de aceptación verificable en el artefacto desplegado."
+title: "[feature] "
+labels: ["type:feature", "needs:triage"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: "Objetivo"
+      description: "Un resultado concreto y para quién."
+    validations: { required: true }
+  - type: textarea
+    id: aceptacion
+    attributes:
+      label: "Criterios de aceptación"
+      description: "Condiciones observables en la URL pública tras desplegar (no solo CI verde)."
+      placeholder: "- [ ] ..."
+    validations: { required: true }
+  - type: textarea
+    id: fuera
+    attributes:
+      label: "Fuera de alcance"
+    validations: { required: false }

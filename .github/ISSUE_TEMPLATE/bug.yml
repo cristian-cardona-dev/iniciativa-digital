@@ -1,0 +1,28 @@
+name: "🐛 Bug"
+description: "Fallo reproducible en el sitio. Exige evidencia, no impresiones."
+title: "[bug] "
+labels: ["type:bug", "needs:triage"]
+body:
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: "Qué pasa"
+      description: "Comportamiento observado, con URL y pasos para reproducirlo."
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "Qué debería pasar"
+    validations: { required: true }
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: "Evidencia"
+      description: "Captura, error de consola/red (404 de JS/CSS/JSON), SHA desplegado si lo conoces. Sin secretos ni datos personales."
+    validations: { required: true }
+  - type: dropdown
+    id: superficie
+    attributes:
+      label: "Superficie"
+      options: ["landing / index", "galería / catálogo", "embeds sociales", "formulario de contacto", "Pages / despliegue", "otra"]
+    validations: { required: true }
