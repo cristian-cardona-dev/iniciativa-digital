@@ -134,6 +134,16 @@
           "publisher": { "@id": "https://cristian-cardona-dev.github.io/iniciativa-digital/#geos-digital" }
         },
         {
+          "@type": "ItemList",
+          "name": "Demos para negocios locales de GEOS Digital",
+          "description": "Webs de demostración ficticias creadas por GEOS Digital para enseñar cómo quedaría la web de un negocio local. No son clientes reales.",
+          "numberOfItems": 2,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Marea Bistro (demo de restaurante)", "url": "https://cristian-cardona-dev.github.io/marea-bistro-demo/" },
+            { "@type": "ListItem", "position": 2, "name": "Sal & Navaja — Barber Club (demo de barbería en Torrevieja)", "url": "https://cristian-cardona-dev.github.io/barberia-demo/" }
+          ]
+        },
+        {
           "@type": "FAQPage",
           "mainEntity": [
             {
@@ -459,6 +469,28 @@
       .card-body .card-link .chev { transition: transform 0.25s ease; }
       .card-body .card-link:hover .chev { transform: translateX(4px); }
 
+
+      /* ---------- Demos para negocios locales ---------- */
+      .demos-section { padding: 0 0 4.6rem; }
+      .demo-grid {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem; align-items: stretch;
+      }
+      .demo-card {
+        height: 100%; display: flex; flex-direction: column;
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+        transition: box-shadow 0.35s ease, transform 0.35s ease;
+      }
+      .demo-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+      .demo-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cream-deep); }
+      .demo-media img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .demo-card:hover .demo-media img { transform: scale(1.05); }
+      .demo-media a.media-link { position: absolute; inset: 0; display: block; }
+
       /* ---------- Marquee ---------- */
       .marquee {
         border-block: 1px solid var(--line);
@@ -613,6 +645,7 @@
         .layer-dot { display: none; }
         h1 .accent { white-space: normal; }
         .cards { grid-template-columns: 1fr; gap: 1.3rem; }
+        .demo-grid { grid-template-columns: 1fr; gap: 1.3rem; }
         .checklist { padding: 1.5rem 1.35rem 1.35rem; }
         .btn-violet { width: 100%; justify-content: center; }
         .hero-ctas { gap: 1rem; }
@@ -627,7 +660,7 @@
         }
         .rise, .reveal { opacity: 1; transform: none; }
         .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
-        .card-media img { transform: none; }
+        .card-media img, .demo-media img { transform: none; }
       }
     </style>
   </head>
@@ -777,6 +810,46 @@
                 </article>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="demos-section" id="demos" aria-labelledby="titulo-demos">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 id="titulo-demos">Demos para <span class="accent">negocios locales.</span></h2>
+            <p>Dos webs de demostración creadas por GEOS Digital para que imagines la tuya: un restaurante y una barbería. Son negocios ficticios, no clientes reales.</p>
+          </div>
+          <div class="demo-grid">
+            <article class="demo-card reveal">
+              <div class="demo-media">
+                <img src="marea-bistro-demo.svg" width="2560" height="1280" alt="Terraza de Marea Bistro frente al mar al atardecer, imagen principal de la web demo de restaurante creada por GEOS Digital" loading="lazy" decoding="async" />
+                <a class="media-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/" target="_blank" rel="noopener" aria-label="Abrir la web demo de Marea Bistro, restaurante ficticio"></a>
+                <span class="chip name">Marea Bistro</span>
+                <span class="chip demo">DEMO</span>
+                <span class="tag">Restaurante</span>
+              </div>
+              <div class="card-body">
+                <h3>Marea Bistro · Restaurante</h3>
+                <p>Carta, galería, reservas y ubicación para un bistró mediterráneo. Demo ficticia de GEOS Digital.</p>
+                <a class="card-link" href="https://cristian-cardona-dev.github.io/marea-bistro-demo/" target="_blank" rel="noopener">Ver la demo <span class="chev" aria-hidden="true">›</span></a>
+              </div>
+            </article>
+            <article class="demo-card reveal" style="transition-delay:0.12s">
+              <div class="demo-media">
+                <img src="sal-navaja-demo.svg" width="1600" height="761" alt="Barbero haciendo un degradado a un cliente en Sal &amp; Navaja, imagen principal de la web demo de barbería creada por GEOS Digital" loading="lazy" decoding="async" />
+                <a class="media-link" href="https://cristian-cardona-dev.github.io/barberia-demo/" target="_blank" rel="noopener" aria-label="Abrir la web demo de Sal &amp; Navaja, barbería ficticia en Torrevieja"></a>
+                <span class="chip name">Sal &amp; Navaja</span>
+                <span class="chip demo">DEMO</span>
+                <span class="tag">Barbería</span>
+              </div>
+              <div class="card-body">
+                <h3>Sal &amp; Navaja · Barbería</h3>
+                <p>Servicios, precios y reserva de cita para una barbería en Torrevieja. Demo ficticia de GEOS Digital.</p>
+                <a class="card-link" href="https://cristian-cardona-dev.github.io/barberia-demo/" target="_blank" rel="noopener">Ver la demo <span class="chev" aria-hidden="true">›</span></a>
+              </div>
+            </article>
           </div>
         </div>
       </section>

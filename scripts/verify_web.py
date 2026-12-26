@@ -20,6 +20,9 @@ paleta oscura) se sustituyen por checks equivalentes de la nueva portada:
      dulcero con miniatura HD enlazada a Instagram, imagen de Marea,
      chat de automatizaciones con borrador pendiente de OK y web demo
      Marea Bistro etiquetada DEMO (demo ficticia, no cliente real).
+     Seccion "Demos para negocios locales" con 2 demos ficticias
+     enlazadas y etiquetadas DEMO: Marea Bistro (restaurante) y
+     Sal & Navaja (barberia en Torrevieja), tambien en llms.txt.
   3. Redes sociales verificadas (Instagram, TikTok, Facebook) en
      cabecera, seccion Siguenos y pie; sin YouTube, LinkedIn ni WhatsApp
      (no constan en la bio actual; no inventar redes).
@@ -52,6 +55,7 @@ SOCIALS = (
 )
 REEL_URL = "https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/"
 DEMO_URL = "https://cristian-cardona-dev.github.io/marea-bistro-demo/"
+BARBER_DEMO_URL = "https://cristian-cardona-dev.github.io/barberia-demo/"
 CANONICAL = "https://cristian-cardona-dev.github.io/iniciativa-digital/"
 
 
@@ -166,15 +170,22 @@ def check_cards(failures: list[str]) -> None:
         'src="reel-dulcero.svg"',
         'src="marea-paella.svg"',
         'src="marea-bistro-demo.svg"',
+        "Demos para",
+        "Sal &amp; Navaja",
+        "Barbería",
+        BARBER_DEMO_URL,
+        'src="sal-navaja-demo.svg"',
     ):
         if marker not in html:
             failures.append(f"tarjetas: falta el contenido aprobado: {marker}")
     # Miniatura HD del reel: dimensiones declaradas de alta resolucion.
     if 'width="1152" height="2096"' not in html:
         failures.append("tarjetas: la miniatura del reel debe declarar dimensiones HD 1152x2096")
-    for asset in ("reel-dulcero.svg", "marea-paella.svg", "marea-bistro-demo.svg"):
+    for asset in ("reel-dulcero.svg", "marea-paella.svg", "marea-bistro-demo.svg", "sal-navaja-demo.svg"):
         if not (ROOT / asset).exists():
             failures.append(f"tarjetas: falta el asset local {asset}")
+    if html.count('class="demo-card') != 2:
+        failures.append("demos: debe haber exactamente 2 tarjetas de demo (Marea y Sal & Navaja)")
     # Marea es demo ficticia: nunca como cliente real.
     if "demo ficticia" not in html and "no es un cliente real" not in html:
         failures.append("tarjetas: Marea Bistro debe identificarse como demo ficticia")
@@ -226,7 +237,7 @@ def check_ai_readable(failures: list[str]) -> None:
         failures.append("IA: falta llms.txt")
     else:
         text = llms.read_text(encoding="utf-8")
-        for marker in ("GEOS Digital", "Torrevieja", REEL_URL, DEMO_URL):
+        for marker in ("GEOS Digital", "Torrevieja", REEL_URL, DEMO_URL, BARBER_DEMO_URL, "Sal & Navaja"):
             if marker not in text:
                 failures.append(f"IA: llms.txt no menciona: {marker}")
     robots = ROOT / "robots.txt"
