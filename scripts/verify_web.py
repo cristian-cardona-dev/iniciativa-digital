@@ -1917,6 +1917,31 @@ def check_issue69_governance(failures: list[str]) -> None:
             failures.append("Check F: la función no detecta la mutación (published=True sin aprobaciones efectivas)")
 
 
+def check_issue74_pages_artifact(failures: list[str]) -> None:
+    """Issue #74: el artefacto de Pages debe construirse autocontenido.
+
+    Ejecuta el test independiente que valida rutas anidadas, dependencias
+    locales, la proyeccion publica sanitizada del catalogo y la ausencia
+    de contenido interno en el artefacto.
+    """
+    test_py = ROOT / "scripts" / "test_issue74_pages_artifact.py"
+    if not test_py.exists():
+        failures.append("Check #74: falta scripts/test_issue74_pages_artifact.py")
+        return
+    import subprocess
+
+    result = subprocess.run(
+        [sys.executable, str(test_py)],
+        capture_output=True,
+        text=True,
+        cwd=str(ROOT),
+        timeout=300,
+    )
+    if result.returncode != 0:
+        output = (result.stdout + result.stderr).strip().replace("\n", " | ")
+        failures.append(f"Check #74: test_issue74_pages_artifact.py fallo: {output[:700]}")
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -1950,6 +1975,7 @@ def main() -> int:
     check_issue59_catalog(failures)
     check_issue63_editorial_control(failures)
     check_issue69_governance(failures)
+    check_issue74_pages_artifact(failures)
     check_pages_publication(failures)
     if failures:
         for f in failures:

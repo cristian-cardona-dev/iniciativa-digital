@@ -380,17 +380,47 @@ docs/governance-target-model.md.
 ## Despliegue de Pages (allowlist)
 
 Pages publica solo los archivos permitidos en el allowlist definido en
-`scripts/build_pages.py`. Los archivos publicados son: `index.html`,
+`scripts/build_pages.py`. Los archivos publicados en la raíz son:
+`index.html`,
 `privacidad.html`, `favicon.svg`, `logo.svg`, `logo-compact.svg`,
 `og-image.svg`, `assistant-concept.svg`, `desktop-screenshot.webp`,
 `pillar-assistant.svg`, `pillar-automation.svg`, `pillar-content.svg`,
 `pillar-growth.svg`, `reel-sample.svg`, `carousel-sample.svg`,
 `post-sample.svg` y `story-sample.svg`.
 
-Los archivos `editorial-control.html`, `editorial-control.js`, `scripts/`,
-`content/` y las capturas no se publican: `editorial-control`,
-`scripts/` y `content/` quedan fuera del despliegue de Pages. El modelo de
-gobernanza del control editorial está en docs/governance-target-model.md.
+Además de la allowlist raíz, el artefacto conserva sus rutas anidadas
+con las dependencias públicas que `index.html` carga en tiempo de
+ejecución (Issue #74):
+
+- `scripts/social-embeds.js` y `scripts/showcase-gallery.js`, los dos
+  únicos scripts públicos.
+- `content/catalog.manifest.json`, que en el artefacto es una
+  **proyección pública** derivada del manifiesto editorial: solo piezas
+  con `showcaseApproved=true` y solo los campos necesarios para
+  renderizar (id, título, categorías, formatos, brief, demo, concepto y
+  assets). Sin prompts, costes, job/asset IDs, QA, derechos,
+  consentimientos, estados ni registros no aprobados. Si no hay piezas
+  aprobadas, la proyección queda vacía y la galería muestra su estado
+  vacío; nunca se filtra una pieza no aprobada como respaldo.
+- `assets/`, con únicamente los archivos referenciados por esa
+  proyección pública.
+
+El build verifica el artefacto antes de publicar: si alguna
+referencia local de HTML/CSS/JS apunta a un archivo ausente, si aparece
+un archivo fuera de la allowlist pública (`editorial-control`,
+fixtures, tests, manifiesto interno, capturas) o si la proyección
+contiene campos internos, el build falla y Pages no se despliega.
+
+Los archivos `editorial-control.html`, `editorial-control.js`,
+`scripts/editorial-control.js`, `content/catalog.schema.json`,
+`content/catalog.examples.json`, los tests (`scripts/test_*.py`), las
+capturas, `README.md` y `package.json` no se publican: el artefacto no
+los contiene. El modelo de gobernanza del control editorial está en
+docs/governance-target-model.md.
+
+Validaciones: `npm run test-pages-artifact` (artefacto construido,
+referencias locales, proyección sanitizada y pruebas negativas) y
+`npm run check`.
 
 ## Biblioteca local de demos (Issue #62)
 

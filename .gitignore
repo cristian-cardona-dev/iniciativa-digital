@@ -1,1 +1,4 @@
 _demo_library/
+_site/
+_e2e/
+__pycache__/
