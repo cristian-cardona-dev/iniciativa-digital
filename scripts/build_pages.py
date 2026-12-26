@@ -63,6 +63,11 @@ ALLOWLIST = (
     "carousel-sample.svg",
     "post-sample.svg",
     "story-sample.svg",
+    "reel-dulcero.svg",
+    "marea-paella.svg",
+    "marea-bistro-demo.svg",
+    "llms.txt",
+    "robots.txt",
 )
 
 # Dependencias JS publicas referenciadas por index.html en tiempo de
