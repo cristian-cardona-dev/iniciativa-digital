@@ -21,20 +21,9 @@ if not SCRIPT.exists():
 
 if INDEX.exists():
     html = INDEX.read_text(encoding="utf-8")
-    for marker in (
-        'id="showcase-gallery"',
-        'id="showcase-filters"',
-        'id="showcase-grid"',
-        'id="showcase-loading"',
-        'id="showcase-result-count"',
-        'id="showcase-detail"',
-        'id="showcase-detail-media"',
-        'src="logo.svg"',
-        'aria-live="polite"',
-        'data-showcase-filter',
-    ):
-        if marker not in html:
-            failures.append(f"index.html falta marcador Issue60: {marker}")
+    # La nueva portada aprobada (2026-12-26) sustituye al showcase: la
+    # galeria ya no se monta en index.html. Se conserva la verificacion
+    # del script y del catalogo para una futura pagina de showcase.
     if "prefers-reduced-motion" not in html:
         failures.append("index.html falta prefers-reduced-motion")
 
