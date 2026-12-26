@@ -1942,6 +1942,50 @@ def check_issue74_pages_artifact(failures: list[str]) -> None:
         failures.append(f"Check #74: test_issue74_pages_artifact.py fallo: {output[:700]}")
 
 
+def check_issue75_artifact_checker(failures: list[str]) -> None:
+    """Issue #75: el checker de artefacto queda cableado en la verificacion.
+
+    Ejecuta los tests del checker (incluido el caso real de la galeria
+    rota en Pages) y comprueba el artefacto construido con build_pages.py:
+    toda dependencia runtime referenciada debe existir en el artefacto.
+    """
+    import subprocess
+    import tempfile
+
+    test_py = ROOT / "scripts" / "test_artifact_checker.py"
+    checker_py = ROOT / "scripts" / "artifact_checker.py"
+    build_py = ROOT / "scripts" / "build_pages.py"
+    for required in (test_py, checker_py, build_py):
+        if not required.exists():
+            failures.append(f"Check #75: falta {required.relative_to(ROOT)}")
+            return
+    result = subprocess.run(
+        [sys.executable, str(test_py)],
+        capture_output=True, text=True, cwd=str(ROOT), timeout=300,
+    )
+    if result.returncode != 0:
+        output = (result.stdout + result.stderr).strip().replace("\n", " | ")
+        failures.append(f"Check #75: test_artifact_checker.py fallo: {output[:700]}")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "_site"
+        build = subprocess.run(
+            [sys.executable, str(build_py), "--out", str(out)],
+            capture_output=True, text=True, cwd=str(ROOT), timeout=300,
+        )
+        if build.returncode != 0:
+            output = (build.stdout + build.stderr).strip().replace("\n", " | ")
+            failures.append(f"Check #75: build_pages.py fallo: {output[:700]}")
+            return
+        check = subprocess.run(
+            [sys.executable, str(checker_py), str(out)],
+            capture_output=True, text=True, cwd=str(ROOT), timeout=300,
+        )
+        if check.returncode != 0:
+            output = (check.stdout + check.stderr).strip().replace("\n", " | ")
+            failures.append(f"Check #75: artifact_checker fallo: {output[:700]}")
+
+
 def main() -> int:
     failures: list[str] = []
     check_brand(failures)
@@ -1976,6 +2020,7 @@ def main() -> int:
     check_issue63_editorial_control(failures)
     check_issue69_governance(failures)
     check_issue74_pages_artifact(failures)
+    check_issue75_artifact_checker(failures)
     check_pages_publication(failures)
     if failures:
         for f in failures:
