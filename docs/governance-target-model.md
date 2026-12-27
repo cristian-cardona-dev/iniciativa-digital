@@ -8,7 +8,7 @@ El auditor encontró que el control editorial entregado para #63 es una demo fic
 
 ## Decisión de contención
 
-- `editorial-control.html` y `scripts/editorial-control.js` permanecen en el repositorio como fixtures locales únicamente: no están enlazados desde `index.html` y están excluidos de la publicación en Pages (allowlist explícita en `scripts/build_pages.py`).
+- `internal/editorial-control/editorial-control.html` y `internal/editorial-control/editorial-control.js` permanecen en el repositorio como fixtures locales únicamente (separados físicamente del sitio desde Issue #84): no están enlazados desde `index.html`, están excluidos de la publicación en Pages (allowlist explícita en `scripts/pages/allowlist.py`) y un gate con pruebas negativas bloquea cualquier intento de publicarlos.
 
 ## Arquitectura objetivo del control editorial real
 

@@ -34,7 +34,7 @@ def check_b_editorial_html_demo_local(failures: list[str]) -> None:
     'DEMO LOCAL — no autoriza publicación ni cambia el sitio público', and contain
     the markers: id="editorial-control", id="editorial-items", id="state-select",
     id="reason", 'showcaseApproved', 'socialApproved', 'withdraw', 'hash'."""
-    html_path = ROOT / "editorial-control.html"
+    html_path = ROOT / "internal" / "editorial-control" / "editorial-control.html"
     if not html_path.exists():
         failures.append("Check B: falta editorial-control.html")
         return
@@ -64,9 +64,9 @@ def check_c_editorial_js_constraints(failures: list[str]) -> None:
     'localStorage', must contain tokens 'showcaseApproved', 'socialApproved',
     'withdrawn', 'hash', 'catalog.manifest.json', must not contain FNV constants
     2166136261 or 16777619, must not contain '.slice(0, 32)'."""
-    js_path = ROOT / "scripts" / "editorial-control.js"
+    js_path = ROOT / "internal" / "editorial-control" / "editorial-control.js"
     if not js_path.exists():
-        failures.append("Check C: falta scripts/editorial-control.js")
+        failures.append("Check C: falta internal/editorial-control/editorial-control.js")
         return
     js = js_path.read_text(encoding="utf-8")
     if "innerHTML" in js:
@@ -116,14 +116,12 @@ def check_e_build_pages_allowlist(failures: list[str]) -> None:
     if not build_py.exists():
         failures.append("Check E: falta scripts/build_pages.py")
         return
-    bp = build_py.read_text(encoding="utf-8")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_pages  # noqa: E402
 
-    # Extract ALLOWLIST items from the ALLOWLIST tuple specifically
-    allowlist_match = re.search(r"ALLOWLIST\s*=\s*\((.*?)\)", bp, re.DOTALL)
-    if not allowlist_match:
-        failures.append("Check E: no se pudo encontrar ALLOWLIST en scripts/build_pages.py")
-        return
-    allowlist_items = re.findall(r'"([^"]*)"', allowlist_match.group(1))
+    # La allowlist vive en scripts/pages/allowlist.py y se reexporta en
+    # scripts/build_pages.py (Issue #84).
+    allowlist_items = list(build_pages.ALLOWLIST)
 
     # Forbidden paths must not be in ALLOWLIST
     forbidden_exact = {
@@ -137,14 +135,13 @@ def check_e_build_pages_allowlist(failures: list[str]) -> None:
             item in forbidden_exact
             or item.endswith(".md")
             or item.startswith("captura-")
-            or item.startswith(("scripts/", "content/", ".github/"))
+            or item.startswith(("scripts/", "content/", ".github/", "internal/", "docs/"))
         ):
             failures.append(f"Check E: path prohibido '{item}' debe estar fuera de ALLOWLIST")
 
-    # Check that ALLOWLIST items exist in repo
-    for item in allowlist_items:
-        if not (ROOT / item).is_file():
-            failures.append(f"Check E: elemento ALLOWLIST '{item}' no existe en el repositorio")
+    # Check that ALLOWLIST items exist in repo and no forbidden path is allowed
+    for problem in build_pages.validate_allowlist(ROOT):
+        failures.append(f"Check E: {problem}")
 
     # Verify by running the module: output dir files must equal ALLOWLIST set exactly
     tmpdir = tempfile.mkdtemp()

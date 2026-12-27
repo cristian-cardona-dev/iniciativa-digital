@@ -10,6 +10,92 @@ python3 scripts/verify_web.py
 
 The command prints `OK` when the public-site checks pass and returns a nonzero status if it finds a verification failure.
 
+## Operación del repositorio (Issue #84)
+
+La raíz contiene únicamente los assets del sitio público y la entrada del
+proyecto; la evidencia de QA y el trabajo interno viven fuera de la raíz:
+
+| Ruta | Responsabilidad | Publicada en Pages |
+| --- | --- | --- |
+| `index.html`, `privacidad.html`, `*.svg`, `desktop-screenshot.webp`, `llms.txt`, `robots.txt` | Sitio público (allowlist plana en `scripts/pages/allowlist.py`) | Sí |
+| `scripts/pages/` | Build de Pages: `allowlist`, `catalog_projection`, `references`, `artifact`, `builder` | No |
+| `scripts/build_pages.py` | Entrada compatible del build (reexporta `scripts/pages/`) | No |
+| `scripts/verifiers/` | Verificadores troceados: `site_checks`, `editorial_checks`, `publish_checks`, `hygiene_checks` | No |
+| `scripts/verify_web.py` | Entrada compatible que ejecuta todos los checks | No |
+| `content/` | Catálogo editorial interno (`catalog.manifest.json`, schema y ejemplos) | Solo proyección pública sanitizada |
+| `internal/editorial-control/` | Demo editorial local (`DEMO LOCAL`), separada del sitio | No, bloqueada por gate |
+| `docs/evidence/qa/` | Capturas y artefactos de QA; mapa histórico en `docs/evidence/README.md` | No |
+
+### Build
+
+```sh
+npm run check
+python scripts/build_pages.py --root . --out _site
+python scripts/artifact_checker.py _site
+```
+
+`build_pages.py` construye `_site/` en dos gate fail-closed: primero valida
+que la allowlist solo contenga archivos planos permitidos (nunca `internal/`,
+`docs/`, `editorial-control*` ni `captura-*`), y después verifica el
+artefacto completo: archivos exactos, proyección pública del catálogo sin
+campos internos, referencias locales resueltas y ausencia de tokens internos.
+Si algo falla, el build termina con código distinto de cero y `_site` no debe
+subirse. Para previsualizar la biblioteca local de demos (nunca pública):
+`npm run build-demo-library`.
+
+### Gate
+
+```sh
+npm run check          # todos los tests + verify_web.py + gate de higiene
+python scripts/verify_web.py
+npm run test-hygiene    # separación QA/demo editorial y pruebas negativas
+npm run test-pages-artifact
+```
+
+El gate de higiene (`scripts/test_issue84_hygiene_gate.py`) falla si aparecen
+capturas de QA en la raíz, si la demo editorial vuelve a la raíz o a `scripts/`,
+si `verify_web.py`/`build_pages.py` vuelven a ser monolíticos, o si un intento
+de incluir `editorial-control` o `captura-*` en la allowlist o en el artefacto
+no es rechazado. Todos los cambios que afecten a la web pública deben pasar
+`npm run check` antes de abrir o actualizar una PR.
+
+### Deploy
+
+`.github/workflows/pages.yml` se ejecuta en `push` a `main` y en
+`workflow_dispatch`: hace checkout, ejecuta
+`python3 scripts/build_pages.py --root . --out _site` y sube **solo** `_site`
+con `actions/upload-pages-artifact@v4` + `actions/deploy-pages@v4`. Nunca se
+sube el repositorio completo (`path: .` está prohibido por el gate). No hay
+despliegues manuales desde sesiones de trabajo: la publicación ocurre al
+fusionar en `main` mediante el pipeline autorizado.
+
+### Rollback
+
+Para revertir una publicación, abrir una PR que revierta el commit de `main`
+que introdujo el cambio (o el conjunto de commits del despliegue), ejecutar
+`npm run check` sobre ese estado y dejar que el workflow de Pages reconstruya
+y despliegue `_site` desde `main`. Si se necesita reejecutar el despliegue del
+SHA ya publicado, usar `workflow_dispatch` sobre ese commit. Nunca usar
+`force-push` ni borrar historial: las capturas históricas y sus enlaces se
+conservan en `docs/evidence/qa/` y en el historial de Git.
+
+### Cómo añadir contenido real
+
+1. Colocar el asset real en la raíz (o en la ruta pública prevista) y
+   comprobar que tiene derechos, consentimiento y accesibilidad documentados.
+   No inventar clientes, derechos, consentimientos ni datos legales.
+2. Registrar la pieza en `content/catalog.manifest.json` con su estado,
+   versiones y `rights`/`consent`/`accessibility`. Activar
+   `showcaseApproved: true` solo con autorización explícita de exhibición;
+   `socialApproved` es independiente y ninguna aprobación implica la otra.
+3. Si el asset debe servirse desde la raíz pública, añadir **solo** su nombre
+   plano a `ALLOWLIST` en `scripts/pages/allowlist.py`. La demo editorial de
+   `internal/editorial-control/` y las capturas de QA jamás entran ahí.
+4. Ejecutar `npm run check` (incluye validación de catálogo, gobernanza,
+   proyección sanitizada, checker de artefacto y gate de higiene) y revisar
+   el diff de `_site` antes de la PR. Publicar contenido es una decisión
+   separada y requiere aprobación humana.
+
 ## Brand system tokens
 
 `index.html` holds the single source of truth for the GEOS Digital visual
@@ -326,7 +412,7 @@ Matriz de viewports (dimensiones exactas, viewport emulado en Chrome):
 | 768×1024 | tableta | sin desbordamiento horizontal |
 | 1440×900 | escritorio | sin desbordamiento horizontal |
 
-Capturas de evidencia (guardadas en la raíz del repositorio): `captura-issue48-desktop-1440x900.png`, `captura-issue48-mobile-390x844.png`, `captura-issue48-tablet-768x1024.png`, `captura-issue48-servicios.png`, `captura-issue48-proyectos.png`, `captura-issue48-contacto.png`.
+Capturas de evidencia (guardadas en `docs/evidence/qa/`, fuera de la raíz desde Issue #84; mapa de rutas históricas en `docs/evidence/README.md`): `docs/evidence/qa/captura-issue48-desktop-1440x900.png`, `docs/evidence/qa/captura-issue48-mobile-390x844.png`, `docs/evidence/qa/captura-issue48-tablet-768x1024.png`, `docs/evidence/qa/captura-issue48-servicios.png`, `docs/evidence/qa/captura-issue48-proyectos.png`, `docs/evidence/qa/captura-issue48-contacto.png`.
 
 Defectos encontrados y corregidos:
 
@@ -365,8 +451,11 @@ Validaciones:
 
 ## Control editorial (Issue #63)
 
-La página `editorial-control.html` es un fixture local: no está enlazada
-desde el sitio público ni desplegada en Pages. Es un ejemplo local del flujo
+La página `internal/editorial-control/editorial-control.html` es un fixture
+local separado físicamente del sitio público desde el Issue #84: no está
+enlazada desde `index.html`, vive fuera de la allowlist y no puede
+desplegarse en Pages (gate probado en
+`scripts/test_issue84_hygiene_gate.py`). Es un ejemplo local del flujo
 editorial; reutiliza `content/catalog.manifest.json` y permite revisar estados,
 autorizaciones independientes para showcase y redes, retirada de showcase e
 invalidación por hash/version. No realiza envíos reales, no conecta APIs ni
@@ -375,12 +464,13 @@ publica contenido externo.
 Validaciones específicas: `python scripts/test_issue63_editorial_control.py`,
 `python scripts/verify_editorial_control.py` y
 `python scripts/verify_web.py`. Consulte también la documentación en
-docs/governance-target-model.md.
+`internal/editorial-control/README.md` y `docs/governance-target-model.md`.
 
 ## Despliegue de Pages (allowlist)
 
 Pages publica solo los archivos permitidos en el allowlist definido en
-`scripts/build_pages.py`. Los archivos publicados en la raíz son:
+`scripts/pages/allowlist.py` (reexportado por `scripts/build_pages.py`, entrada
+compatible del workflow). Los archivos publicados en la raíz son:
 `index.html`,
 `privacidad.html`, `favicon.svg`, `logo.svg`, `logo-compact.svg`,
 `og-image.svg`, `assistant-concept.svg`, `desktop-screenshot.webp`,
@@ -411,15 +501,18 @@ un archivo fuera de la allowlist pública (`editorial-control`,
 fixtures, tests, manifiesto interno, capturas) o si la proyección
 contiene campos internos, el build falla y Pages no se despliega.
 
-Los archivos `editorial-control.html`, `editorial-control.js`,
-`scripts/editorial-control.js`, `content/catalog.schema.json`,
-`content/catalog.examples.json`, los tests (`scripts/test_*.py`), las
-capturas, `README.md` y `package.json` no se publican: el artefacto no
-los contiene. El modelo de gobernanza del control editorial está en
-docs/governance-target-model.md.
+Los archivos de `internal/editorial-control/` (`editorial-control.html` y
+`editorial-control.js`, antiguamente en la raíz y en `scripts/`),
+`content/catalog.schema.json`, `content/catalog.examples.json`, los tests
+(`scripts/test_*.py`), las capturas en `docs/evidence/qa/`, `README.md` y
+`package.json` no se publican: el artefacto no los contiene y el gate
+fail-closed rechaza cualquier intento de añadirlos a la allowlist o al
+artefacto. El modelo de gobernanza del control editorial está en
+`docs/governance-target-model.md`.
 
-Validaciones: `npm run test-pages-artifact` (artefacto construido,
-referencias locales, proyección sanitizada y pruebas negativas) y
+Validaciones: `npm run test-pages-artifact`, `npm run test-hygiene` (artefacto
+construido, referencias locales, proyección sanitizada, evidencia fuera de
+raíz, demo editorial aislada y pruebas negativas de filtración) y
 `npm run check`.
 
 ## Biblioteca local de demos (Issue #62)

@@ -30,7 +30,6 @@ README = ROOT / "README.md"
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_pages  # noqa: E402  (misma carpeta que este test)
 
-ALLOWLIST_RE = re.compile(r"ALLOWLIST\s*=\s*\((.*?)\)", re.DOTALL)
 ATTR_REF_RE = re.compile(r"""(?is)\b(?:src|href|poster)\s*=\s*["']([^"']*)["']""")
 INLINE_SCRIPT_RE = re.compile(r"(?is)<script\b[^>]*>(.*?)</script>")
 STRING_RE = re.compile(r"""(?:\"([^\n\"]*)\"|'([^\n']*)'|`([^`\n]*)`)""")
@@ -102,6 +101,7 @@ FORBIDDEN_TOKENS = (
 
 FORBIDDEN_FILE_PARTS = (
     "editorial-control",
+    "internal",
     ".github",
     "docs",
     "_demo_library",
@@ -117,11 +117,7 @@ def walk_files(directory: Path) -> set[str]:
 
 
 def allowlist_items() -> list[str]:
-    source = BUILD.read_text(encoding="utf-8")
-    match = ALLOWLIST_RE.search(source)
-    if not match:
-        return []
-    return re.findall(r'"([^"]*)"', match.group(1))
+    return list(build_pages.ALLOWLIST)
 
 
 def load_json(path: Path):
@@ -521,6 +517,20 @@ def check_negative_proofs(out: Path, workspace: Path) -> list[str]:
     public = load_json(out / "content" / "catalog.manifest.json")
     if not check_assets(broken, public):
         problems.append("H6: check_assets no detecta assets/post-sample.svg ausente")
+
+    # H7: la demo editorial aislada en internal/ se cuela en el artefacto.
+    broken = workspace / "neg7"
+    shutil.copytree(out, broken)
+    internal_dir = broken / "internal" / "editorial-control"
+    internal_dir.mkdir(parents=True)
+    shutil.copy2(
+        ROOT / "internal" / "editorial-control" / "editorial-control.html",
+        internal_dir / "editorial-control.html",
+    )
+    if not check_expected_files(broken, public):
+        problems.append("H7: check_expected_files no detecta internal/editorial-control")
+    if not check_forbidden_content(broken):
+        problems.append("H7: check_forbidden_content no detecta internal/editorial-control")
 
     return problems
 
