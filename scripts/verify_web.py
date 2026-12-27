@@ -498,18 +498,43 @@ def check_issue69_governance(failures: list[str]) -> None:
         if "Control editorial" in html:
             failures.append("Check A: index.html contiene 'Control editorial' (debe ausentarse)")
 
-    # Check D: .github/workflows/pages.yml constraints
+    # Check D: .github/workflows/pages.yml must call the reusable gate
+    # (ci-gate.yml) and deploy only after it, using the gate-built artifact
+    # into 'path: _site'; 'path: .' is forbidden. The gate runs the build,
+    # artifact_checker, tests, browser QA and Lighthouse.
     pages_wf = ROOT / ".github" / "workflows" / "pages.yml"
+    gate_wf = ROOT / ".github" / "workflows" / "ci-gate.yml"
     if pages_wf.exists():
         pw = pages_wf.read_text(encoding="utf-8")
-        if "python3 scripts/build_pages.py" not in pw:
-            failures.append("Check D: .github/workflows/pages.yml no contiene 'python3 scripts/build_pages.py' (build step)")
-        if "path: _site" not in pw:
-            failures.append("Check D: .github/workflows/pages.yml no contiene 'path: _site' en upload step")
-        if "path: ." in pw:
+        for marker in (
+            "uses: ./.github/workflows/ci-gate.yml",
+            "needs: gate",
+            "name: ${{ needs.gate.outputs.artifact_name }}",
+            "path: _site",
+        ):
+            if marker not in pw:
+                failures.append(f"Check D: .github/workflows/pages.yml no contiene '{marker}'")
+        if re.search(r"(?m)^\s*path:\s*\./?\s*$", pw):
             failures.append("Check D: .github/workflows/pages.yml contiene 'path: .' (prohibido)")
     else:
         failures.append("Check D: falta .github/workflows/pages.yml")
+    if gate_wf.exists():
+        gate = gate_wf.read_text(encoding="utf-8")
+        for marker in (
+            "workflow_call:",
+            "python3 scripts/build_pages.py",
+            "python3 scripts/artifact_checker.py _site",
+            "npm run check",
+            "scripts/qa/browser_qa.mjs",
+            "lhci autorun",
+            "path: _site",
+        ):
+            if marker not in gate:
+                failures.append(f"Check D: .github/workflows/ci-gate.yml no contiene '{marker}'")
+        if re.search(r"(?m)^\s*path:\s*\./?\s*$", gate):
+            failures.append("Check D: .github/workflows/ci-gate.yml contiene 'path: .' (prohibido)")
+    else:
+        failures.append("Check D: falta .github/workflows/ci-gate.yml")
 
     # Check E: scripts/build_pages.py ALLOWLIST
     build_py = ROOT / "scripts" / "build_pages.py"

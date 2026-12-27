@@ -637,7 +637,17 @@
       @media (max-width: 560px) {
         .wrap { width: calc(100% - 2.2rem); }
         .header-in { gap: 0.55rem; }
-        .header .brand-name { display: none; }
+        .header .brand-name {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
         .brand-mark { width: 38px; height: 38px; font-size: 1.3rem; }
         .socials { gap: 0.15rem; }
         .socials a { width: 38px; height: 38px; }
@@ -667,7 +677,7 @@
   <body>
     <header class="header">
       <div class="wrap header-in">
-        <a class="brand" href="#" aria-label="GEOS Digital, inicio">
+        <a class="brand" href="#">
           <span class="brand-mark" aria-hidden="true">G</span>
           <span>
             <span class="brand-name">GEOS Digital</span><br />

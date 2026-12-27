@@ -11,8 +11,18 @@
     "test-embeds": "python scripts/test_issue61_embeds.py",
     "build-demo-library": "python scripts/build_demo_library.py --out _demo_library",
     "test-issue69": "python scripts/test_issue69_governance.py",
+    "test-issue80": "python scripts/test_issue80_ci_gate.py",
     "test-pages-artifact": "python scripts/test_issue74_pages_artifact.py",
-    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/test_issue62_demo_library.py && python scripts/test_issue60_gallery.py && python scripts/test_issue61_embeds.py && python scripts/test_issue63_editorial_control.py && python scripts/verify_web.py && python scripts/test_issue69_governance.py && python scripts/test_issue74_pages_artifact.py && python scripts/test_artifact_checker.py",
+    "build-pages": "python scripts/build_pages.py --root . --out _site",
+    "check-artifact": "python scripts/artifact_checker.py _site",
+    "qa-browser": "node scripts/qa/browser_qa.mjs --dist _site --report-dir qa-report/browser",
+    "qa-lighthouse": "lhci autorun --config=.lighthouserc.json",
+    "check": "python scripts/test_issue59_catalog.py && python scripts/validate_content_catalog.py && python scripts/test_issue62_demo_library.py && python scripts/test_issue60_gallery.py && python scripts/test_issue61_embeds.py && python scripts/test_issue63_editorial_control.py && python scripts/verify_web.py && python scripts/test_issue69_governance.py && python scripts/test_issue74_pages_artifact.py && python scripts/test_artifact_checker.py && python scripts/test_issue80_ci_gate.py",
     "test-artifact-checker": "python scripts/test_artifact_checker.py"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.18.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1"
   }
 }

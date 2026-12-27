@@ -459,3 +459,53 @@ Validaciones específicas: `npm run test-embeds` y `npm run check`.
 # CI trigger
 # CI trigger v2
 # CI trigger v3
+
+## Gate CI de artefacto + QA real antes de deploy (Issue #80)
+
+El mismo gate reutilizable `.github/workflows/ci-gate.yml` (`workflow_call`)
+se ejecuta en PR (`.github/workflows/pr-validation.yml`) y antes de desplegar
+en Pages (`.github/workflows/pages.yml`). El gate:
+
+1. construye el artefacto con `python3 scripts/build_pages.py --root . --out _site`;
+2. ejecuta `python3 scripts/artifact_checker.py _site` (dependencias runtime,
+   sin 404) y `npm run check` (tests y verificador);
+3. sube el artefacto `pages-site-<sha>` y lo reutilizan los jobs de QA;
+4. ejecuta Playwright Chromium + axe-core con
+   `node scripts/qa/browser_qa.mjs --dist _site` sobre todas las paginas HTML
+   del artefacto en escritorio (1440x900) y movil (390x844): render, consola
+   sin errores, red sin 4xx/5xx propios, peticiones propias sin fallo y axe sin
+   violaciones critical/serious;
+5. ejecuta Lighthouse CI con `.lighthouserc.json` y la baseline documentada en
+   `docs/lighthouse-baseline.md` (performance en `warn`, accessibility/best
+   practices/SEO de portada en `error`, SEO de la privacidad en `warn` porque es
+   borrador legal `noindex`).
+
+`.github/workflows/pages.yml` solo despliega con `needs: gate`, descargando el
+artefacto exacto producido por el gate (`pages-site-<sha>`) y publicandolo en
+`github-pages`; no reconstruye el sitio en el job de deploy. Despues del deploy,
+el job `public-qa` ejecuta la misma QA de navegador contra la URL publicada
+(`--url` + `--expected-sha`) y sube su informe como artefacto.
+`pr-validation.yml` invoca exactamente el mismo gate reutilizable. Todas las
+acciones de los workflows estan fijadas por SHA completo de 40 hex y los
+permisos se limitan a `contents: read`, salvo `pages: write` + `id-token: write`
+en el job `deploy`.
+
+Comandos locales:
+
+```sh
+npm ci
+npm run build-pages
+npm run check-artifact
+npm run check
+npm run qa-browser
+npm run qa-lighthouse
+npm run test-issue80
+```
+
+Evidencias: informes de QA en `qa-report/browser/report.json` y
+`qa-report/browser/summary.md` (capturas en `qa-report/browser/screenshots/`);
+Lighthouse en `.lighthouseci/`; en CI se enlazan los artefactos
+`pages-site-<sha>`, `qa-browser-<sha>`, `qa-lighthouse-<sha>` y
+`qa-public-<sha>`. El diagnostico de `canonicalHealth=degraded` y su enlace al
+seguimiento de IssueFlow estan en
+`docs/canonical-health-2026-12-27.md`.
