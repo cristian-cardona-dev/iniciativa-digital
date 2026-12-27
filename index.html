@@ -445,6 +445,16 @@
       .chip.name { left: 0.9rem; background: rgba(255, 253, 248, 0.92); color: var(--ink); }
       .chip.demo { right: 0.9rem; background: rgba(29, 26, 36, 0.88); color: #fff; letter-spacing: 0.08em; font-size: 0.78rem; }
       .chip.catalogo { right: 0.9rem; background: var(--violet); color: #fff; letter-spacing: 0.08em; font-size: 0.78rem; }
+      .metrics {
+        position: absolute; top: 0.9rem; right: 0.9rem; z-index: 2;
+        display: inline-flex; align-items: center; gap: 0.65rem;
+        background: rgba(29, 26, 36, 0.82); color: #fff;
+        font-weight: 700; font-size: 0.85rem;
+        padding: 0.42rem 0.85rem; border-radius: 999px; white-space: nowrap;
+        pointer-events: none;
+      }
+      .metrics .metric { display: inline-flex; align-items: center; gap: 0.32rem; }
+      .metrics svg { width: 15px; height: 15px; fill: #fff; flex: none; }
       .chat-media {
         background: linear-gradient(150deg, #4a2270, var(--violet-deep));
         display: flex; flex-direction: column; justify-content: center;
@@ -752,6 +762,7 @@
                     <img class="focus-faces" src="reel-dulcero.svg" sizes="(max-width: 560px) 92vw, (max-width: 1020px) 45vw, 300px" width="1152" height="2096" alt="Escena del reel del dulcero de GEOS Digital en Instagram: un joven entra en una pastelería y el dulcero mayor le atiende tras el mostrador" loading="lazy" decoding="async" />
                     <a class="media-link" href="https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/" target="_blank" rel="noopener" aria-label="Ver el reel del dulcero en Instagram"></a>
                     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.15 1.15 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8z"/></svg></span>
+                    <span class="metrics" role="img" aria-label="624 me gusta y 11.085 visualizaciones en Instagram"><span class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>624</span><span class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5 0 9.3 3 11 7-1.7 4-6 7-11 7S2.7 16 1 12c1.7-4 6-7 11-7zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>11.085</span></span>
                     <span class="tag">Vídeo</span>
                   </div>
                   <div class="card-body">
