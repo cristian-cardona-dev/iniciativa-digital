@@ -22,7 +22,9 @@ paleta oscura) se sustituyen por checks equivalentes de la nueva portada:
      Marea Bistro etiquetada DEMO (demo ficticia, no cliente real).
      Seccion "Demos para negocios locales" con 2 demos ficticias
      enlazadas y etiquetadas DEMO: Marea Bistro (restaurante) y
-     Sal & Navaja (barberia en Torrevieja), tambien en llms.txt.
+     Sal & Navaja (barberia en Torrevieja), mas la tarjeta del
+     catalogo de Sensaciones Kids (chip CATALOGO, sin etiqueta DEMO),
+     tambien en llms.txt.
   3. Redes sociales verificadas (Instagram, TikTok, Facebook) en
      cabecera, seccion Siguenos y pie; sin YouTube, LinkedIn ni WhatsApp
      (no constan en la bio actual; no inventar redes).
@@ -56,6 +58,7 @@ SOCIALS = (
 REEL_URL = "https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/"
 DEMO_URL = "https://cristian-cardona-dev.github.io/marea-bistro-demo/"
 BARBER_DEMO_URL = "https://cristian-cardona-dev.github.io/barberia-demo/"
+SENSACIONES_URL = "https://sensaciones-kids.pages.dev"
 CANONICAL = "https://cristian-cardona-dev.github.io/iniciativa-digital/"
 
 
@@ -181,11 +184,15 @@ def check_cards(failures: list[str]) -> None:
     # Miniatura HD del reel: dimensiones declaradas de alta resolucion.
     if 'width="1152" height="2096"' not in html:
         failures.append("tarjetas: la miniatura del reel debe declarar dimensiones HD 1152x2096")
-    for asset in ("reel-dulcero.svg", "marea-paella.svg", "marea-bistro-demo.svg", "sal-navaja-demo.svg"):
+    for asset in ("reel-dulcero.svg", "marea-paella.svg", "marea-bistro-demo.svg", "sal-navaja-demo.svg", "sensaciones-kids-catalogo.svg"):
         if not (ROOT / asset).exists():
             failures.append(f"tarjetas: falta el asset local {asset}")
-    if html.count('class="demo-card') != 2:
-        failures.append("demos: debe haber exactamente 2 tarjetas de demo (Marea y Sal & Navaja)")
+    if html.count('class="demo-card') != 3:
+        failures.append("demos: debe haber 3 tarjetas (Marea, Sal & Navaja y Sensaciones Kids)")
+    if html.count('class="chip demo"') < 2:
+        failures.append("demos: Marea y Sal & Navaja deben llevar chip DEMO")
+    if html.count('class="chip catalogo"') != 1:
+        failures.append("demos: Sensaciones Kids debe llevar chip CATALOGO")
     # Marea es demo ficticia: nunca como cliente real.
     if "demo ficticia" not in html and "no es un cliente real" not in html:
         failures.append("tarjetas: Marea Bistro debe identificarse como demo ficticia")
@@ -237,7 +244,7 @@ def check_ai_readable(failures: list[str]) -> None:
         failures.append("IA: falta llms.txt")
     else:
         text = llms.read_text(encoding="utf-8")
-        for marker in ("GEOS Digital", "Torrevieja", REEL_URL, DEMO_URL, BARBER_DEMO_URL, "Sal & Navaja"):
+        for marker in ("GEOS Digital", "Torrevieja", REEL_URL, DEMO_URL, BARBER_DEMO_URL, "Sal & Navaja", SENSACIONES_URL, "Sensaciones Kids"):
             if marker not in text:
                 failures.append(f"IA: llms.txt no menciona: {marker}")
     robots = ROOT / "robots.txt"
