@@ -480,6 +480,11 @@ en Pages (`.github/workflows/pages.yml`). El gate:
    practices/SEO de portada en `error`, SEO de la privacidad en `warn` porque es
    borrador legal `noindex`).
 
+Cada job de QA publica su informe como artefacto (`qa-browser-<sha>` y
+`qa-lighthouse-<sha>`). El directorio oculto `.lighthouseci` se sube con
+`include-hidden-files: true` y `if-no-files-found: error` para que un informe
+Lighthouse ausente haga fallar el gate en lugar de pasar sin evidencia.
+
 `.github/workflows/pages.yml` solo despliega con `needs: gate`, descargando el
 artefacto exacto producido por el gate (`pages-site-<sha>`) y publicandolo en
 `github-pages`; no reconstruye el sitio en el job de deploy. Despues del deploy,

@@ -94,6 +94,9 @@ def check_ci_gate(failures: list[str]) -> None:
         "--expected-sha \"${{ github.sha }}\"",
         "qa-report/browser",
         "npx lhci autorun --config=.lighthouserc.json",
+        "qa-lighthouse-${{ github.sha }}",
+        "include-hidden-files: true",
+        "if-no-files-found: error",
         "npx playwright install --with-deps chromium",
         "npm ci",
     ):
