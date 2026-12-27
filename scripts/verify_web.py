@@ -162,6 +162,8 @@ def check_cards(failures: list[str]) -> None:
             failures.append(f"tarjetas: falta la regla de altura uniforme: {marker}")
     for marker in (
         "Reels y vídeos cortos",
+        "624",
+        "11.085",
         "Posts y carruseles",
         "Respuestas y procesos",
         "Webs para captar clientes",
