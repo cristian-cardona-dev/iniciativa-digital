@@ -12,11 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def check_issue74_pages_artifact(failures: list[str]) -> None:
-    """Issue #74: el artefacto de Pages debe construirse autocontenido.
+    """Issue #74/#82: el artefacto de Pages debe construirse autocontenido.
 
-    Ejecuta el test independiente que valida rutas anidadas, dependencias
-    locales, la proyección pública sanitizada del catálogo y la ausencia
-    de contenido interno en el artefacto.
+    Ejecuta el test independiente que valida la allowlist plana, dependencias
+    locales, la retirada completa del showcase público y el gate anti-fugas.
     """
     test_py = ROOT / "scripts" / "test_issue74_pages_artifact.py"
     if not test_py.exists():
@@ -37,9 +36,9 @@ def check_issue74_pages_artifact(failures: list[str]) -> None:
 def check_issue75_artifact_checker(failures: list[str]) -> None:
     """Issue #75: el checker de artefacto queda cableado en la verificación.
 
-    Ejecuta los tests del checker (incluido el caso real de la galería
-    rota en Pages) y comprueba el artefacto construido con build_pages.py:
-    toda dependencia runtime referenciada debe existir en el artefacto.
+    Ejecuta los tests del checker (incluido el caso de dependencias rotas)
+    y comprueba el artefacto construido con build_pages.py: toda dependencia
+    runtime referenciada debe existir en el artefacto.
     """
     test_py = ROOT / "scripts" / "test_artifact_checker.py"
     checker_py = ROOT / "scripts" / "artifact_checker.py"

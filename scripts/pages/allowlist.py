@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Allowlist pública y gate de rutas prohibidas (Issue #84).
+"""Allowlist pública y gate de rutas prohibidas (Issues #84/#82).
 
-Solo nombres de archivo planos en la raíz pueden entrar en ALLOWLIST. Las
-dependencias anidadas (scripts públicos, manifiesto proyectado y assets
-aprobados) se añaden explícitamente en el builder, nunca por copia de
-directorios. `internal/`, `docs/`, `scripts/`, `content/` y `.github/` están
-fuera de la publicación, de modo que la demo editorial no puede publicarse
-por accidente incluso si alguien intenta añadirla a la allowlist.
+Solo nombres de archivo planos en la raíz pueden entrar en ALLOWLIST. Desde
+la retirada del showcase (Issue #82) el artefacto público no publica scripts
+externos, manifiesto de catálogo ni directorio `assets/`: la portada es
+autocontenida y el catálogo editorial sintético permanece exclusivamente en
+`content/` para uso interno. El gate fail-closed rechaza cualquier ruta
+anidada o contenido interno (`internal/`, `docs/`, `scripts/`, `content/`,
+`.github/`, `_demo_library/`), de modo que ni la demo editorial ni un
+catálogo no aprobado puedan publicarse por accidente.
 """
 
 from __future__ import annotations
@@ -46,20 +48,20 @@ ALLOWLIST = (
     "robots.txt",
 )
 
-# Dependencias JS públicas referenciadas por index.html en tiempo de
-# ejecución. Se copian preservando su ruta anidada dentro del artefacto.
-PUBLIC_SCRIPTS = (
-    "scripts/social-embeds.js",
-    "scripts/showcase-gallery.js",
+# Retirada completa del showcase público (Issue #82): la portada no carga
+# scripts externos ni manifiesto de catálogo. Estos espacios de nombre están
+# prohibidos en el artefacto para impedir reintroducir runtime muerto.
+FORBIDDEN_ARTIFACT_DIRS = frozenset(
+    {
+        "scripts",
+        "content",
+        "assets",
+        "internal",
+        "docs",
+        ".github",
+        "_demo_library",
+    }
 )
-
-# Ruta del manifiesto dentro del artefacto (la que la galería hace
-# fetch con './content/catalog.manifest.json'). Su contenido es la
-# proyección pública, nunca el manifiesto editorial interno.
-MANIFEST_REL = "content/catalog.manifest.json"
-
-# Destino de los assets de la proyección pública.
-ASSETS_DIR = "assets"
 
 # Prefijos de nombre prohibidos en la raíz del artefacto.
 FORBIDDEN_NAME_PREFIXES = (

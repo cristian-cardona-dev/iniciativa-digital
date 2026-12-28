@@ -45,6 +45,9 @@ def check_root_hygiene(failures: list[str]) -> None:
             failures.append(f"demo editorial en la raíz: {name}")
     if (SCRIPTS / "editorial-control.js").exists():
         failures.append("demo editorial aún en scripts/editorial-control.js")
+    for retired in ("showcase-gallery.js", "social-embeds.js"):
+        if (SCRIPTS / retired).exists():
+            failures.append(f"runtime del showcase retirado aún en scripts/{retired} (Issue #82)")
 
     if not QA_DIR.is_dir():
         failures.append("falta docs/evidence/qa/")
@@ -94,7 +97,6 @@ def check_split_responsibilities(failures: list[str]) -> None:
         "scripts/verifiers/hygiene_checks.py",
         "scripts/pages/__init__.py",
         "scripts/pages/allowlist.py",
-        "scripts/pages/catalog_projection.py",
         "scripts/pages/references.py",
         "scripts/pages/artifact.py",
         "scripts/pages/builder.py",
@@ -145,11 +147,9 @@ def check_publication_gate(failures: list[str], workspace: Path) -> None:
     if not checker["ok"]:
         failures.append(f"artifact_checker detectó referencias rotas: {checker['missing'][:3]}")
 
-    catalog = json.loads((out / build_pages.MANIFEST_REL).read_text(encoding="utf-8"))
-    expected = set(build_pages.ALLOWLIST) | set(build_pages.PUBLIC_SCRIPTS) | {build_pages.MANIFEST_REL}
-    expected |= {asset["path"] for asset in catalog.get("assets", [])}
+    expected = set(build_pages.ALLOWLIST)
     if paths != expected:
-        failures.append(f"artefacto != allowlist proyectada: extra={sorted(paths - expected)[:5]}")
+        failures.append(f"artefacto != allowlist plana: extra={sorted(paths - expected)[:5]}")
 
     # Negativo 1: añadir la demo editorial a la allowlist debe fallar el build.
     for injected in ("editorial-control.html", "internal/editorial-control/editorial-control.html"):
@@ -181,9 +181,7 @@ def check_publication_gate(failures: list[str], workspace: Path) -> None:
     (broken / "captura-issue48-desktop-1440x900.png").write_bytes(b"\x89PNG")
     (broken / "internal" / "editorial-control").mkdir(parents=True)
     shutil.copy2(EDITORIAL_DIR / "editorial-control.js", broken / "internal" / "editorial-control" / "editorial-control.js")
-    problems = build_pages.verify_artifact(broken, expected, catalog, json.loads(
-        (ROOT / build_pages.MANIFEST_REL).read_text(encoding="utf-8")
-    ))
+    problems = build_pages.verify_artifact(broken, expected)
     if not any("editorial-control" in p for p in problems):
         failures.append("verify_artifact no detecta editorial-control en el artefacto")
     if not any("captura-" in p for p in problems):
@@ -191,13 +189,16 @@ def check_publication_gate(failures: list[str], workspace: Path) -> None:
     if not artifact_mod.forbidden_artifact_paths(broken):
         failures.append("forbidden_artifact_paths no detecta contenido interno")
 
-    # Negativo 3: un asset aprobado no puede apuntar a internal/ ni a capturas.
-    for bad_path in ("internal/editorial-control/editorial-control.js", "captura-issue48-desktop-1440x900.png"):
-        try:
-            build_pages.validate_asset_source(bad_path, "probe")
-            failures.append(f"validate_asset_source acepta ruta prohibida: {bad_path}")
-        except SystemExit:
-            pass
+    # Negativo 3: reintroducir runtime o catálogo retirado debe fallar el gate.
+    (broken / "scripts").mkdir(exist_ok=True)
+    (broken / "scripts" / "showcase-gallery.js").write_text("// retirado", encoding="utf-8")
+    (broken / "content").mkdir(exist_ok=True)
+    shutil.copy2(ROOT / "content" / "catalog.manifest.json", broken / "content" / "catalog.manifest.json")
+    problems = build_pages.verify_artifact(broken, expected)
+    if not any("scripts/showcase-gallery.js" in p for p in problems):
+        failures.append("verify_artifact no detecta scripts/showcase-gallery.js reintroducido")
+    if not any("content/catalog.manifest.json" in p for p in problems):
+        failures.append("verify_artifact no detecta content/catalog.manifest.json reintroducido")
 
 
 def main() -> int:

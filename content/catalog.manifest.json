@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "language": "es",
     "synthetic": true,
-    "note": "Todos los datos del catálogo son sintéticos y se basan en contenido ya existente del sitio. No se atribuyen permisos, derechos ni consentimientos reales."
+    "note": "Todos los datos del catálogo son sintéticos y se basan en contenido ya existente del sitio. No se atribuyen permisos, derechos ni consentimientos reales. Retirada del showcase público en Issue #82: ninguna pieza está aprobada para exhibición pública ni para redes."
   },
   "taxonomy": {
     "types": ["reel", "carousel", "post", "story", "image", "3d", "animation", "motion-graphics"],
@@ -95,12 +95,12 @@
       "duration_seconds": null,
       "audience": "marketing",
       "origin": "site",
-      "state": "approved",
-      "published": true,
+      "state": "withdrawn",
+      "published": false,
       "demo": false,
       "concept": false,
       "in_production": false,
-      "showcaseApproved": true,
+      "showcaseApproved": false,
       "socialApproved": false,
       "brief": "Explicar el flujo de contenido con una pieza cuadrada reutilizable.",
       "prompt": "Post sintético sobre planificar, producir, revisar y publicar con criterio humano.",
@@ -159,7 +159,7 @@
       "concept": false,
       "in_production": true,
       "showcaseApproved": false,
-      "socialApproved": true,
+      "socialApproved": false,
       "brief": "Registrar una pieza de campaña en producción sin publicar automáticamente.",
       "prompt": "Pieza sintética de producto, sin datos ni testimonios reales.",
       "qa": { "composition": "pass", "anatomy": "n/a", "continuity": "n/a", "artifacts": "none", "accessibility": "pending review" },

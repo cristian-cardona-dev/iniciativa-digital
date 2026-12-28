@@ -18,11 +18,11 @@ proyecto; la evidencia de QA y el trabajo interno viven fuera de la raíz:
 | Ruta | Responsabilidad | Publicada en Pages |
 | --- | --- | --- |
 | `index.html`, `privacidad.html`, `*.svg`, `desktop-screenshot.webp`, `llms.txt`, `robots.txt` | Sitio público (allowlist plana en `scripts/pages/allowlist.py`) | Sí |
-| `scripts/pages/` | Build de Pages: `allowlist`, `catalog_projection`, `references`, `artifact`, `builder` | No |
+| `scripts/pages/` | Build de Pages: `allowlist`, `references`, `artifact`, `builder` | No |
 | `scripts/build_pages.py` | Entrada compatible del build (reexporta `scripts/pages/`) | No |
 | `scripts/verifiers/` | Verificadores troceados: `site_checks`, `editorial_checks`, `publish_checks`, `hygiene_checks` | No |
 | `scripts/verify_web.py` | Entrada compatible que ejecuta todos los checks | No |
-| `content/` | Catálogo editorial interno (`catalog.manifest.json`, schema y ejemplos) | Solo proyección pública sanitizada |
+| `content/` | Catálogo editorial interno sintético (`catalog.manifest.json`, schema y ejemplos) | No (retirado en Issue #82) |
 | `internal/editorial-control/` | Demo editorial local (`DEMO LOCAL`), separada del sitio | No, bloqueada por gate |
 | `docs/evidence/qa/` | Capturas y artefactos de QA; mapa histórico en `docs/evidence/README.md` | No |
 
@@ -37,11 +37,11 @@ python scripts/artifact_checker.py _site
 `build_pages.py` construye `_site/` en dos gate fail-closed: primero valida
 que la allowlist solo contenga archivos planos permitidos (nunca `internal/`,
 `docs/`, `editorial-control*` ni `captura-*`), y después verifica el
-artefacto completo: archivos exactos, proyección pública del catálogo sin
-campos internos, referencias locales resueltas y ausencia de tokens internos.
-Si algo falla, el build termina con código distinto de cero y `_site` no debe
-subirse. Para previsualizar la biblioteca local de demos (nunca pública):
-`npm run build-demo-library`.
+artefacto completo: archivos exactos iguales a la allowlist, ausencia de
+runtime/catálogo retirado, referencias locales resueltas y ausencia de tokens
+o identificadores del catálogo interno. Si algo falla, el build termina con
+código distinto de cero y `_site` no debe subirse. Para previsualizar la
+biblioteca local de demos (nunca pública): `npm run build-demo-library`.
 
 ### Gate
 
@@ -85,14 +85,16 @@ conservan en `docs/evidence/qa/` y en el historial de Git.
    comprobar que tiene derechos, consentimiento y accesibilidad documentados.
    No inventar clientes, derechos, consentimientos ni datos legales.
 2. Registrar la pieza en `content/catalog.manifest.json` con su estado,
-   versiones y `rights`/`consent`/`accessibility`. Activar
-   `showcaseApproved: true` solo con autorización explícita de exhibición;
-   `socialApproved` es independiente y ninguna aprobación implica la otra.
+   versiones y `rights`/`consent`/`accessibility`. El catálogo actual es
+   sintético (`metadata.synthetic: true`): ninguna pieza puede activar
+   `showcaseApproved: true` ni `socialApproved: true` sin rights/consent
+   verificables y autorización humana explícita. Las aprobaciones son
+   independientes y ninguna implica la otra.
 3. Si el asset debe servirse desde la raíz pública, añadir **solo** su nombre
    plano a `ALLOWLIST` en `scripts/pages/allowlist.py`. La demo editorial de
    `internal/editorial-control/` y las capturas de QA jamás entran ahí.
 4. Ejecutar `npm run check` (incluye validación de catálogo, gobernanza,
-   proyección sanitizada, checker de artefacto y gate de higiene) y revisar
+   gate anti-fugas de retirada, checker de artefacto y gate de higiene) y revisar
    el diff de `_site` antes de la PR. Publicar contenido es una decisión
    separada y requiere aprobación humana.
 
@@ -466,7 +468,7 @@ Validaciones específicas: `python scripts/test_issue63_editorial_control.py`,
 `python scripts/verify_web.py`. Consulte también la documentación en
 `internal/editorial-control/README.md` y `docs/governance-target-model.md`.
 
-## Despliegue de Pages (allowlist)
+## Despliegue de Pages (allowlist, Issue #74)
 
 Pages publica solo los archivos permitidos en el allowlist definido en
 `scripts/pages/allowlist.py` (reexportado por `scripts/build_pages.py`, entrada
@@ -478,28 +480,17 @@ compatible del workflow). Los archivos publicados en la raíz son:
 `pillar-growth.svg`, `reel-sample.svg`, `carousel-sample.svg`,
 `post-sample.svg` y `story-sample.svg`.
 
-Además de la allowlist raíz, el artefacto conserva sus rutas anidadas
-con las dependencias públicas que `index.html` carga en tiempo de
-ejecución (Issue #74):
-
-- `scripts/social-embeds.js` y `scripts/showcase-gallery.js`, los dos
-  únicos scripts públicos.
-- `content/catalog.manifest.json`, que en el artefacto es una
-  **proyección pública** derivada del manifiesto editorial: solo piezas
-  con `showcaseApproved=true` y solo los campos necesarios para
-  renderizar (id, título, categorías, formatos, brief, demo, concepto y
-  assets). Sin prompts, costes, job/asset IDs, QA, derechos,
-  consentimientos, estados ni registros no aprobados. Si no hay piezas
-  aprobadas, la proyección queda vacía y la galería muestra su estado
-  vacío; nunca se filtra una pieza no aprobada como respaldo.
-- `assets/`, con únicamente los archivos referenciados por esa
-  proyección pública.
+Desde la Issue #82 **no hay dependencias anidadas en el artefacto**: la
+portada no carga scripts externos y el showcase, sus embeds y la proyección
+pública del catálogo se retiraron por completo (`scripts/showcase-gallery.js`,
+`scripts/social-embeds.js`, `content/catalog.manifest.json` y `assets/`).
 
 El build verifica el artefacto antes de publicar: si alguna
 referencia local de HTML/CSS/JS apunta a un archivo ausente, si aparece
-un archivo fuera de la allowlist pública (`editorial-control`,
-fixtures, tests, manifiesto interno, capturas) o si la proyección
-contiene campos internos, el build falla y Pages no se despliega.
+un archivo fuera de la allowlist plana (`scripts/`, `content/`, `assets/`,
+`editorial-control`, fixtures, tests, capturas) o si algún texto del
+artefacto contiene tokens o identificadores del catálogo interno, el build
+falla y Pages no se despliega.
 
 Los archivos de `internal/editorial-control/` (`editorial-control.html` y
 `editorial-control.js`, antiguamente en la raíz y en `scripts/`),
@@ -511,7 +502,7 @@ artefacto. El modelo de gobernanza del control editorial está en
 `docs/governance-target-model.md`.
 
 Validaciones: `npm run test-pages-artifact`, `npm run test-hygiene` (artefacto
-construido, referencias locales, proyección sanitizada, evidencia fuera de
+construido, referencias locales, retirada del showcase, evidencia fuera de
 raíz, demo editorial aislada y pruebas negativas de filtración) y
 `npm run check`.
 
@@ -528,25 +519,43 @@ Ese directorio no se publica y no se enlaza desde `index.html` hasta aprobación
 específica. `npm run test-demo-library` verifica categorías, formatos,
 trazabilidad, costes y assets.
 
-## Galería multimedia (Issue #60)
+## Retirada del showcase público (Issue #82)
 
-La sección `#showcase-gallery` carga únicamente piezas con
-`showcaseApproved=true`. Presenta filtros por categoría/formato, detalle
-accesible en `<dialog>`, estados vacío/error y carga diferida de imágenes.
-No ejecuta feeds ni integraciones sociales externas.
+**Decisión registrada:** retirada completa del runtime y del catálogo público
+no usado, en lugar de publicar un showcase sin derechos verificables.
 
-Validaciones específicas: `npm run test-gallery`, navegador real y
-`npm run check`.
+Inventario verificado en `content/catalog.manifest.json` (12 piezas, 10
+assets): `metadata.synthetic: true`, `rights.license` = «ejemplo ilustrativo
+(datos sintéticos)», `consent.required: false` y ninguna pieza con derechos,
+consentimiento ni autorización de exhibición reales. La única pieza que
+declaraba `showcaseApproved: true` (`post-geos`, sintética) pasó a
+`state: withdrawn`, `published: false`, `showcaseApproved: false`.
 
-## Embeds sociales oficiales (Issue #61)
+Alcance de la retirada:
 
-El detalle de galería admite URLs oficiales de YouTube, Instagram, TikTok y
-LinkedIn mediante allowlist de hosts. YouTube usa el dominio no cookie; los
-embeds se crean solo al abrir el detalle y con `loading=lazy`. Se conserva un
-fallback externo con `noopener noreferrer`. No hay scraping, API privada,
-tracking previo ni tokens expuestos.
+- Eliminados `scripts/showcase-gallery.js`, `scripts/social-embeds.js` y
+  `scripts/pages/catalog_projection.py`: ninguno era cargado por `index.html`.
+- `_site/` publica únicamente la allowlist plana: sin `scripts/`, sin
+  `content/catalog.manifest.json`, sin `assets/` proyectados.
+- El catálogo sintético y la demo editorial local
+  (`internal/editorial-control/`) permanecen como herramientas internas,
+  separadas del sitio público por el gate fail-closed.
+- Los tests `test_issue60_gallery.py`, `test_issue61_embeds.py`,
+  `test_issue74_pages_artifact.py`, `test_artifact_checker.py` y
+  `test_issue84_hygiene_gate.py` verifican la retirada y conservan (y
+  refuerzan) el gate anti-fugas con pruebas negativas.
 
-Validaciones específicas: `npm run test-embeds` y `npm run check`.
+Requisitos para rehabilitar un showcase en el futuro (decisión humana
+separada): piezas reales con derechos y consentimiento verificables, campos
+públicos mínimos, embeds oficiales con fallback probado en navegador y
+evidencia de QA enlazada al SHA publicado. Ningún ejemplo ficticio se
+presenta como cliente real; las demos locales siguen declaradas como tales.
+
+Evidencia de QA del artefacto construido (capturas desktop/móvil y alcance
+de la QA pública por SHA): `docs/evidence/README.md`.
+
+Validaciones específicas: `npm run test-gallery`, `npm run test-embeds`,
+`npm run test-pages-artifact`, `npm run test-hygiene` y `npm run check`.
 
 # Trigger CI for PR #17 merge
 # CI trigger

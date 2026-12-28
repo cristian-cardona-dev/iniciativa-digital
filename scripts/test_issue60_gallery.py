@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
+"""Regresión de la retirada del showcase público (Issues #60/#82).
+
+La portada aprobada no monta galería ni carga scripts externos. Este test
+impide reintroducir runtime muerto o aprobaciones sintéticas de exhibición
+sin derechos verificables.
+"""
+
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 MANIFEST = ROOT / "content" / "catalog.manifest.json"
-SCRIPT = ROOT / "scripts" / "showcase-gallery.js"
+GALLERY_JS = ROOT / "scripts" / "showcase-gallery.js"
 
 failures: list[str] = []
 
@@ -16,55 +22,42 @@ if not INDEX.exists():
     failures.append("falta index.html")
 if not MANIFEST.exists():
     failures.append("falta content/catalog.manifest.json")
-if not SCRIPT.exists():
-    failures.append("falta scripts/showcase-gallery.js")
+if GALLERY_JS.exists():
+    failures.append("scripts/showcase-gallery.js debe estar retirado (Issue #82)")
 
 if INDEX.exists():
     html = INDEX.read_text(encoding="utf-8")
-    # La nueva portada aprobada (2026-12-26) sustituye al showcase: la
-    # galeria ya no se monta en index.html. Se conserva la verificacion
-    # del script y del catalogo para una futura pagina de showcase.
     if "prefers-reduced-motion" not in html:
         failures.append("index.html falta prefers-reduced-motion")
-
-if SCRIPT.exists():
-    js = SCRIPT.read_text(encoding="utf-8")
     for marker in (
-        "showcaseApproved",
-        "showcase-grid",
-        "showcase-detail",
-        "showcase-empty",
-        "showcase-error",
-        "showcase-loading",
-        "showcase-result-count",
-        "showModal",
-        "media.addEventListener('error'",
-        "detail.addEventListener('close'",
+        'id="showcase-gallery"',
+        "showcase-gallery.js",
+        "social-embeds.js",
+        "content/catalog.manifest.json",
+        "IssueSocialEmbeds",
     ):
-        if marker not in js:
-            failures.append(f"showcase-gallery.js falta marcador: {marker}")
+        if marker in html:
+            failures.append(f"index.html reintroduce runtime retirado: {marker}")
 
 if MANIFEST.exists():
     try:
         catalog = json.loads(MANIFEST.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         failures.append(f"catalog JSON inválido: {exc}")
-        catalog = {}
-
-    assets = {asset.get("id"): asset for asset in catalog.get("assets", []) if isinstance(asset, dict)}
-    approved = [item for item in catalog.get("items", []) if isinstance(item, dict) and item.get("showcaseApproved") is True]
-    if not approved:
-        failures.append("no hay piezas con showcaseApproved=true")
-    for item in approved:
-        item_id = item.get("id", "?")
-        for asset_id in item.get("assets", []):
-            asset = assets.get(asset_id)
-            if not asset:
-                failures.append(f"pieza aprobada {item_id} referencia asset inexistente")
-                continue
-            path = asset.get("path")
-            if path and not (ROOT / path).exists():
-                failures.append(f"pieza aprobada {item_id} asset inexistente: {path}")
+    else:
+        if catalog.get("metadata", {}).get("synthetic") is not True:
+            failures.append("el catálogo interno debe declarar metadata.synthetic=true")
+        for flag in ("showcaseApproved", "socialApproved"):
+            approved = [
+                item
+                for item in catalog.get("items", [])
+                if isinstance(item, dict) and item.get(flag) is True
+            ]
+            if approved:
+                failures.append(
+                    f"no puede haber piezas con {flag}=true en un catálogo sintético sin derechos verificables: "
+                    + ", ".join(str(item.get("id")) for item in approved)
+                )
 
 if failures:
     for failure in failures:

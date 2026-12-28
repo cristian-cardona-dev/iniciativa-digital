@@ -34,3 +34,21 @@ la tabla sirve de mapa para cualquier enlace histórico a la ruta antigua.
 
 Los directorios `_site/`, `_demo_library/` y `_e2e/` son generados y están
 ignorados en `.gitignore`; nunca forman parte de la evidencia versionada.
+
+## Retirada del showcase (Issue #82)
+
+Capturas del artefacto `_site` construido desde el HEAD de la PR
+(`python scripts/build_pages.py --root . --out _site` +
+`python scripts/artifact_checker.py _site` → OK: 23 archivos, 7 referencias
+runtime), en navegador Chromium headless (Playwright) sobre servidor local
+de `_site` (`index.html` y `privacidad.html` HTTP 200, cero errores de
+consola/página, cero peticiones a `scripts/`, `content/` ni `assets/`, cero
+scripts externos, sin desbordamiento horizontal a 1440×900 y 390×844 y textos
+de demo honestamente etiquetados):
+
+- `docs/evidence/qa/captura-issue82-retirada-desktop-1440x900.png`
+- `docs/evidence/qa/captura-issue82-retirada-mobile-390x844.png`
+
+La QA de la URL pública por SHA se realiza una vez fusionado el commit en
+`main` y desplegado por `.github/workflows/pages.yml` (la publicación es una
+decisión del pipeline autorizado, no de esta sesión).
