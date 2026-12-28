@@ -3,10 +3,9 @@
 
 Verifica que toda dependencia runtime referenciada por el HTML/CSS/JS/JSON
 del artefacto construido (_site) existe dentro del propio artefacto.
-Habría cazado el defecto de la galería: index.html cargaba
-scripts/showcase-gallery.js, scripts/social-embeds.js y
-content/catalog.manifest.json, pero la allowlist de build_pages.py
-excluía scripts/ y content/, así que en Pages daban 404.
+Se originó tras detectar un defecto histórico de dependencias locales
+publicadas sin sus archivos; desde la Issue #82 la portada es autocontenida
+y el checker sigue protegiendo contra cualquier referencia local rota.
 
 Uso:
     python3 artifact_checker.py <directorio_artefacto> [--json]

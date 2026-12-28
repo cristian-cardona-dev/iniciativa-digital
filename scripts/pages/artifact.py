@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
-"""Verificación fail-closed del artefacto de Pages (Issues #69/#74/#84)."""
+"""Verificación fail-closed del artefacto de Pages (Issues #69/#74/#84/#82).
+
+Desde la retirada del showcase (#82) el artefacto es planar y autocontenido:
+exactamente ALLOWLIST, sin scripts externos, sin manifiesto público de
+catálogo y sin `assets/` proyectados. El gate anti-fugas se conserva y
+refuerza: comprueba rutas prohibidas, tokens internos, identificadores del
+catálogo editorial y referencias locales resueltas.
+"""
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
-from .allowlist import MANIFEST_REL
-from .catalog_projection import FORBIDDEN_MANIFEST_TOKENS, _walk_keys
+from .allowlist import (
+    ALLOWLIST,
+    FORBIDDEN_ARTIFACT_DIRS,
+    FORBIDDEN_EXACT_NAMES,
+    FORBIDDEN_NAME_PREFIXES,
+    ROOT,
+)
 from .references import check_local_references
 
-# Tokens internos que no deben aparecer en NINGÚN texto del artefacto.
+# Tokens internos y de runtime retirado que no deben aparecer en NINGÚN
+# texto del artefacto público.
 FORBIDDEN_ARTIFACT_TOKENS = (
     "editorial-control",
     "DEMO LOCAL",
@@ -17,17 +31,33 @@ FORBIDDEN_ARTIFACT_TOKENS = (
     "sessionStorage",
     "catalog.examples",
     "catalog.schema",
+    "catalog.manifest.json",
+    "showcase-gallery.js",
+    "social-embeds.js",
+    "showcaseApproved",
+    'showcaseApproved":',
+    "socialApproved",
+    "state_transitions",
     "job_id",
     "asset_id",
     "cost_estimated",
     "cost_real",
     "generation_status",
-    "socialApproved",
-    "state_transitions",
+    '"prompt":',
+    '"rights":',
+    '"consent":',
+    '"metadata":',
+    '"taxonomy":',
 )
 
+# Extensiones de texto inspeccionadas en busca de fugas.
+TEXT_EXTENSIONS = frozenset(
+    {".html", ".htm", ".js", ".css", ".json", ".svg", ".txt"}
+)
+
+
 def forbidden_artifact_paths(out: Path) -> list[str]:
-    """Ningún archivo ni carpeta interna puede estar en el artefacto."""
+    """Ningún archivo ni carpeta interna o de runtime retirado puede estar en el artefacto."""
     problems: list[str] = []
     out = Path(out)
     for path in sorted(out.rglob("*")):
@@ -36,59 +66,33 @@ def forbidden_artifact_paths(out: Path) -> list[str]:
         rel = path.relative_to(out).as_posix()
         parts = rel.split("/")
         name = parts[-1]
-        if parts[0] in ("internal", "docs", ".github", "_demo_library"):
-            problems.append(f"directorio interno en el artefacto: {rel}")
+        if parts[0] in FORBIDDEN_ARTIFACT_DIRS:
+            problems.append(f"directorio interno o retirado en el artefacto: {rel}")
         elif (
-            name.startswith("editorial-control")
+            name.startswith(FORBIDDEN_NAME_PREFIXES)
             or name.startswith("captura-")
             or name.startswith("test_")
             or name.endswith(".py")
             or name.endswith(".md")
-            or name in (".gitignore", "package.json")
+            or name in FORBIDDEN_EXACT_NAMES
         ):
             problems.append(f"archivo prohibido en el artefacto: {rel}")
     return problems
 
 
-def leak_problems(public: dict, catalog: dict, out: Path) -> list[str]:
-    """El manifiesto público no puede filtrar piezas ni metadatos internos."""
+def leak_problems(out: Path, catalog: dict | None = None) -> list[str]:
+    """El artefacto no puede filtrar tokens internos ni piezas del catálogo."""
     problems: list[str] = []
-    try:
-        raw = (out / MANIFEST_REL).read_text(encoding="utf-8")
-    except OSError as exc:
-        return [f"no se pudo leer {MANIFEST_REL} del artefacto: {exc}"]
+    out = Path(out)
+    if catalog is None:
+        internal = ROOT / "content" / "catalog.manifest.json"
+        if internal.is_file():
+            catalog = json.loads(internal.read_text(encoding="utf-8"))
+        else:
+            catalog = {}
 
-    for token in FORBIDDEN_MANIFEST_TOKENS:
-        if token in raw:
-            problems.append(f"{MANIFEST_REL} contiene el token interno {token}")
-
-    public_ids = {
-        item.get("id") for item in public.get("items", []) if isinstance(item, dict)
-    }
-    for item in catalog.get("items") or []:
-        if not isinstance(item, dict) or item.get("showcaseApproved") is True:
-            continue
-        item_id = item.get("id")
-        if isinstance(item_id, str) and item_id in public_ids:
-            problems.append(f"el manifiesto público incluye la pieza no aprobada {item_id}")
-        for field in ("id", "title", "prompt"):
-            value = item.get(field)
-            if isinstance(value, str) and value and value in raw:
-                problems.append(
-                    f"el manifiesto público filtra '{field}' de la pieza no aprobada {item_id}"
-                )
-
-    # Ningún fichero del artefacto puede arrastrar marcadores internos.
     for path in sorted(out.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in (
-            ".html",
-            ".htm",
-            ".js",
-            ".css",
-            ".json",
-            ".svg",
-            ".txt",
-        ):
+        if not path.is_file() or path.suffix.lower() not in TEXT_EXTENSIONS:
             continue
         rel = path.relative_to(out).as_posix()
         try:
@@ -97,27 +101,33 @@ def leak_problems(public: dict, catalog: dict, out: Path) -> list[str]:
             continue
         for token in FORBIDDEN_ARTIFACT_TOKENS:
             if token in text:
-                problems.append(f"{rel}: contiene el token interno '{token}'")
+                problems.append(f"{rel}: contiene el token interno o retirado '{token}'")
+        for item in catalog.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            item_id = item.get("id")
+            if isinstance(item_id, str) and item_id and item_id in text:
+                problems.append(f"{rel}: filtra el id de catálogo interno '{item_id}'")
+            prompt = item.get("prompt")
+            if isinstance(prompt, str) and len(prompt) > 20 and prompt in text:
+                problems.append(f"{rel}: filtra un prompt interno del catálogo")
     return problems
 
 
-def verify_artifact(
-    out: Path,
-    expected: set[str],
-    public: dict,
-    catalog: dict,
-) -> list[str]:
+def verify_artifact(out: Path, expected: set[str] | None = None) -> list[str]:
     """Problemas que impiden publicar el artefacto (lista vacía = ok)."""
     problems: list[str] = []
+    out = Path(out)
     actual = {
         path.relative_to(out).as_posix() for path in out.rglob("*") if path.is_file()
     }
-    for rel in sorted(expected - actual):
+    allowed = set(expected) if expected is not None else set(ALLOWLIST)
+    for rel in sorted(allowed - actual):
         problems.append(f"falta en el artefacto: {rel}")
-    for rel in sorted(actual - expected):
+    for rel in sorted(actual - allowed):
         problems.append(f"archivo fuera de la allowlist pública: {rel}")
     problems.extend(forbidden_artifact_paths(out))
-    problems.extend(leak_problems(public, catalog, out))
+    problems.extend(leak_problems(out))
     problems.extend(check_local_references(out))
     return problems
 
@@ -127,5 +137,4 @@ __all__ = [
     "forbidden_artifact_paths",
     "leak_problems",
     "verify_artifact",
-    "_walk_keys",
 ]

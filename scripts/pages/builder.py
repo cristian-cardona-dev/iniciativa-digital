@@ -1,22 +1,14 @@
 #!/usr/bin/env python3
-"""Orquestación y CLI del build del artefacto de Pages."""
+"""Orquestación y CLI del build del artefacto de Pages (Issue #82: retirada)."""
 
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 from pathlib import Path
 
-from .allowlist import (
-    ALLOWLIST,
-    MANIFEST_REL,
-    PUBLIC_SCRIPTS,
-    ROOT,
-    validate_allowlist,
-)
+from .allowlist import ALLOWLIST, ROOT, validate_allowlist
 from .artifact import verify_artifact
-from .catalog_projection import project_public_catalog
 
 
 def parse_args(argv=None):
@@ -57,12 +49,11 @@ def _prepare_out(root: Path, out: Path) -> None:
     out.mkdir(parents=True)
 
 
-def _copy(root: Path, out: Path, rel: str, expected: set[str], dest: str | None = None) -> None:
-    target = dest or rel
-    destination = out / target
+def _copy(root: Path, out: Path, rel: str, expected: set[str]) -> None:
+    destination = out / rel
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(root / rel, destination)
-    expected.add(target)
+    expected.add(rel)
 
 
 def build(root: Path, out: Path) -> None:
@@ -74,44 +65,15 @@ def build(root: Path, out: Path) -> None:
             "ERROR: allowlist pública inválida:\n  - " + "\n  - ".join(allowlist_problems)
         )
 
-    missing_scripts = [rel for rel in PUBLIC_SCRIPTS if not (root / rel).is_file()]
-    if missing_scripts:
-        raise SystemExit(
-            f"ERROR: falta el script publico referenciado por index.html: {', '.join(missing_scripts)}"
-        )
-    manifest_path = root / MANIFEST_REL
-    if not manifest_path.is_file():
-        raise SystemExit(f"ERROR: falta {MANIFEST_REL}")
-    try:
-        catalog = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        raise SystemExit(f"ERROR: {MANIFEST_REL} no es JSON valido: {exc}")
-
-    # La proyección se calcula ANTES de tocar la salida: un manifiesto
-    # roto no destruye un artefacto anterior valido.
-    public, asset_copies, warnings = project_public_catalog(catalog)
-
+    expected: set[str] = set()
     _prepare_out(root, out)
 
-    expected: set[str] = set()
     for rel in ALLOWLIST:
         _copy(root, out, rel, expected)
-    for rel in PUBLIC_SCRIPTS:
-        _copy(root, out, rel, expected)
 
-    # Manifiesto PUBLICO: nunca se copia el manifiesto editorial interno.
-    manifest_out = out / MANIFEST_REL
-    manifest_out.parent.mkdir(parents=True, exist_ok=True)
-    manifest_out.write_text(
-        json.dumps(public, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    expected.add(MANIFEST_REL)
-
-    for source, dest in asset_copies:
-        _copy(root, out, source, expected, dest=dest)
-
-    # Gate 2: fail-closed sobre el artefacto construido.
-    problems = verify_artifact(out, expected, public, catalog)
+    # Gate 2: fail-closed sobre el artefacto construido. Sin scripts
+    # externos, sin manifiesto público de catálogo y sin assets proyectados.
+    problems = verify_artifact(out, expected)
     if problems:
         raise SystemExit(
             "ERROR: el artefacto de Pages no es autocontenido:\n  - "
@@ -120,15 +82,7 @@ def build(root: Path, out: Path) -> None:
 
     print(f"Publicacion: {len(expected)} archivos copiados en {out}")
     print(f"  - allowlist estatica: {len(ALLOWLIST)}")
-    print(f"  - scripts publicos: {len(PUBLIC_SCRIPTS)}")
-    print(
-        f"  - manifiesto publico: {MANIFEST_REL} "
-        f"({len(public['items'])} piezas aprobadas, {len(public['assets'])} assets)"
-    )
-    for source, _ in asset_copies:
-        print(f"  - asset publico: {source}")
-    for warning in warnings:
-        print(f"AVISO: {warning}")
+    print("  - showcase publico: retirado (Issue #82)")
 
 
 def main(argv=None) -> None:

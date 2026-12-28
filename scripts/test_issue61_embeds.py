@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Regresión de la retirada de embeds del showcase (Issues #61/#82).
+
+Sin catálogo real aprobado ni derechos/consentimiento verificables, no se
+publica runtime de embeds ni se declaran URLs de terceros en el catálogo.
+"""
+
 from __future__ import annotations
 
 import json
@@ -6,77 +12,54 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
-SCRIPT = ROOT / "scripts" / "social-embeds.js"
+EMBEDS_JS = ROOT / "scripts" / "social-embeds.js"
 MANIFEST = ROOT / "content" / "catalog.manifest.json"
+
+ALLOWED_PROVIDERS = frozenset({"youtube", "instagram", "tiktok", "linkedin", None})
 
 failures: list[str] = []
 
 if not INDEX.exists():
     failures.append("falta index.html")
-if not SCRIPT.exists():
-    failures.append("falta scripts/social-embeds.js")
+if EMBEDS_JS.exists():
+    failures.append("scripts/social-embeds.js debe estar retirado (Issue #82)")
 
 if INDEX.exists():
     html = INDEX.read_text(encoding="utf-8")
-    # La nueva portada aprobada (2026-12-26) no monta embeds del showcase
-    # en index.html; se conserva la verificacion del script de embeds y
-    # del catalogo para una futura pagina de showcase.
-
-if SCRIPT.exists():
-    js = SCRIPT.read_text(encoding="utf-8")
     for marker in (
-        "youtube-nocookie.com",
-        "instagram.com",
-        "tiktok.com",
-        "player/v1",
-        "linkedin.com",
-        "loading = 'lazy'",
-        "sandbox",
-        "'_blank'",
-        "noopener",
-        "noreferrer",
-        "provider",
-        "dataset.state",
-        "onload",
-        "onerror",
+        "youtube-nocookie.com/embed/",
+        "instagram.com/p/",
+        "tiktok.com/embed/",
+        "linkedin.com/embed/",
+        "social-embeds.js",
     ):
-        if marker not in js:
-            failures.append(f"social-embeds.js falta marcador: {marker}")
-    for forbidden in ("api_secret", "access_token", "scraping", "scraper"):
-        if forbidden.lower() in js.lower():
-            failures.append(f"social-embeds.js contiene mecanismo prohibido: {forbidden}")
-    mismatch_guard = "if (providerFromUrl(url) !== provider) {\n      clearEmbed(host, fallback);"
-    if mismatch_guard not in js:
-        failures.append("social-embeds.js debe rechazar mismatch de proveedor sin crear fallback")
-
-    for forbidden in ("/embed/v2/", "instagram.com/p/${encodeURIComponent(match[1])}/embed/"):
-        if forbidden in js:
-            failures.append(f"social-embeds.js usa integración no oficial/no vigente: {forbidden}")
-
-    if "new URL(url, window.location.origin)" not in js:
-        failures.append("social-embeds.js debe normalizar URLs antes de validar hosts")
+        if marker in html:
+            failures.append(f"index.html reintroduce embed retirado: {marker}")
 
 if MANIFEST.exists():
     try:
         catalog = json.loads(MANIFEST.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         failures.append(f"catalog JSON inválido: {exc}")
-        catalog = {}
-
-    for item in catalog.get("items", []):
-        if not isinstance(item, dict):
-            continue
-        embed = item.get("embed")
-        if embed is not None:
-            if not isinstance(embed, dict):
-                failures.append(f"item {item.get('id','?')} embed debe ser un objeto")
+    else:
+        for item in catalog.get("items", []):
+            if not isinstance(item, dict):
                 continue
-            provider = embed.get("provider")
-            url = embed.get("url")
-            if provider not in ("youtube", "instagram", "tiktok", "linkedin", None):
-                failures.append(f"item {item.get('id','?')} provider de embed no permitido")
-            if url is not None and not isinstance(url, str):
-                failures.append(f"item {item.get('id','?')} embed.url debe ser texto")
+            embed = item.get("embed")
+            if embed is not None:
+                if not isinstance(embed, dict):
+                    failures.append(f"item {item.get('id', '?')} embed debe ser un objeto")
+                    continue
+                provider = embed.get("provider")
+                url = embed.get("url")
+                if provider not in ALLOWED_PROVIDERS:
+                    failures.append(f"item {item.get('id', '?')} provider de embed no permitido")
+                if url is not None and not isinstance(url, str):
+                    failures.append(f"item {item.get('id', '?')} embed.url debe ser texto")
+                if item.get("showcaseApproved") is True or item.get("socialApproved") is True:
+                    failures.append(
+                        f"item {item.get('id', '?')} declarado aprobado con embed sin derechos verificables"
+                    )
 
 if failures:
     for failure in failures:
