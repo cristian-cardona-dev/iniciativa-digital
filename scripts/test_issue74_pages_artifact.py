@@ -377,6 +377,29 @@ def check_negative_proofs(out: Path, workspace: Path) -> list[str]:
     if not check_leaks(broken, mutated):
         problems.append("G8: check_leaks no detecta el id de una pieza aprobada filtrada")
 
+    # G9: vectores de fuga dentro de un archivo permitido (index.html) deben
+    # ser detectados por el gate de producción verify_artifact, no solo por
+    # los helpers del test.
+    sample = next(item for item in internal["items"] if isinstance(item, dict))
+    prompt = sample.get("prompt", "")
+    for label, payload in (
+        ("token interno", '"prompt":'),
+        ("id de catálogo", str(sample["id"])),
+        ("prompt interno", prompt),
+    ):
+        probe = workspace / f"neg9-{label[:5]}"
+        shutil.copytree(out, probe)
+        index = probe / "index.html"
+        index.write_text(
+            index.read_text(encoding="utf-8").replace(
+                "</body>", f"<!-- {payload.replace('--', '- -')} --></body>", 1
+            ),
+            encoding="utf-8",
+        )
+        gate_problems = build_pages.verify_artifact(probe, root=ROOT)
+        if not gate_problems:
+            problems.append(f"G9: verify_artifact no detecta fuga de {label} en index.html")
+
     return problems
 
 

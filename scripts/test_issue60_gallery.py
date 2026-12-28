@@ -47,16 +47,17 @@ if MANIFEST.exists():
     else:
         if catalog.get("metadata", {}).get("synthetic") is not True:
             failures.append("el catálogo interno debe declarar metadata.synthetic=true")
-        approved = [
-            item
-            for item in catalog.get("items", [])
-            if isinstance(item, dict) and item.get("showcaseApproved") is True
-        ]
-        if approved:
-            failures.append(
-                "no puede haber piezas con showcaseApproved=true en un catálogo sintético sin derechos verificables: "
-                + ", ".join(str(item.get("id")) for item in approved)
-            )
+        for flag in ("showcaseApproved", "socialApproved"):
+            approved = [
+                item
+                for item in catalog.get("items", [])
+                if isinstance(item, dict) and item.get(flag) is True
+            ]
+            if approved:
+                failures.append(
+                    f"no puede haber piezas con {flag}=true en un catálogo sintético sin derechos verificables: "
+                    + ", ".join(str(item.get("id")) for item in approved)
+                )
 
 if failures:
     for failure in failures:

@@ -31,6 +31,7 @@ from pages.artifact import (
     FORBIDDEN_ARTIFACT_TOKENS,
     forbidden_artifact_paths,
     leak_problems,
+    load_internal_catalog,
     verify_artifact,
 )
 from pages.references import (
@@ -56,6 +57,7 @@ __all__ = [
     "forbidden_artifact_paths",
     "forbidden_public_path_reason",
     "leak_problems",
+    "load_internal_catalog",
     "main",
     "parse_args",
     "validate_allowlist",

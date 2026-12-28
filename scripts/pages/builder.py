@@ -8,7 +8,7 @@ import shutil
 from pathlib import Path
 
 from .allowlist import ALLOWLIST, ROOT, validate_allowlist
-from .artifact import verify_artifact
+from .artifact import load_internal_catalog, verify_artifact
 
 
 def parse_args(argv=None):
@@ -65,6 +65,10 @@ def build(root: Path, out: Path) -> None:
             "ERROR: allowlist pública inválida:\n  - " + "\n  - ".join(allowlist_problems)
         )
 
+    # El gate anti-fugas necesita el catálogo interno del root solicitado;
+    # si falta o está roto, el build falla cerrado antes de tocar la salida.
+    catalog = load_internal_catalog(root)
+
     expected: set[str] = set()
     _prepare_out(root, out)
 
@@ -73,7 +77,7 @@ def build(root: Path, out: Path) -> None:
 
     # Gate 2: fail-closed sobre el artefacto construido. Sin scripts
     # externos, sin manifiesto público de catálogo y sin assets proyectados.
-    problems = verify_artifact(out, expected)
+    problems = verify_artifact(out, expected, catalog, root)
     if problems:
         raise SystemExit(
             "ERROR: el artefacto de Pages no es autocontenido:\n  - "

@@ -94,7 +94,7 @@ conservan en `docs/evidence/qa/` y en el historial de Git.
    plano a `ALLOWLIST` en `scripts/pages/allowlist.py`. La demo editorial de
    `internal/editorial-control/` y las capturas de QA jamás entran ahí.
 4. Ejecutar `npm run check` (incluye validación de catálogo, gobernanza,
-   proyección sanitizada, checker de artefacto y gate de higiene) y revisar
+   gate anti-fugas de retirada, checker de artefacto y gate de higiene) y revisar
    el diff de `_site` antes de la PR. Publicar contenido es una decisión
    separada y requiere aprobación humana.
 

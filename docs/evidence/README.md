@@ -37,10 +37,14 @@ ignorados en `.gitignore`; nunca forman parte de la evidencia versionada.
 
 ## Retirada del showcase (Issue #82)
 
-Capturas del artefacto `_site` construido desde el HEAD de la PR, en
-navegador Chromium headless sobre servidor local (`index.html` y
-`privacidad.html` HTTP 200, cero errores de consola, cero peticiones a
-`scripts/`, `content/` ni `assets/` y sin desbordamiento horizontal):
+Capturas del artefacto `_site` construido desde el HEAD de la PR
+(`python scripts/build_pages.py --root . --out _site` +
+`python scripts/artifact_checker.py _site` → OK: 23 archivos, 7 referencias
+runtime), en navegador Chromium headless (Playwright) sobre servidor local
+de `_site` (`index.html` y `privacidad.html` HTTP 200, cero errores de
+consola/página, cero peticiones a `scripts/`, `content/` ni `assets/`, cero
+scripts externos, sin desbordamiento horizontal a 1440×900 y 390×844 y textos
+de demo honestamente etiquetados):
 
 - `docs/evidence/qa/captura-issue82-retirada-desktop-1440x900.png`
 - `docs/evidence/qa/captura-issue82-retirada-mobile-390x844.png`

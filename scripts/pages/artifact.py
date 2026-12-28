@@ -80,16 +80,22 @@ def forbidden_artifact_paths(out: Path) -> list[str]:
     return problems
 
 
-def leak_problems(out: Path, catalog: dict | None = None) -> list[str]:
+def load_internal_catalog(root: Path) -> dict:
+    """Carga el catálogo editorial interno; falla cerrado si no es legible."""
+    internal = Path(root) / "content" / "catalog.manifest.json"
+    try:
+        catalog = json.loads(internal.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"ERROR: no se pudo cargar {internal} para el gate anti-fugas: {exc}")
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("items"), list):
+        raise SystemExit(f"ERROR: {internal} no contiene una lista de items")
+    return catalog
+
+
+def leak_problems(out: Path, catalog: dict) -> list[str]:
     """El artefacto no puede filtrar tokens internos ni piezas del catálogo."""
     problems: list[str] = []
     out = Path(out)
-    if catalog is None:
-        internal = ROOT / "content" / "catalog.manifest.json"
-        if internal.is_file():
-            catalog = json.loads(internal.read_text(encoding="utf-8"))
-        else:
-            catalog = {}
 
     for path in sorted(out.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in TEXT_EXTENSIONS:
@@ -114,7 +120,12 @@ def leak_problems(out: Path, catalog: dict | None = None) -> list[str]:
     return problems
 
 
-def verify_artifact(out: Path, expected: set[str] | None = None) -> list[str]:
+def verify_artifact(
+    out: Path,
+    expected: set[str] | None = None,
+    catalog: dict | None = None,
+    root: Path = ROOT,
+) -> list[str]:
     """Problemas que impiden publicar el artefacto (lista vacía = ok)."""
     problems: list[str] = []
     out = Path(out)
@@ -127,7 +138,7 @@ def verify_artifact(out: Path, expected: set[str] | None = None) -> list[str]:
     for rel in sorted(actual - allowed):
         problems.append(f"archivo fuera de la allowlist pública: {rel}")
     problems.extend(forbidden_artifact_paths(out))
-    problems.extend(leak_problems(out))
+    problems.extend(leak_problems(out, catalog if catalog is not None else load_internal_catalog(root)))
     problems.extend(check_local_references(out))
     return problems
 
@@ -136,5 +147,6 @@ __all__ = [
     "FORBIDDEN_ARTIFACT_TOKENS",
     "forbidden_artifact_paths",
     "leak_problems",
+    "load_internal_catalog",
     "verify_artifact",
 ]
