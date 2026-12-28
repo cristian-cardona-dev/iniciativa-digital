@@ -4,8 +4,9 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / "editorial-control.html"
-JS = ROOT / "scripts" / "editorial-control.js"
+EDITORIAL_DIR = ROOT / "internal" / "editorial-control"
+HTML = EDITORIAL_DIR / "editorial-control.html"
+JS = EDITORIAL_DIR / "editorial-control.js"
 VERIFY = ROOT / "scripts" / "verify_web.py"
 MANIFEST = ROOT / "content" / "catalog.manifest.json"
 

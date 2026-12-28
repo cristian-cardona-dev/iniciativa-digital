@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 failures = []
 
 required = (
-    ROOT / "editorial-control.html",
-    ROOT / "scripts" / "editorial-control.js",
+    ROOT / "internal" / "editorial-control" / "editorial-control.html",
+    ROOT / "internal" / "editorial-control" / "editorial-control.js",
 )
 for path in required:
     if not path.exists():

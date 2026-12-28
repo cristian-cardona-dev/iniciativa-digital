@@ -254,7 +254,7 @@
   };
 
   const init = async () => {
-    const response = await fetch('content/catalog.manifest.json');
+    const response = await fetch('../../content/catalog.manifest.json');
     if (!response.ok) throw new Error(`No se pudo cargar el catálogo: ${response.status}`);
     manifest = await response.json();
     await refreshVersionHashes();
