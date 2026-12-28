@@ -1,0 +1,120 @@
+name: CI gate (artifact + tests + browser QA + Lighthouse)
+
+on:
+  workflow_call:
+    outputs:
+      artifact_name:
+        description: Nombre del artefacto de Pages construido y verificado por el gate
+        value: ${{ jobs.build.outputs.artifact_name }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build artifact + tests + artifact checker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      artifact_name: ${{ format('pages-site-{0}', github.sha) }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Build Pages artifact (explicit allowlist)
+        run: python3 scripts/build_pages.py --root . --out _site
+      - name: Check artifact runtime dependencies (no 404)
+        run: python3 scripts/artifact_checker.py _site
+      - name: Run repository checks and tests
+        run: npm run check
+      - name: Upload Pages artifact
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: pages-site-${{ github.sha }}
+          path: _site
+          if-no-files-found: error
+          retention-days: 1
+
+  browser-qa:
+    name: Real-browser QA (Playwright + axe)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install QA dependencies
+        run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Download gate-built Pages artifact
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: pages-site-${{ github.sha }}
+          path: _site
+      - name: Run real-browser QA on the built artifact
+        run: node scripts/qa/browser_qa.mjs --dist _site --report-dir qa-report/browser --expected-sha "${{ github.sha }}"
+      - name: Upload browser QA report
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: qa-browser-${{ github.sha }}
+          path: qa-report/browser
+          if-no-files-found: warn
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse CI baseline
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install Lighthouse CI dependencies
+        run: npm ci
+      - name: Download gate-built Pages artifact
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: pages-site-${{ github.sha }}
+          path: _site
+      - name: Run Lighthouse CI against the built artifact
+        run: npx lhci autorun --config=.lighthouserc.json
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: qa-lighthouse-${{ github.sha }}
+          path: .lighthouseci
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
