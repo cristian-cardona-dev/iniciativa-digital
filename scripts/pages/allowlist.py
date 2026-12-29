@@ -24,6 +24,10 @@ ROOT = Path(__file__).resolve().parents[2]
 # README.md, package.json, cualquier .md y capturas de QA (captura-*).
 ALLOWLIST = (
     "index.html",
+    "socialops-tiktok.html",
+    "terms.html",
+    "privacy.html",
+    "data-deletion.html",
     "privacidad.html",
     "favicon.svg",
     "logo.svg",
