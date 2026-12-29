@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="favicon.svg" />
+    <title>SocialOps Publisher para TikTok · GEOS Digital</title>
+    <meta name="description" content="SocialOps Publisher es la herramienta de GEOS Digital para que cada cliente conecte su propia cuenta de TikTok con OAuth, apruebe el vídeo final y lo envíe como borrador o lo publique directamente con la privacidad que elija." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://cristian-cardona-dev.github.io/iniciativa-digital/socialops-tiktok.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet" />
+    <style>
+      :root{--cream:#f6f1e7;--ink:#1d1a24;--ink-soft:#57515f;--violet:#5b2a86;--violet-deep:#3d1a5e;--violet-soft:#e7ddf2;--amber:#c98a3d;--card:#fffdf8;--line:#ddd2bd}
+      *{box-sizing:border-box}
+      body{margin:0;background:var(--cream);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+      a{color:var(--violet)}
+      .wrap{width:min(920px,100% - 3rem);margin-inline:auto}
+      header{border-bottom:1px solid var(--line);background:rgba(246,241,231,.9)}
+      .header-in{display:flex;align-items:center;gap:.7rem;padding:.8rem 0}
+      .brand-mark{width:42px;height:42px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-family:"Newsreader",Georgia,serif;font-weight:700;font-size:1.45rem}
+      .brand-name{font-weight:800;font-size:1.18rem;line-height:1.1}
+      .brand-sub{font-size:.8rem;color:var(--ink-soft)}
+      main{padding:3rem 0 4rem}
+      .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--violet);margin:0 0 .6rem}
+      h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:0 0 1rem}
+      h2{font-family:"Newsreader",Georgia,serif;font-size:1.55rem;margin:2.4rem 0 .6rem}
+      p,li{color:var(--ink-soft)}
+      .lead{font-size:1.12rem;color:var(--ink)}
+      .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.4rem 0}
+      .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+      .step b{display:block;color:var(--ink);margin-bottom:.3rem}
+      .step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;font-size:.9rem;margin-bottom:.6rem}
+      table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.94rem}
+      th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+      th{background:var(--violet-soft);color:var(--ink)}
+      code{font-size:.88em;background:var(--violet-soft);padding:.05rem .35rem;border-radius:6px;color:var(--violet-deep)}
+      .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:1rem 1.2rem}
+      footer{background:var(--ink);color:#efe9dc;padding:2.4rem 0}
+      footer nav{display:flex;gap:1.6rem;flex-wrap:wrap}
+      footer a{color:#efe9dc;text-decoration:none;font-weight:500}
+      footer a:hover{color:#d9c8ee}
+      .footer-note{color:#9d95ab;font-size:.9rem}
+      @media (max-width:640px){table{font-size:.86rem}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>
+          <span class="brand-name">GEOS Digital</span><br />
+          <span class="brand-sub">Agencia de contenido · Torrevieja · online</span>
+        </span>
+      </div>
+    </header>
+    <main class="wrap">
+      <p class="eyebrow">SocialOps Publisher</p>
+      <h1>Tu contenido en TikTok, con tu aprobación antes de publicar.</h1>
+      <p class="lead">SocialOps Publisher es la herramienta interna de GEOS Digital con la que nuestros clientes —negocios locales— conectan <strong>su propia cuenta de TikTok</strong>, revisan el vídeo final que preparamos para ellos y deciden cómo se publica: como borrador en su app de TikTok o directamente en su perfil, con la privacidad que ellos elijan. Nada se envía ni se publica sin la aprobación expresa del dueño de la cuenta.</p>
+
+      <h2>Cómo funciona</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><b>Conecta tu cuenta</b>Desde SocialOps, el cliente inicia sesión en TikTok con el flujo oficial OAuth de TikTok (Login Kit) y autoriza los permisos. GEOS nunca ve ni guarda su contraseña de TikTok.</div>
+        <div class="step"><span class="n">2</span><b>Preparamos el vídeo</b>GEOS produce el vídeo corto del negocio —idea, grabación o generación, edición y subtítulos— dentro de su campaña en SocialOps.</div>
+        <div class="step"><span class="n">3</span><b>Tú apruebas el archivo exacto</b>El cliente ve la pieza final con su texto y aprueba ese archivo concreto. Si algo cambia, se vuelve a pedir aprobación.</div>
+        <div class="step"><span class="n">4</span><b>Borrador o publicación directa</b>El cliente elige: enviarlo como borrador a su app de TikTok para terminarlo allí, o publicarlo directamente eligiendo la privacidad (público, amigos o solo yo) y si permite comentarios, dúos y stitches.</div>
+        <div class="step"><span class="n">5</span><b>Resultados de tu cuenta</b>Con su autorización, SocialOps muestra al cliente las métricas de su cuenta y de sus vídeos públicos para decidir qué contenido repetir.</div>
+      </div>
+
+      <h2>Qué permisos pedimos y para qué</h2>
+      <p>Solo pedimos los permisos que el flujo anterior necesita, y cada uno se usa únicamente para la finalidad indicada:</p>
+      <table>
+        <thead><tr><th>Permiso</th><th>Para qué se usa</th><th>Qué ve el cliente</th></tr></thead>
+        <tbody>
+          <tr><td><code>user.info.basic</code></td><td>Identificar la cuenta conectada.</td><td>Su nombre y avatar en SocialOps, para confirmar que publica en la cuenta correcta.</td></tr>
+          <tr><td><code>user.info.profile</code></td><td>Mostrar el usuario de TikTok conectado.</td><td>Su nombre de usuario (@) junto a la campaña.</td></tr>
+          <tr><td><code>user.info.stats</code></td><td>Estadísticas de la cuenta.</td><td>Seguidores, seguidos, me gusta y número de vídeos de su cuenta.</td></tr>
+          <tr><td><code>video.list</code></td><td>Listar sus vídeos públicos y su rendimiento.</td><td>Visualizaciones, me gusta, comentarios y compartidos de sus vídeos públicos.</td></tr>
+          <tr><td><code>video.upload</code></td><td>Enviar el vídeo aprobado como borrador.</td><td>Una notificación en su app de TikTok con el borrador listo para terminar y publicar.</td></tr>
+          <tr><td><code>video.publish</code></td><td>Publicar directamente el vídeo aprobado.</td><td>El vídeo en su perfil con la privacidad y las interacciones que él eligió antes de publicar.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Control del cliente</h2>
+      <ul>
+        <li><strong>Aprobación previa siempre:</strong> ningún vídeo se envía a TikTok sin que el dueño de la cuenta apruebe el archivo final exacto.</li>
+        <li><strong>Privacidad elegida por el cliente</strong> en cada publicación directa, junto con comentarios, dúos y stitches.</li>
+        <li><strong>Etiquetado honesto:</strong> el contenido generado o editado con IA y el contenido comercial se declaran como tales al publicar.</li>
+        <li><strong>Desconexión cuando quiera:</strong> el cliente puede revocar el acceso desde SocialOps o desde los ajustes de su cuenta de TikTok, y pedir el borrado de sus datos. Ver <a href="data-deletion.html">borrado de datos</a>.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Summary in English.</strong> SocialOps Publisher is GEOS Digital's tool for its small-business clients. Each client connects their own TikTok account through TikTok's official OAuth flow (Login Kit), reviews and approves the exact final video GEOS prepared, and then chooses to send it as a draft to their TikTok app (<code>video.upload</code>) or publish it directly with the privacy and interaction settings they select (<code>video.publish</code>). With the client's authorization we also show them their own account profile, statistics and public video performance (<code>user.info.basic</code>, <code>user.info.profile</code>, <code>user.info.stats</code>, <code>video.list</code>). Nothing is sent or published without the account owner's explicit approval, and access can be revoked at any time.</p>
+      </div>
+
+      <h2>Contacto</h2>
+      <p>GEOS Digital trabaja en Torrevieja (Alicante) y online. Escríbenos a <a href="mailto:digital.support.geos@gmail.com">digital.support.geos@gmail.com</a> o por Instagram en <a href="https://www.instagram.com/geos.digital/" target="_blank" rel="noopener">@geos.digital</a>. Nuestro TikTok es <a href="https://www.tiktok.com/@geosdigital" target="_blank" rel="noopener">@geosdigital</a>.</p>
+    </main>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Pie de página">
+          <a href="index.html">Inicio</a>
+          <a href="socialops-tiktok.html">SocialOps para TikTok</a>
+          <a href="terms.html">Términos del servicio</a>
+          <a href="privacy.html">Privacidad</a>
+          <a href="data-deletion.html">Borrado de datos</a>
+        </nav>
+        <p class="footer-note">GEOS Digital · Vídeos, imágenes, webs y automatizaciones para que tu negocio se vea cada semana.</p>
+      </div>
+    </footer>
+  </body>
+</html>

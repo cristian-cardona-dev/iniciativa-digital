@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / "index.html"
-PRIVACY = ROOT / "privacidad.html"
+PRIVACY = ROOT / "privacy.html"
+PRIVACY_REDIRECT = ROOT / "privacidad.html"
 
 SOCIALS = (
     "https://www.instagram.com/geos.digital/",
@@ -75,15 +76,31 @@ def check_tracking(failures: list[str]) -> None:
 
 def check_privacy(failures: list[str]) -> None:
     if not PRIVACY.exists():
-        failures.append("falta privacidad.html")
+        failures.append("falta privacy.html")
         return
     text = PRIVACY.read_text(encoding="utf-8")
-    if 'name="robots" content="noindex' not in text:
-        failures.append("privacidad.html no tiene noindex mientras sea borrador")
-    if "BORRADOR" not in text:
-        failures.append("privacidad.html no marca el aviso como BORRADOR")
-    if "[pendiente de definir]" not in text:
-        failures.append("privacidad.html debe conservar los placeholders legales sin inventar datos")
+    for marker in (
+        "digital.support.geos@gmail.com",
+        "user.info.basic",
+        "video.upload",
+        "video.publish",
+        "data-deletion.html",
+    ):
+        if marker not in text:
+            failures.append(f"privacy.html no menciona {marker}")
+    if "[pendiente de definir]" in text or "BORRADOR" in text:
+        failures.append("privacy.html sigue marcada como borrador con placeholders")
+    if not PRIVACY_REDIRECT.exists():
+        failures.append("falta privacidad.html (redireccion a privacy.html)")
+    elif "privacy.html" not in PRIVACY_REDIRECT.read_text(encoding="utf-8"):
+        failures.append("privacidad.html no redirige a privacy.html")
+    for page in ("socialops-tiktok.html", "terms.html", "data-deletion.html"):
+        if not (ROOT / page).exists():
+            failures.append(f"falta {page}")
+    html = _html()
+    for page in ("socialops-tiktok.html", "terms.html", "privacy.html", "data-deletion.html"):
+        if f'href="{page}"' not in html:
+            failures.append(f"index.html no enlaza {page} en el pie")
 
 
 def check_hero(failures: list[str]) -> None:
