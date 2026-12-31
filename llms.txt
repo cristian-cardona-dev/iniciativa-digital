@@ -12,6 +12,7 @@
 Webs de demostración ficticias creadas por GEOS Digital (no son clientes reales):
 - Marea Bistro, demo de restaurante: https://cristian-cardona-dev.github.io/marea-bistro-demo/
 - Sal & Navaja — Barber Club, demo de barbería en Torrevieja: https://cristian-cardona-dev.github.io/barberia-demo/
+- BRASA Burger Club, demo ficticia de hamburguesería con anuncio en vídeo con IA en el Instagram de GEOS Digital: https://www.instagram.com/geos.digital/
 
 ## Proceso
 Idea, producción, revisión del cliente y publicación.
