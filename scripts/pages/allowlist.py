@@ -48,6 +48,7 @@ ALLOWLIST = (
     "marea-bistro-demo.svg",
     "sal-navaja-demo.svg",
     "sensaciones-kids-catalogo.svg",
+    "brasa-burger-demo.svg",
     "llms.txt",
     "robots.txt",
 )

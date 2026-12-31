@@ -164,13 +164,13 @@ def check_cards(failures: list[str]) -> None:
     # Miniatura HD del reel: dimensiones declaradas de alta resolucion.
     if 'width="1152" height="2096"' not in html:
         failures.append("tarjetas: la miniatura del reel debe declarar dimensiones HD 1152x2096")
-    for asset in ("reel-dulcero.svg", "marea-paella.svg", "marea-bistro-demo.svg", "sal-navaja-demo.svg", "sensaciones-kids-catalogo.svg"):
+    for asset in ("reel-dulcero.svg", "marea-paella.svg", "marea-bistro-demo.svg", "sal-navaja-demo.svg", "sensaciones-kids-catalogo.svg", "brasa-burger-demo.svg"):
         if not (ROOT / asset).exists():
             failures.append(f"tarjetas: falta el asset local {asset}")
-    if html.count('class="demo-card') != 3:
-        failures.append("demos: debe haber 3 tarjetas (Marea, Sal & Navaja y Sensaciones Kids)")
-    if html.count('class="chip demo"') < 2:
-        failures.append("demos: Marea y Sal & Navaja deben llevar chip DEMO")
+    if html.count('class="demo-card') != 4:
+        failures.append("demos: debe haber 4 tarjetas (Marea, Sal & Navaja, Sensaciones Kids y BRASA Burger Club)")
+    if html.count('class="chip demo"') < 3:
+        failures.append("demos: Marea, Sal & Navaja y BRASA deben llevar chip DEMO")
     if html.count('class="chip catalogo"') != 1:
         failures.append("demos: Sensaciones Kids debe llevar chip CATALOGO")
     # Marea es demo ficticia: nunca como cliente real.
