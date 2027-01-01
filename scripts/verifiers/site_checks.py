@@ -21,6 +21,7 @@ REEL_URL = "https://www.instagram.com/geos.digital/reel/DhPlALoA6ol/"
 DEMO_URL = "https://cristian-cardona-dev.github.io/marea-bistro-demo/"
 BARBER_DEMO_URL = "https://cristian-cardona-dev.github.io/barberia-demo/"
 SENSACIONES_URL = "https://sensaciones-kids.pages.dev"
+BRASA_DEMO_URL = "https://digitalsupportgeos-droid.github.io/brasa-burger-demo/"
 CANONICAL = "https://cristian-cardona-dev.github.io/iniciativa-digital/"
 
 
@@ -158,6 +159,8 @@ def check_cards(failures: list[str]) -> None:
         "Barbería",
         BARBER_DEMO_URL,
         'src="sal-navaja-demo.svg"',
+        BRASA_DEMO_URL,
+        'src="brasa-burger-demo.svg"',
     ):
         if marker not in html:
             failures.append(f"tarjetas: falta el contenido aprobado: {marker}")
@@ -224,7 +227,7 @@ def check_ai_readable(failures: list[str]) -> None:
         failures.append("IA: falta llms.txt")
     else:
         text = llms.read_text(encoding="utf-8")
-        for marker in ("GEOS Digital", "Torrevieja", REEL_URL, DEMO_URL, BARBER_DEMO_URL, "Sal & Navaja", SENSACIONES_URL, "Sensaciones Kids"):
+        for marker in ("GEOS Digital", "Torrevieja", REEL_URL, DEMO_URL, BARBER_DEMO_URL, "Sal & Navaja", SENSACIONES_URL, "Sensaciones Kids", BRASA_DEMO_URL, "BRASA Burger Club"):
             if marker not in text:
                 failures.append(f"IA: llms.txt no menciona: {marker}")
     robots = ROOT / "robots.txt"
